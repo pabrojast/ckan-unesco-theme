@@ -1,0 +1,16 @@
+{#
+  Paginador de un listado con facetas.
+
+  Con una busqueda, un orden o algun filtro, las paginas siguientes son mas
+  URL de la misma combinacion, y se pide a los buscadores no seguirlas. El
+  listado sin parametros conserva sus enlaces: por ahi se descubren los
+  datasets.
+
+  page - el objeto Page del listado
+  q    - la consulta, para conservarla en los enlaces
+#}
+{% if request.args.keys() | reject('equalto', 'page') | list %}
+  {{ page.pager(q=q, link_attr={'class': 'page-link', 'rel': 'nofollow'}) }}
+{% else %}
+  {{ page.pager(q=q) }}
+{% endif %}

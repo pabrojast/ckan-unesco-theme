@@ -3,9 +3,10 @@
 
 Los crawlers recorren cada combinación de filtros de los listados con facetas
 (``/dataset``, ``/documents``, ``/learning``, ``/group/<id>``,
-``/organization/<id>``). ``templates/home/robots.txt`` les pide no entrar en
-esas URL; aquí se decide cuáles llevan además
-``<meta name="robots" content="noindex, follow">`` (``templates/base.html``).
+``/organization/<id>`` y los listados de Citizens4Water).
+``templates/home/robots.txt`` les pide no entrar en esas URL; aquí se decide
+cuáles llevan además ``<meta name="robots" content="noindex, nofollow">``
+(``templates/base.html``).
 
 Sin dependencias de CKAN ni de Flask, para testearlo sin entorno.
 """
@@ -17,16 +18,20 @@ MAX_INDEXED_PAGE = 50
 # Parámetros que la búsqueda del core no trata como filtro (ckan/views/
 # dataset.py): la consulta, el orden y la página, más los que empiezan por
 # ``_`` (estado de la interfaz) o por ``ext_`` (extras como ``ext_bbox``).
-NON_FILTER_PARAMS = frozenset(('q', 'sort', 'page'))
+# Los listados de Citizens4Water ordenan con ``order`` e ignoran ``keywords``.
+NON_FILTER_PARAMS = frozenset(('q', 'sort', 'page', 'order', 'keywords'))
 NON_FILTER_PREFIXES = ('_', 'ext_')
 
 # Orden de los valores de una faceta: ``_groups_sort``, ``_res_format_sort``.
 _FACET_SORT = re.compile(r'^_.+_sort$')
 
-# Listados con facetas: el catálogo de cada tipo de dataset y la página de un
-# grupo u organización, con o sin barra final. ``/dataset/<id>`` no lo es.
+# Listados con facetas: el catálogo de cada tipo de dataset, la página de un
+# grupo u organización y los listados de Citizens4Water, con o sin barra
+# final. ``/dataset/<id>`` y ``/citizens4water/project/<id>`` no lo son.
 _LISTING_PATH = re.compile(
-    r'^/(?:dataset|documents|learning|(?:group|organization)/[^/]+)/?$')
+    r'^/(?:dataset|documents|learning|(?:group|organization)/[^/]+'
+    r'|citizens4water/(?:projects|organisations|platforms|resources'
+    r'|training_resources|events|blog|data))/?$')
 
 # Prefijo de idioma (``/es``, ``/pt_BR``, ``/zh_Hans_CN``). CKAN lo quita antes
 # de que Flask vea la ruta; se tolera por si llega la URL pública.
@@ -69,7 +74,7 @@ def _page_number(value):
 
 
 def listing_noindex(args, path=None):
-    """True si la página debe llevar ``noindex, follow``.
+    """True si la página debe llevar ``noindex, nofollow``.
 
     Con ``path`` solo aplica a los listados con facetas; sin ``path`` decide
     solo por los parámetros. Es ``True`` cuando la query trae:

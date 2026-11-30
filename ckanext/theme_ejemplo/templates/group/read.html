@@ -20,3 +20,7 @@
     {{ super() }}
   {% endif %}
 {% endblock %}
+
+{% block page_pagination %}
+  {% snippet 'snippets/listing_pager.html', page=page, q=q %}
+{% endblock %}

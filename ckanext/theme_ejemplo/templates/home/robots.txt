@@ -41,4 +41,15 @@ Disallow: /*/learning?*&
 Disallow: /*/learning/?*&
 Disallow: /*/group/*?*&
 Disallow: /*/organization/*?*&
+# Citizens4Water listings (/citizens4water/projects, /organisations, ...)
+# with two or more query parameters, with or without a language prefix.
+Disallow: /citizens4water/*?*&
+Disallow: /*/citizens4water/*?*&
+# How many values of one facet a listing shows (/dataset/?_tags_limit=0), as
+# the first query parameter or after others: more URLs for the same results.
+Disallow: /*?_*_limit=
+Disallow: /*&_*_limit=
+# The AND/OR switch between facets (/group/<name>?_facet_operator=OR).
+Disallow: /*?_facet_operator=
+Disallow: /*&_facet_operator=
 {%- endblock %}
