@@ -19,7 +19,7 @@ except ImportError:
     MultiDict = list
 
 ROOT = Path(__file__).resolve().parents[1]
-META = '<meta name="robots" content="noindex, follow" />'
+META = '<meta name="robots" content="noindex, nofollow" />'
 # URL real que recorrían los crawlers.
 CRAWLED = 'groups=montenegro&res_format=SHP&page=17&_groups_sort=name'
 
@@ -44,6 +44,9 @@ def args(query):
     'page=51',
     'groups=a&page=1000',
     'q=water&page=51',
+    # Citizens4Water: valores repetidos de una faceta y facetas distintas.
+    'country=AT&country=EC',
+    'country=AT&topic=water&order=title',
 ])
 def test_noindex(query):
     assert listing_noindex(args(query)) is True
@@ -72,6 +75,10 @@ def test_noindex(query):
     'sort=metadata_modified+desc',
     '_sort=name',
     'ext_bbox=1,2,3,4&ext_prev_extent=5,6,7,8',
+    # Citizens4Water: ni su orden ni el parámetro que ignora son filtros.
+    'country=AT&order=title',
+    'topic=water&keywords=2026&q=rain',
+    'order=title&page=2',
 ])
 def test_stays_indexable(query):
     assert listing_noindex(args(query)) is False
@@ -102,6 +109,9 @@ LISTINGS = [
     '/learning/', '/group/montenegro', '/group/montenegro/',
     '/organization/unesco', '/organization/unesco/', '/es/dataset/',
     '/fr/documents', '/pt_BR/group/montenegro', '/zh_Hans_CN/learning/',
+    '/citizens4water/projects', '/citizens4water/projects/',
+    '/es/citizens4water/projects', '/citizens4water/organisations',
+    '/fr/citizens4water/data', '/citizens4water/training_resources',
 ]
 NOT_LISTINGS = [
     '/', '/es', '/es/', '/about', '/dataset/boreholes-kenya-rural-focus',
@@ -111,6 +121,9 @@ NOT_LISTINGS = [
     '/organization', '/es/group/', '/group/montenegro/members',
     '/organization/unesco/people', '/user/someone', '/api/3/action/package_search',
     '/datasets', '/dataset-old', '', None,
+    '/citizens4water', '/citizens4water/', '/citizens4water/about',
+    '/citizens4water/project/some-project', '/citizens4water/login',
+    '/es/citizens4water/data/some-dataset', '/citizens4water/projects/new',
 ]
 
 
@@ -150,6 +163,7 @@ def render_meta(query, path):
     ('_groups_sort=name', '/group/montenegro'),
     ('page=51', '/organization/unesco'),
     ('groups=a&tags=b', '/learning/'),
+    ('country=AT&topic=water', '/citizens4water/projects'),
 ])
 def test_meta_tag_on_filtered_listings(query, path):
     html = render_meta(query, path)
@@ -167,6 +181,9 @@ def test_meta_tag_on_filtered_listings(query, path):
     ('', '/dataset/boreholes-kenya-rural-focus'),
     (CRAWLED, '/dataset/boreholes-kenya-rural-focus'),
     (CRAWLED, '/'),
+    ('', '/citizens4water/projects'),
+    ('country=AT', '/citizens4water/projects'),
+    ('country=AT&topic=water', '/citizens4water/project/some-project'),
 ])
 def test_no_meta_tag_elsewhere(query, path):
     html = render_meta(query, path)
@@ -236,6 +253,14 @@ DISALLOWED = [
     '/dataset/rate/5',
     '/dataset/boreholes-kenya-rural-focus/history',
     '/api/3/action/package_search?q=water',
+    '/citizens4water/projects?country=AT&topic=water',
+    '/citizens4water/projects/?country=AT&country=EC',
+    '/es/citizens4water/projects?country=AT&country=EC',
+    '/citizens4water/organisations?country=AT&page=2',
+    '/dataset/?_tags_limit=0',
+    '/es/documents/?_res_format_limit=0',
+    '/group/montenegro?_facet_operator=OR',
+    '/es/dataset/?_facet_operator=AND',
 ]
 CRAWLABLE = [
     '/', '/es/', '/about', '/dataset', '/dataset/', '/es/dataset/',
@@ -256,6 +281,11 @@ CRAWLABLE = [
     '/dataset/boreholes-kenya-rural-focus?activity_id=1&x=2',
     '/documents/some-report',
     '/group', '/organization', '/memberstates',
+    '/citizens4water/', '/citizens4water/projects',
+    '/es/citizens4water/projects', '/citizens4water/projects?country=AT',
+    '/citizens4water/projects?page=2',
+    '/citizens4water/project/some-project',
+    '/citizens4water/login?came_from=%2Fcitizens4water%2Fprojects',
 ]
 
 
@@ -278,6 +308,78 @@ def test_robots_template_keeps_core_rules_and_plain_syntax():
     # Sin líneas en blanco: hay parsers que cierran el grupo en la primera.
     assert all(line.startswith(('# ', 'Disallow: /')) for line in lines[1:])
     rules = theme_rules()
-    assert len(rules) == len(set(rules)) == 18
+    assert len(rules) == len(set(rules)) == 24
     # Solo los comodines que entienden Google y Bing.
-    assert all(re.fullmatch(r'/[A-Za-z_/*?&=]*', rule) for rule in rules)
+    assert all(re.fullmatch(r'/[A-Za-z0-9_/*?&=]*', rule) for rule in rules)
+
+
+# ─── Enlaces que no deben seguir los buscadores ───────────────────────────
+
+
+class RecordingPage:
+    """Sustituto de ckan.lib.pagination.Page: guarda cómo se pidió el pager."""
+
+    def __init__(self):
+        self.calls = []
+
+    def pager(self, **kwargs):
+        self.calls.append(kwargs)
+        return ''
+
+
+@pytest.mark.parametrize('query,nofollow', [
+    ('', False),
+    ('page=3', False),
+    ('groups=montenegro', True),
+    ('groups=montenegro&page=3', True),
+    ('q=water', True),
+    ('sort=title_string+asc&page=2', True),
+])
+def test_listing_pager_only_asks_not_to_follow_filtered_pages(query, nofollow):
+    source = (ROOT / 'templates/snippets/listing_pager.html').read_text(encoding='utf-8')
+    page = RecordingPage()
+    Environment(autoescape=True).from_string(source).render(
+        page=page, q='water',
+        # Solo se miran los nombres de los parámetros: basta un dict.
+        request=SimpleNamespace(args=dict(args(query))))
+    assert len(page.calls) == 1
+    assert page.calls[0]['q'] == 'water'
+    assert (page.calls[0].get('link_attr', {}).get('rel') == 'nofollow') is nofollow
+    if nofollow:  # la clase es la que Bootstrap necesita para dar estilo
+        assert page.calls[0]['link_attr']['class'] == 'page-link'
+
+
+@pytest.mark.parametrize('template', [
+    'templates/package/search.html', 'templates/group/read.html',
+    'templates/organization/read.html'])
+def test_listings_use_the_listing_pager(template):
+    source = (ROOT / template).read_text(encoding='utf-8')
+    block = re.search(r'{% block page_pagination %}(.*?){% endblock %}', source, re.S).group(1)
+    assert "{% snippet 'snippets/listing_pager.html', page=page, q=q %}" in block
+
+
+def test_active_filter_pills_are_not_followed():
+    """El bloque del core, con rel="nofollow" en el enlace que quita un filtro."""
+    source = (ROOT / 'templates/snippets/search_form.html').read_text(encoding='utf-8')
+    assert source.startswith('{% ckan_extends %}')
+    block = re.search(r'{% block search_facets %}.*?{% endblock %}', source, re.S).group(0)
+    env = Environment(autoescape=True, loader=DictLoader({
+        'core': '<form>{% block search_facets %}{% endblock %}</form>',
+        'theme': '{% extends "core" %}' + block,
+    }))
+    facets = {
+        'fields': {'groups': ['montenegro', 'serbia'], 'res_format': ['SHP']},
+        'search': {}, 'titles': {'groups': 'Groups', 'res_format': 'Formats'},
+        'translated_fields': {},
+        'remove_field': lambda field, value: '/dataset/?without=%s:%s' % (field, value),
+    }
+    html = env.get_template('theme').render(
+        facets=facets, _=lambda text: text,
+        h=SimpleNamespace(list_dict_filter=lambda items, key, label, value: value))
+    links = re.findall(r'<a [^>]*>', html)
+    removers = [link for link in links if 'class="remove"' in link]
+    assert len(removers) == 3
+    assert all('rel="nofollow"' in link for link in removers)
+    assert 'href="/dataset/?without=groups:serbia"' in html
+    without_filters = env.get_template('theme').render(facets=None, _=str, h=None)
+    assert '<a' not in without_filters and 'filter-list' not in without_filters

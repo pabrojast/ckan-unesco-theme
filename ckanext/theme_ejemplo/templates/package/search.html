@@ -42,6 +42,11 @@
   {{ h.snippet('schemingdcat/snippets/package_list.html', packages=page.items) }}
 {% endblock %}
 
+{# /learning extiende esta plantilla y hereda el bloque. #}
+{% block page_pagination %}
+  {% snippet 'snippets/listing_pager.html', page=page, q=q %}
+{% endblock %}
+
 {% block form %}
   {% set facets = {
     'fields': fields_grouped,

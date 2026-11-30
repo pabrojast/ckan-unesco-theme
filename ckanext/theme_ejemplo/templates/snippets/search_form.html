@@ -1,0 +1,28 @@
+{% ckan_extends %}
+
+{# Cada pildora de filtro activo enlaza a la misma busqueda con un filtro
+   menos, es decir, a otra combinacion de filtros. El bloque es el del core
+   2.10 con rel="nofollow" en ese enlace, como ya llevan los enlaces de las
+   facetas (schemingdcat/snippets/schemingdcat_facet_list.html). Lo usan
+   /dataset, /documents, /learning y las paginas de grupo y organizacion. #}
+{% block search_facets %}
+  {% if facets %}
+    <p class="filter-list">
+      {% for field in facets.fields %}
+        {% set search_facets_items = facets.search.get(field)['items'] if facets.search and field in facets.search else [] %}
+        <span class="facet">{{ facets.titles.get(field) }}:</span>
+        {% for value in facets.fields[field] %}
+          <span class="filtered pill">
+            {%- if facets.translated_fields and (field,value) in facets.translated_fields -%}
+              {{ facets.translated_fields[(field,value)] }}
+            {%- else -%}
+              {{ h.list_dict_filter(search_facets_items, 'name', 'display_name', value) }}
+            {%- endif %}
+            <a href="{{ facets.remove_field(field, value) }}" class="remove" title="{{ _('Remove') }}" rel="nofollow"><i class="fa fa-times"></i></a>
+          </span>
+        {% endfor %}
+      {% endfor %}
+    </p>
+    <a class="show-filters btn btn-default">{{ _('Filter Results') }}</a>
+  {% endif %}
+{% endblock %}
