@@ -27,6 +27,7 @@ from . import ranking
 from . import home_v2  # Home page v2 (added by Jorgen Van Der Biest)
 from . import initiative  # Initiative pages (added by Jorgen Van Der Biest)
 from . import initiative_membership, initiative_membership_views
+from . import initiative_hub, initiative_hub_views  # Initiative hub: formato nuevo de página de iniciativa
 from . import search as theme_search
 from .utils import normalize_user_image_url
 import logging
@@ -464,6 +465,7 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
             # Create membership_request table if needed
             membership_model.init_db()
             initiative_membership.init_db()
+            initiative_hub.init_db()  # Initiative hub
             # Create featured_publication table if needed
             membership_model.init_featured_publications_db()
             # Create bug_ticket table if needed
@@ -1405,6 +1407,7 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
             ihpix_group_views.register(blueprint)
             initiative.add_url_rules(blueprint)  # Initiative pages (added by Jorgen Van Der Biest)
             initiative_membership_views.register(blueprint)
+            initiative_hub_views.register(blueprint)  # Initiative hub
             return blueprint
         
         def get_helpers(self):
@@ -1493,6 +1496,7 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
             helpers_map.update(home_v2.get_helpers())  # Home page v2 (added by Jorgen Van Der Biest)
             helpers_map.update(initiative.get_helpers())  # Initiative pages (added by Jorgen Van Der Biest)
             helpers_map.update(initiative_membership_views.HELPERS)
+            helpers_map.update(initiative_hub.get_helpers())  # Initiative hub
             return helpers_map
 
         # IActions
@@ -1501,6 +1505,7 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
             return {
                 **ihpix_groups.ACTIONS,
                 **initiative_membership.ACTIONS,
+                **initiative_hub.ACTIONS,  # Initiative hub
                 **ihpix_collaboration.ACTIONS,
                 **ihpix_reporting.ACTIONS,
                 'user_show': custom_actions.user_show,
@@ -1606,6 +1611,7 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
             return {
                 **{name: custom_auth._logged_in_only for name in ihpix_groups.ACTIONS},
                 **initiative_membership.AUTH,
+                **initiative_hub.AUTH,  # Initiative hub
                 **{name: custom_auth._logged_in_only for name in dict(ihpix_collaboration.ACTIONS, **ihpix_reporting.ACTIONS)},
                 'membership_request_create': custom_auth.membership_request_create,
                 'membership_request_list': custom_auth.membership_request_list,

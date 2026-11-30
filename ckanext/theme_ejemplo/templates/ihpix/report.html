@@ -442,6 +442,28 @@
           </fieldset>
         </div>
 
+        {# Initiative hub: iniciativas (formato nuevo) bajo las que se reporta.
+           Solo las ofrece a quien es miembro o admin de alguna; ver
+           initiative_hub.sync_report_links. No forma parte del cuestionario IHP-IX. #}
+        {% set hub_choices = h.theme_ejemplo_hub_report_choices() %}
+        {% if hub_choices %}
+        {% set hub_links = h.theme_ejemplo_hub_report_links(activity.id) if activity else {} %}
+        {% set hub_preselect = request.args.get('initiative', '') %}
+        <div class="ihpix-report-field">
+          <fieldset class="ixf-fieldset" id="ihpix-initiatives">
+            <legend class="ihpix-report-label">{{ _('Is this activity carried out under an initiative you belong to?') }}</legend>
+            <span class="ihpix-report-help">{{ _('Optional. The initiative lists the activity on its page once the report is published.') }}</span>
+            <input type="hidden" name="initiatives_present" value="1">
+            <div class="ihpix-checkbox-grid is-1col" role="group">
+              {% for name, title in hub_choices %}
+                <label><input type="checkbox" name="initiatives" value="{{ name }}" {% if name in hub_links or (not activity and name == hub_preselect) %}checked{% endif %}> <span>{{ title }}</span></label>
+              {% endfor %}
+            </div>
+            <label style="margin-top:.75rem"><input type="checkbox" name="initiative_public" value="1" {% if not hub_links or (hub_links.values() | select | list) %}checked{% endif %}> <span>{{ _("Show this activity on the initiative's public page") }}</span></label>
+          </fieldset>
+        </div>
+        {% endif %}
+
         <div class="ihpix-report-field">
           <fieldset class="ixf-fieldset ihpix-yesno-group" id="ihpix-gate-synergies">
             <legend class="ihpix-report-label" id="ihpix-gate-synergies-legend">{{ qnum() }}{{ _('Does the implemented activity have synergies with other priority areas, outputs or key activities?') }} {{ req() }}</legend>

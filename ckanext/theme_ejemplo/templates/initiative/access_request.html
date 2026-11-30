@@ -1,13 +1,33 @@
 {% extends "group/read_base.html" %}
-{% block subtitle %}{{ _('Request administrator access') }}{% endblock %}
+{# Initiative hub: la solicitud permite unirse como miembro (por defecto) o
+   pedir administración. La de administración no cambia. #}
+{% set joining = role == 'member' %}
+{% block subtitle %}{{ _('Join this initiative') if joining else _('Request administrator access') }}{% endblock %}
 {% block primary_content_inner %}
-<h1>{{ _('Request administrator access') }}</h1>
-<p>{{ _('Approval will let you edit this initiative and manage its members. It grants no administrator access to other initiatives, subgroups, organizations or the platform.') }}</p>
-<p>{{ _('The current administrators of this initiative or a platform administrator will review your request.') }}</p>
+<h1>{{ _('Join this initiative') if joining else _('Request administrator access') }}</h1>
 <form method="post">
   {{ h.csrf_input() }}
+  {% if not is_member %}
+  <fieldset class="form-group">
+    <legend style="font-size:1rem;font-weight:600;border:0;margin-bottom:.5rem">{{ _('What are you asking for?') }}</legend>
+    <div class="radio">
+      <label><input type="radio" name="role" value="member" {% if joining %}checked{% endif %}>
+        <strong>{{ _('Join as a member') }}</strong> —
+        {{ _('contribute datasets, news, events, documents and IHP-IX activities under this initiative.') }}</label>
+    </div>
+    <div class="radio">
+      <label><input type="radio" name="role" value="admin" {% if not joining %}checked{% endif %}>
+        <strong>{{ _('Request administrator access') }}</strong> —
+        {{ _('edit this initiative and manage its members. It grants no administrator access to other initiatives, subgroups, organizations or the platform.') }}</label>
+    </div>
+  </fieldset>
+  {% else %}
+  <input type="hidden" name="role" value="admin">
+  <p>{{ _('Approval will let you edit this initiative and manage its members. It grants no administrator access to other initiatives, subgroups, organizations or the platform.') }}</p>
+  {% endif %}
+  <p>{{ _('The current administrators of this initiative or a platform administrator will review your request.') }}</p>
   <div class="form-group">
-    <label for="initiative-access-message">{{ _('Explain why you need to administer this initiative') }}</label>
+    <label for="initiative-access-message">{{ _('Tell the administrators who you are and how you work with this initiative') }}</label>
     <textarea class="form-control" id="initiative-access-message" name="message" rows="5" maxlength="4000">{{ message }}</textarea>
   </div>
   <button class="btn btn-primary" type="submit">{{ _('Send request') }}</button>

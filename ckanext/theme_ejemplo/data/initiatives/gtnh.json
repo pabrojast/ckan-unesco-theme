@@ -1,0 +1,1303 @@
+{
+  "_about": "Carga repetible de la iniciativa GTNH (Working Group on Snow and Ice) para el formato nuevo de página de iniciativa. La usa scripts/seed_initiative.py. Contenido migrado del sitio original del grupo (https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/) y del diseño aprobado. Las imágenes del diseño no están en el repositorio: el script las sube desde una carpeta local (valores \"upload:<archivo>\").",
+  "group": {
+    "name": "gtnh",
+    "title": "Working Group on Snow and Ice (GTNH)",
+    "description": "The __Working Group on Snow and Ice (GTNH)__ is a regional community of glaciologists and snow scientists within the UNESCO International Hydrological Programme for Latin America and the Caribbean (IHP-LAC). It shares data, maps, stories, activities and training on how glaciers and seasonal snow shape water resources across the region."
+  },
+  "details": {
+    "short_name": "GTNH",
+    "title_line1": "Working Group on Snow and Ice",
+    "title_line2": "(GTNH)",
+    "tagline": "A regional community of glaciologists and snow scientists sharing data, maps, stories, activities and training to understand how glaciers and seasonal snow shape water resources across Latin America and the Caribbean.",
+    "eyebrow": "UNESCO International Hydrological Programme · Latin America and the Caribbean",
+    "type": "task-force",
+    "status": "active",
+    "start_year": "2003",
+    "scope": "regional",
+    "why_title": "About the Working Group",
+    "why_text": "The GTNH works within UNESCO's International Hydrological Programme for Latin America and the Caribbean (IHP-LAC). It promotes regional activity in glaciology and snow science by coordinating efforts and resources, and by offering a framework for discussion, collaboration, knowledge exchange and training.\n\nIt was formed at a meeting in Valdivia, Chile, in March 2003, on the initiative of IHP, the International Commission on Snow and Ice (ICSI) and France's Institut de Recherche pour le Développement (IRD). National representatives are experts endorsed by their National IHP Committees and act as the link with colleagues in each country. The group is open to every specialist working on these topics in the region.\n\nIts contribution to the IHP mission: improving quality of life in the region through scientific and technological development in the water sciences.",
+    "objectives": [
+      {
+        "title": "High-mountain water towers",
+        "text": "In almost every country of the region, main freshwater sources are fed by glaciers and seasonal snow. Information on how these stores behave is still scarce."
+      },
+      {
+        "title": "Shrinking ice",
+        "text": "Many glaciers disappeared during the last century and most of the rest are retreating, affecting water availability in arid and semi-arid zones."
+      },
+      {
+        "title": "Glacier-related hazards",
+        "text": "Eruptions at glacier-covered volcanoes and other glacier events have caused loss of life, which calls for studies that support prevention."
+      }
+    ],
+    "images": {
+      "hero": {
+        "url": "upload:hero.webp",
+        "alt": "Perito Moreno Glacier between forested mountains and a turquoise lake in Patagonia",
+        "credit": "Photo: Shutterstock"
+      },
+      "support": {
+        "url": "upload:about.webp",
+        "alt": "Red tents of a field camp on a snow ridge below a high glacier peak",
+        "credit": "© Riccardo Selvatico – Ice Memory Foundation / CNR"
+      }
+    },
+    "hero_layout": "photo"
+  },
+  "hub": {
+    "enabled": true,
+    "accent": "#0066B8",
+    "region": "UNESCO International Hydrological Programme · Latin America and the Caribbean",
+    "countries": [
+      {
+        "slug": "argentina",
+        "lat": -34.0,
+        "lon": -64.0,
+        "note": "Teams work from the Andes of Mendoza to Tierra del Fuego and the Patagonian icefields. The fifth GTNH workshop took place in Mendoza in 2006.",
+        "link_label": "Legacy list of active groups (PDF)",
+        "link_url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/grupos-de-trabajo-argentina.pdf"
+      },
+      {
+        "slug": "bolivia-plurinational-state-of-",
+        "lat": -16.7,
+        "lon": -64.7,
+        "note": "Host of the fourth GTNH workshop and field course (La Paz, August 2005). The IRD GREAT ICE programme has observed glaciers here since 1991.",
+        "link_label": "",
+        "link_url": ""
+      },
+      {
+        "slug": "brazil",
+        "lat": -10.0,
+        "lon": -52.0,
+        "note": "Research on tropical Andean glaciers, ice cores and the Amazon glaciers. The third GTNH workshop was held at Foz do Iguaçu in 2005. Study sites are listed under Bolivia.",
+        "link_label": "",
+        "link_url": ""
+      },
+      {
+        "slug": "chile",
+        "lat": -35.7,
+        "lon": -71.5,
+        "note": "The GTNH was founded at a meeting in Valdivia in March 2003.",
+        "link_label": "Legacy list of active groups (PDF)",
+        "link_url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/grupos-de-trabajo-chile.pdf"
+      },
+      {
+        "slug": "colombia",
+        "lat": 4.6,
+        "lon": -74.1,
+        "note": "Areas of work and monitored glaciers are to be added by the national representative. A legacy PDF of active groups is available.",
+        "link_label": "Legacy list of active groups (PDF)",
+        "link_url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/grupos-de-trabajo-colombia.pdf"
+      },
+      {
+        "slug": "ecuador",
+        "lat": -1.4,
+        "lon": -78.4,
+        "note": "Long-running glacier observation tied to water resources, including volcano ice caps.",
+        "link_label": "Legacy list of active groups (PDF)",
+        "link_url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/grupos-de-trabajo-ecuador.pdf"
+      },
+      {
+        "slug": "mexico",
+        "lat": 23.6,
+        "lon": -102.5,
+        "note": "Studies of the small glaciers of Popocatépetl and Iztaccíhuatl. Host of the sixth GTNH workshop on geomatics in 2007.",
+        "link_label": "Legacy list of active groups (PDF)",
+        "link_url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/grupos-de-trabajo-m%c3%a9xico.pdf"
+      },
+      {
+        "slug": "peru",
+        "lat": -9.2,
+        "lon": -75.0,
+        "note": "Host of the second GTNH workshop (Huaraz, July 2004). GREAT ICE extended to Peru in 1994.",
+        "link_label": "",
+        "link_url": ""
+      },
+      {
+        "slug": "venezuela-bolivarian-republic-of-",
+        "lat": 7.0,
+        "lon": -66.0,
+        "note": "Listed on the original site, with no details yet.",
+        "link_label": "",
+        "link_url": ""
+      }
+    ],
+    "intros": {
+      "dashboard": "Where group members work and what they report: monitored glaciers, workshops and training courses. Pick a country or a type of activity to filter the map, the figures and the lists.",
+      "datasets": "Any member can publish data to the group catalogue. Spatial files appear automatically in the geospatial viewer.",
+      "stories": "Combine maps, charts and text to explain what the data show. Three story ideas drawn from the group's existing work:",
+      "events": "Past GTNH meetings are carried over from the original site. New workshops and webinars are posted by members.",
+      "news": "Field campaigns, new results, calls and announcements from the glaciology and snow community.",
+      "publications": "Papers and reports by group members, migrated from the original site.",
+      "learning": "Course slides, tutorials, recorded talks and field manuals, published through IHP-WINS Learning and linked to this group.",
+      "members": "National representatives are the link between the group and the specialists of each country. Any scientist or practitioner working on snow and ice in the region can join.",
+      "contribute": "Share your experience, data and research with the regional community. Everything you add is linked to this group and appears in the sections above.",
+      "activities": "Research, monitoring, training and outreach carried out by group members across Latin America and the Caribbean. Explore what is being done, and add your own.",
+      "partners": "The institutions and programmes that created, support and work with the GTNH.",
+      "footer_note": "GTNH content migrated from the original Working Group site hosted by the Instituto de Geofísica, UNAM (2019)."
+    },
+    "story_ideas": [
+      {
+        "title": "Three decades of glacier observation in the tropical Andes",
+        "text": "Follow Zongo in Bolivia and Antizana in Ecuador, from the first GREAT ICE measurements to today, with mass-balance series on a map.",
+        "image": "upload:story-andes.webp",
+        "alt": "Snow-covered glacier and summit under a clear blue sky",
+        "credit": "Photo: Tom Def / Unsplash"
+      },
+      {
+        "title": "Glaciers on active volcanoes",
+        "text": "How eruptions and warming together shrink the ice of Popocatépetl and Iztaccíhuatl, and what this means for hazard assessment.",
+        "image": "upload:story-volcanoes.webp",
+        "alt": "Snow-capped peaks lit pink at dusk",
+        "credit": "Photo: Shutterstock"
+      },
+      {
+        "title": "From ice to the tap",
+        "text": "Where glacier and snow melt feed rivers in arid and semi-arid zones, and which communities depend on them.",
+        "image": "upload:story-tap.webp",
+        "alt": "Glacier ice front collapsing into a turquoise lake",
+        "credit": "Photo: Shutterstock"
+      }
+    ],
+    "dataset_suggestions": [
+      {
+        "title": "Glacier inventories",
+        "text": "outlines as shapefile or GeoJSON, with year of survey"
+      },
+      {
+        "title": "Mass-balance series",
+        "text": "annual and seasonal records per glacier"
+      },
+      {
+        "title": "Meteorological and hydrological records",
+        "text": "stations at or near monitored glaciers"
+      },
+      {
+        "title": "Ice-core and snow records",
+        "text": "chemistry, isotopes, accumulation"
+      },
+      {
+        "title": "Remote-sensing products",
+        "text": "snow cover, DEMs, glacier-front positions"
+      }
+    ],
+    "dataset_note": "Each record carries owner organization, country, glacier or site name, period, update frequency and licence, so national records stay comparable across the region.",
+    "learning_highlights": [
+      {
+        "title": "Geomatics applied to the study of glaciers",
+        "meta": "Workshop · Mexico City · May 2007",
+        "text": "Theory and lab practice on measuring and updating glacier inventories from aerial photographs and satellite images. A candidate to be republished as a training module.",
+        "image": "upload:learning-geomatics.webp",
+        "alt": "Aerial view of snow-covered mountain ridges above clouds",
+        "credit": "Photo: Shutterstock"
+      },
+      {
+        "title": "Glaciology and mass-balance field course",
+        "meta": "Field course · La Paz · August 2005",
+        "text": "Exchange of glacier measurement techniques across countries, comparing methods and their advantages and limits.",
+        "image": "upload:learning-field-course.webp",
+        "alt": "Two people walking across blue glacier ice among large ice blocks",
+        "credit": "Photo: Shutterstock"
+      }
+    ],
+    "partners": [
+      {
+        "name": "IRD GREAT ICE",
+        "eyebrow": "Research programme · France",
+        "featured": true,
+        "text": "The IRD is a French state agency that carries out scientific programmes with countries of the Global South and emerging countries in environment, sustainable development, health, and economic and social sciences.\n\nGREAT ICE (Glaciers et Ressource en Eau dans les Andes Tropicales: Indicateurs Climatiques et Environnementaux) began in Bolivia in 1991 to document and study how glaciers evolve in the tropical Andes. It was extended to Peru and Ecuador in 1994 and, in 2001, to the Himalaya (India).\n\nIt belongs to the GLACIOCLIM environmental research observatory, a network of intensively instrumented glaciers that also covers the French Alps and Antarctica. Two Andean glaciers are part of it: Zongo in Bolivia and Antizana in Ecuador.\n\nBeyond mass balance, the programme works on water resources in high-mountain basins, the geochemistry of cold ice, isotopes in Andean precipitation, and past climate from moraines, tree rings and historical records. With national institutions, observations now cover about ten tropical Andean glaciers.",
+        "links": [
+          {
+            "label": "Glaciers permanently monitored for mass balance in the tropical Andes",
+            "url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/glaciarespm.html"
+          },
+          {
+            "label": "Main IRD researchers involved in the Andes",
+            "url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/irdinves.html"
+          },
+          {
+            "label": "IRD activities and products in the Andes",
+            "url": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/irdinves.html#actividades"
+          }
+        ]
+      },
+      {
+        "name": "IHP-LAC (UNESCO)",
+        "eyebrow": "IHP-LAC",
+        "text": "The UNESCO regional programme under which the GTNH works. It promotes regional activity in glaciology and snow science and endorses the national representatives through the National IHP Committees.",
+        "url": "https://www.unesco.org/en/ihp",
+        "url_label": "About IHP"
+      },
+      {
+        "name": "International Commission on Snow and Ice (ICSI)",
+        "eyebrow": "ICSI",
+        "text": "Co-initiator of the GTNH together with IHP and the IRD, at the founding meeting in Valdivia in 2003."
+      }
+    ],
+    "links": [
+      {
+        "label": "International Glaciological Society",
+        "url": "https://www.igsoc.org/"
+      },
+      {
+        "label": "Annals of Glaciology",
+        "url": "https://www.igsoc.org/annals/"
+      },
+      {
+        "label": "Journal of Glaciology",
+        "url": "https://www.igsoc.org/journal/"
+      },
+      {
+        "label": "RealClimate",
+        "url": "http://www.realclimate.org/"
+      }
+    ],
+    "images": {
+      "activities_hero": {
+        "url": "upload:activities-hero.webp",
+        "alt": "Glacier tongue below a snow-covered peak lit pink at sunrise",
+        "credit": "Photo: Wirestock / Freepik"
+      },
+      "activities_cta": {
+        "url": "upload:activities-cta.webp",
+        "alt": "Snow-covered mountain and glacier front reflected in calm water at sunset",
+        "credit": "Photo: Shutterstock"
+      }
+    }
+  },
+  "image_files": {
+    "hero.webp": "20731699394517bd644f99026bdd5961.webp",
+    "about.webp": "6fa02dc5cb09ac3b579881bcd15f5ecc.webp",
+    "story-andes.webp": "36af11e837b1dacfcd3ed192087d2456.webp",
+    "story-volcanoes.webp": "a32ff821ffdb29f6a4d66bc75092ecaa.webp",
+    "story-tap.webp": "206a8b607857ad3d2b20ad6afa42f2f3.webp",
+    "learning-geomatics.webp": "901108b4423eb403c9906f85bc04c5b4.webp",
+    "learning-field-course.webp": "348b17237693bc0f4ac274db4fd88771.webp",
+    "activities-hero.webp": "ea2b7c1b457c768d56bc660b5a89d318.webp",
+    "activities-cta.webp": "1167af7ec87e8ebcc37733cf93b7b26c.webp"
+  },
+  "associates": [
+    {
+      "key": "rep-argentina",
+      "name": "Rodolfo Javier Iturraspe",
+      "role": "national_representative",
+      "country": "argentina",
+      "organization": "Universidad Nacional de Tierra del Fuego, Antártida e Islas del Atlántico Sur (Ushuaia)",
+      "public": true,
+      "position": 0
+    },
+    {
+      "key": "rep-brazil",
+      "name": "Rafael da Rocha Ribeiro",
+      "role": "national_representative",
+      "country": "brazil",
+      "organization": "Centro Polar e Climático, Universidade Federal do Rio Grande do Sul (Porto Alegre)",
+      "public": true,
+      "position": 1
+    },
+    {
+      "key": "rep-chile",
+      "name": "Gino Casassa",
+      "role": "national_representative",
+      "country": "chile",
+      "organization": "Centro de Estudios Científicos (CECS), Valdivia",
+      "public": true,
+      "position": 2
+    },
+    {
+      "key": "rep-colombia",
+      "name": "Jair Ramírez Cadena",
+      "role": "national_representative",
+      "country": "colombia",
+      "organization": "Instituto Colombiano de Geología y Minería (Ingeominas), Bogotá",
+      "public": true,
+      "position": 3
+    },
+    {
+      "key": "rep-ecuador",
+      "name": "Bolívar Ernesto Cáceres Correa",
+      "role": "national_representative",
+      "country": "ecuador",
+      "organization": "Instituto Nacional de Meteorología e Hidrología (INAMHI), Quito",
+      "public": true,
+      "position": 4
+    },
+    {
+      "key": "rep-mexico",
+      "name": "Hugo Delgado Granados",
+      "role": "national_representative",
+      "country": "mexico",
+      "organization": "Instituto de Geofísica, Universidad Nacional Autónoma de México (UNAM)",
+      "public": true,
+      "position": 5
+    }
+  ],
+  "sites": [
+    {
+      "key": "site-piloto",
+      "kind": "site",
+      "label": "Piloto",
+      "country": "argentina",
+      "lat": -32.9,
+      "lon": -70.0,
+      "name": "Piloto glacier, Las Cuevas basin (Mendoza)",
+      "note": "Mass-balance record of about 20 years.",
+      "position": 0
+    },
+    {
+      "key": "site-martial",
+      "kind": "site",
+      "label": "Cordón Martial",
+      "country": "argentina",
+      "lat": -54.78,
+      "lon": -68.4,
+      "name": "Cordón Martial glaciers (Tierra del Fuego)",
+      "note": "Recent evolution and mass balance, eastern Fuegian Andes.",
+      "position": 1
+    },
+    {
+      "key": "site-upsala",
+      "kind": "site",
+      "label": "Upsala",
+      "country": "argentina",
+      "lat": -50.3,
+      "lon": -73.3,
+      "name": "Upsala Glacier (Lago Argentino)",
+      "note": "Fast-flowing calving glacier in southern Patagonia; recent behaviour studied.",
+      "position": 2
+    },
+    {
+      "key": "site-tres",
+      "kind": "site",
+      "label": "De los Tres",
+      "country": "argentina",
+      "lat": -49.3,
+      "lon": -72.95,
+      "name": "Glaciar De los Tres",
+      "note": "Pioneer mass-balance estimate for a Patagonian glacier.",
+      "position": 3
+    },
+    {
+      "key": "site-zongo",
+      "kind": "site",
+      "label": "Zongo",
+      "country": "bolivia-plurinational-state-of-",
+      "lat": -16.27,
+      "lon": -68.17,
+      "name": "Zongo Glacier",
+      "note": "Mass and energy balance, precipitation and melt; GLACIOCLIM observatory site.",
+      "position": 4
+    },
+    {
+      "key": "site-illimani",
+      "kind": "site",
+      "label": "Illimani",
+      "country": "bolivia-plurinational-state-of-",
+      "lat": -16.65,
+      "lon": -67.77,
+      "name": "Nevado Illimani",
+      "note": "Deep ice core (6,350 m) and decades of photogrammetric records.",
+      "position": 5
+    },
+    {
+      "key": "site-ohiggins",
+      "kind": "site",
+      "label": "O'Higgins",
+      "country": "chile",
+      "lat": -48.9,
+      "lon": -73.0,
+      "name": "O'Higgins Glacier (Southern Patagonian Icefield)",
+      "note": "Retreat dynamics and associated landforms.",
+      "position": 6
+    },
+    {
+      "key": "site-antizana",
+      "kind": "site",
+      "label": "Antizana 15",
+      "country": "ecuador",
+      "lat": -0.47,
+      "lon": -78.15,
+      "name": "Antizana Glacier 15",
+      "note": "Mass balance and surface energy budget; GLACIOCLIM observatory site.",
+      "position": 7
+    },
+    {
+      "key": "site-carihuayrazo",
+      "kind": "site",
+      "label": "Carihuayrazo",
+      "country": "ecuador",
+      "lat": -1.42,
+      "lon": -78.8,
+      "name": "Carihuayrazo",
+      "note": "Mass balance, topography, rainfall, meteorology and hydrology.",
+      "position": 8
+    },
+    {
+      "key": "site-cotopaxi",
+      "kind": "site",
+      "label": "Cotopaxi",
+      "country": "ecuador",
+      "lat": -0.68,
+      "lon": -78.44,
+      "name": "Cotopaxi ice cap",
+      "note": "Ice-volume determination (2004).",
+      "position": 9
+    },
+    {
+      "key": "site-popo",
+      "kind": "site",
+      "label": "Popocatépetl",
+      "country": "mexico",
+      "lat": 19.02,
+      "lon": -98.62,
+      "name": "Popocatépetl glaciers",
+      "note": "Glacier retreat and extinction, and the effect of eruptive activity.",
+      "position": 10
+    },
+    {
+      "key": "site-izta",
+      "kind": "site",
+      "label": "Iztaccíhuatl",
+      "country": "mexico",
+      "lat": 19.18,
+      "lon": -98.64,
+      "name": "Iztaccíhuatl (Ayoloco glacier)",
+      "note": "Ice body characterisation and ice–volcano hazards.",
+      "position": 11
+    },
+    {
+      "key": "venue-valdivia",
+      "kind": "venue",
+      "label": "Valdivia 2003",
+      "country": "chile",
+      "lat": -39.81,
+      "lon": -73.25,
+      "name": "Valdivia, Chile",
+      "note": "Founding meeting, March 2003.",
+      "position": 100
+    },
+    {
+      "key": "venue-mendoza",
+      "kind": "venue",
+      "label": "Mendoza 2006",
+      "country": "argentina",
+      "lat": -32.89,
+      "lon": -68.84,
+      "name": "Mendoza, Argentina",
+      "note": "Fifth workshop, April 2006.",
+      "position": 101
+    },
+    {
+      "key": "venue-lapaz",
+      "kind": "venue",
+      "label": "La Paz 2005",
+      "country": "bolivia-plurinational-state-of-",
+      "lat": -16.5,
+      "lon": -68.15,
+      "name": "La Paz, Bolivia",
+      "note": "Fourth workshop and field course, August 2005.",
+      "position": 102
+    },
+    {
+      "key": "venue-huaraz",
+      "kind": "venue",
+      "label": "Huaraz 2004",
+      "country": "peru",
+      "lat": -9.53,
+      "lon": -77.53,
+      "name": "Huaraz, Peru",
+      "note": "Second workshop, July 2004.",
+      "position": 103
+    },
+    {
+      "key": "venue-foz",
+      "kind": "venue",
+      "label": "Foz do Iguaçu 2005",
+      "country": "brazil",
+      "lat": -25.55,
+      "lon": -54.58,
+      "name": "Foz do Iguaçu, Brazil",
+      "note": "Third workshop, April 2005.",
+      "position": 104
+    },
+    {
+      "key": "venue-mexico",
+      "kind": "venue",
+      "label": "Mexico City 2007",
+      "country": "mexico",
+      "lat": 19.43,
+      "lon": -99.13,
+      "name": "Mexico City, Mexico",
+      "note": "Sixth workshop, May 2007.",
+      "position": 105
+    }
+  ],
+  "activities": [
+    {
+      "key": "act-geomatics-2007",
+      "activity_type": "training",
+      "when_text": "May 2007",
+      "start_date": "2007-05-14",
+      "end_date": "2007-05-20",
+      "where_text": "Mexico City, Mexico",
+      "countries": [
+        "mexico"
+      ],
+      "title": "Workshop on geomatics applied to the study of glaciers",
+      "summary": "Sixth GTNH workshop, held at UNAM. Theory and lab practice on measuring and updating glacier inventories from aerial photographs and satellite images, with instructors from Norway, Switzerland and Mexico.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-mendoza-2006",
+      "activity_type": "meeting",
+      "when_text": "April 2006",
+      "start_date": "2006-04-03",
+      "end_date": "",
+      "where_text": "Mendoza, Argentina",
+      "countries": [
+        "argentina"
+      ],
+      "title": "Fifth GTNH workshop at IANIGLA–CRICYT–CONICET",
+      "summary": "Organised alongside the CONCORD symposium on climate change in the American cordillera, as agreed at the La Paz meeting of 2005.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-lapaz-2005",
+      "activity_type": "training",
+      "when_text": "August 2005",
+      "start_date": "2005-08-01",
+      "end_date": "2005-08-11",
+      "where_text": "La Paz, Bolivia",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "title": "Workshop and glacier mass-balance field course",
+      "summary": "Compared glacier measurement techniques across countries, designed a two-year plan for IHP including a glacier monitoring network, confirmed national representatives and elected a new vice-coordinator.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-foz-2005",
+      "activity_type": "meeting",
+      "when_text": "April 2005",
+      "start_date": "",
+      "end_date": "",
+      "where_text": "Foz do Iguaçu, Brazil",
+      "countries": [
+        "brazil"
+      ],
+      "title": "Meeting within the Workshop on Andean Glaciology",
+      "summary": "Held during the 7th IAHS Scientific Assembly to promote contacts and information exchange, and to settle the details of the La Paz field course.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-huaraz-2004",
+      "activity_type": "meeting",
+      "when_text": "July 2004",
+      "start_date": "",
+      "end_date": "",
+      "where_text": "Huaraz, Peru",
+      "countries": [
+        "peru"
+      ],
+      "title": "Second workshop on mass balance of Andean glaciers",
+      "summary": "Closed the second symposium on Andean glacier mass balance. 33 participants from 14 countries attended, with support from IHP-LAC, INRENA, IRD and ICSI.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-valdivia-2003",
+      "activity_type": "meeting",
+      "when_text": "March 2003",
+      "start_date": "",
+      "end_date": "",
+      "where_text": "Valdivia, Chile",
+      "countries": [
+        "chile"
+      ],
+      "title": "Founding meeting: towards an Andean Glacier Monitoring Network",
+      "summary": "Explored how to set up a network for glacier monitoring through international cooperation, and identified researchers to form the core of the Working Group on Snow and Ice.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-great-ice",
+      "activity_type": "monitoring",
+      "when_text": "Since 1991",
+      "start_date": "",
+      "end_date": "",
+      "where_text": "Bolivia, Peru, Ecuador",
+      "countries": [
+        "bolivia-plurinational-state-of-",
+        "peru",
+        "ecuador"
+      ],
+      "title": "GREAT ICE glacier observation in the tropical Andes",
+      "summary": "Long-term observation of glaciers to document their evolution and role in water resources, started in Bolivia in 1991 and extended to Peru and Ecuador in 1994. Zongo and Antizana are GLACIOCLIM observatory sites.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-piloto",
+      "activity_type": "monitoring",
+      "when_text": "About 20 years of records",
+      "start_date": "",
+      "end_date": "",
+      "where_text": "Mendoza, Argentina",
+      "countries": [
+        "argentina"
+      ],
+      "title": "Mass balance of the Piloto glacier",
+      "summary": "Mass-balance measurements on the Piloto glacier in the Las Cuevas river basin, published as a 20-year series.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-mexican-volcanoes",
+      "activity_type": "monitoring",
+      "when_text": "Studies from 2000",
+      "start_date": "",
+      "end_date": "",
+      "where_text": "Popocatépetl and Iztaccíhuatl, Mexico",
+      "countries": [
+        "mexico"
+      ],
+      "title": "Glacier retreat on Mexican volcanoes",
+      "summary": "Studies of the small glaciers of Popocatépetl, their retreat and extinction, and the effect of eruptive activity on the ice.",
+      "source": "original GTNH site",
+      "public": true
+    },
+    {
+      "key": "act-illimani-core",
+      "activity_type": "monitoring",
+      "when_text": "Published 2003",
+      "start_date": "",
+      "end_date": "",
+      "where_text": "Nevado Illimani, Bolivia",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "title": "Deep ice core from Nevado Illimani",
+      "summary": "A new Andean deep ice core drilled at 6,350 m, later complemented by decades of photogrammetric records of the Illimani glacier group.",
+      "source": "original GTNH site",
+      "public": true
+    }
+  ],
+  "events": [
+    {
+      "name": "gtnh-2007-mexico-city-geomatics-workshop",
+      "title": "Workshop on geomatics applied to the study of glaciers",
+      "start": "2007-05-14",
+      "end": "2007-05-20",
+      "location": "Mexico City, Mexico",
+      "country": "mexico",
+      "subtitle": "Sixth workshop · 14–20 May 2007",
+      "excerpt": "Held at UNAM to refresh the skills of agency, observatory and university staff in glacier inventories and change tracking from aerial photographs and satellite images. Instructors came from Norway, Switzerland and Mexico.",
+      "date_precision": "day"
+    },
+    {
+      "name": "gtnh-2006-mendoza-fifth-workshop",
+      "title": "Workshop at IANIGLA–CRICYT–CONICET",
+      "start": "2006-04-03",
+      "end": "",
+      "location": "Mendoza, Argentina",
+      "country": "argentina",
+      "subtitle": "Fifth workshop · 3 April 2006",
+      "excerpt": "Organised alongside the CONCORD symposium on climate change in the American cordillera, as agreed at the La Paz meeting of 2005.",
+      "date_precision": "day"
+    },
+    {
+      "name": "gtnh-2005-la-paz-field-course",
+      "title": "Workshop and glacier mass-balance field course",
+      "start": "2005-08-01",
+      "end": "2005-08-11",
+      "location": "La Paz, Bolivia",
+      "country": "bolivia-plurinational-state-of-",
+      "subtitle": "Fourth workshop · 1–11 August 2005",
+      "excerpt": "Compared measurement techniques across countries, designed a two-year plan for IHP including a glacier monitoring network, confirmed national representatives and elected a new vice-coordinator.",
+      "date_precision": "day"
+    },
+    {
+      "name": "gtnh-2005-foz-do-iguacu-meeting",
+      "title": "Meeting within the Workshop on Andean Glaciology",
+      "start": "2005-04-01",
+      "end": "",
+      "location": "Foz do Iguaçu, Brazil",
+      "country": "brazil",
+      "subtitle": "Third workshop · April 2005",
+      "excerpt": "Held during the 7th IAHS Scientific Assembly to promote contacts and information exchange, and to settle the details of the La Paz field course.",
+      "date_precision": "month"
+    },
+    {
+      "name": "gtnh-2004-huaraz-second-workshop",
+      "title": "Second workshop on mass balance of Andean glaciers",
+      "start": "2004-07-01",
+      "end": "",
+      "location": "Huaraz, Peru",
+      "country": "peru",
+      "subtitle": "Second workshop · July 2004",
+      "excerpt": "Closed the second symposium on Andean glacier mass balance, supported by IHP-LAC, INRENA, IRD and ICSI. 33 participants from 14 countries attended.",
+      "date_precision": "month"
+    },
+    {
+      "name": "gtnh-2003-valdivia-founding-meeting",
+      "title": "First meeting: towards an Andean Glacier Monitoring Network",
+      "start": "2003-03-01",
+      "end": "",
+      "location": "Valdivia, Chile",
+      "country": "chile",
+      "subtitle": "Founding meeting · March 2003",
+      "excerpt": "Explored how to set up a network for glacier monitoring through international cooperation, and identified researchers to form the core of the Working Group on Snow and Ice.",
+      "date_precision": "month"
+    }
+  ],
+  "publications": [
+    {
+      "key": "strelin-iturraspe-2007",
+      "year": 2007,
+      "title": "Recent evolution and mass balance of Cordón Martial glaciers, Cordillera Fueguina Oriental",
+      "authors": [
+        "Strelin, Jorge",
+        "Iturraspe, Rodolfo"
+      ],
+      "venue": "",
+      "countries": [
+        "argentina"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/strelin-iturraspe-martial_2007.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "leiva-2007",
+      "year": 2007,
+      "title": "20 years of mass balances on the Piloto glacier, Las Cuevas river basin, Mendoza, Argentina",
+      "authors": [
+        "Leiva, J. C."
+      ],
+      "venue": "Global and Planetary Change 59",
+      "countries": [
+        "argentina"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/leiva-global-planet.chan.-59-1-4-pp-10-16_2007.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "skvarca-2003",
+      "year": 2003,
+      "title": "Recent behaviour of Glaciar Upsala, a fast-flowing calving glacier in Lago Argentino, southern Patagonia",
+      "authors": [
+        "Skvarca, Pedro",
+        "et al."
+      ],
+      "venue": "",
+      "countries": [
+        "argentina"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/skvarca2003.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "iturraspe-2002",
+      "year": 2002,
+      "title": "Dinámica de procesos y geoformas vinculadas al retroceso glaciar O'Higgins, Campo de Hielo Patagónico Sur, Chile",
+      "authors": [
+        "Iturraspe, Rodolfo",
+        "et al."
+      ],
+      "venue": "",
+      "countries": [
+        "argentina",
+        "chile"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/iturraspe-glaciar-ohiggins3.pdf",
+      "language": "es",
+      "note": ""
+    },
+    {
+      "key": "popovnin-1999",
+      "year": 1999,
+      "title": "A pioneer mass balance estimate for a Patagonian glacier: Glaciar De los Tres, Argentina",
+      "authors": [
+        "Popovnin, Víctor",
+        "et al."
+      ],
+      "venue": "",
+      "countries": [
+        "argentina"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/popovnic--glaciar-de-los-tres_1999.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "favier-2004",
+      "year": 2004,
+      "title": "One-year measurements of surface heat budget on the ablation zone of Antizana Glacier 15, Ecuadorian Andes",
+      "authors": [
+        "Favier, Vincent",
+        "et al."
+      ],
+      "venue": "Journal of Geophysical Research",
+      "countries": [
+        "ecuador"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/1favier-et-aljgr2004.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "sicart-2003",
+      "year": 2003,
+      "title": "Étude des précipitations et de la fonte sur un glacier tropical: le glacier du Zongo, Bolivie, 16°S",
+      "authors": [
+        "Sicart, Jean E."
+      ],
+      "venue": "IAHS Publication",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/2sicart-et-al-iahs2003.pdf",
+      "language": "fr",
+      "note": ""
+    },
+    {
+      "key": "ramirez-2003",
+      "year": 2003,
+      "title": "A new Andean deep ice core from Nevado Illimani (6350 m), Bolivia",
+      "authors": [
+        "Ramírez, E.",
+        "et al."
+      ],
+      "venue": "Earth and Planetary Science Letters",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/3ramirez-etalepsl2003.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "sicart-ribstein-2002",
+      "year": 2002,
+      "title": "Solid precipitation on a tropical glacier in Bolivia measured with an ultrasonic depth gauge",
+      "authors": [
+        "Sicart, J. E.",
+        "Ribstein, P."
+      ],
+      "venue": "Water Resources Research",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/4sicart-etalwrr2002.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "wagnon-2001",
+      "year": 2001,
+      "title": "Anomalous heat and mass budget of Glaciar Zongo, Bolivia, during the 1997/98 El Niño year",
+      "authors": [
+        "Wagnon, Patrick",
+        "et al."
+      ],
+      "venue": "Journal of Glaciology",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/5wagon-etaljog2001.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "wagnon-1999",
+      "year": 1999,
+      "title": "Energy balance and runoff seasonality of a Bolivian glacier",
+      "authors": [
+        "Wagnon, Patrick",
+        "et al."
+      ],
+      "venue": "Global and Planetary Change",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/6wagnon-etal1999gpc.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "ribstein-1995",
+      "year": 1995,
+      "title": "Tropical climate and glacier hydrology: a case study in Bolivia",
+      "authors": [
+        "Ribstein, P.",
+        "et al."
+      ],
+      "venue": "Journal of Hydrology",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/7risbtein-elaljhydro1995.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "ribeiro-2017-accumulation",
+      "year": 2017,
+      "title": "Accumulation rate in a tropical Andean glacier as a proxy for northern Amazon precipitation",
+      "authors": [
+        "Ribeiro, R. R.",
+        "Simões, J. C.",
+        "Ramirez, E.",
+        "Taupin, J.-D.",
+        "Assayag, E.",
+        "Dani, N."
+      ],
+      "venue": "Theoretical and Applied Climatology 132, 569–578",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "ribeiro-2017-amazon-glaciers",
+      "year": 2017,
+      "title": "The Amazon Glaciers",
+      "authors": [
+        "Ribeiro, R. R.",
+        "Simões, J. C.",
+        "Ramirez, E."
+      ],
+      "venue": "In: Godone, D. (ed.), Glaciers Evolution in a Changing World. InTech, 61–76",
+      "countries": [],
+      "link": "",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "veettil-2017",
+      "year": 2017,
+      "title": "Glacier monitoring and glacier-climate interactions in the tropical Andes: a review",
+      "authors": [
+        "Veettil, B. K.",
+        "Wang, S.",
+        "Souza, S. F.",
+        "Bremer, U. F.",
+        "Simões, J. C."
+      ],
+      "venue": "Journal of South American Earth Sciences 77, 218–246",
+      "countries": [],
+      "link": "",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "ribeiro-2013",
+      "year": 2013,
+      "title": "Forty-six years of environmental records from the Nevado Illimani glacier group, Bolivia, using digital photogrammetry",
+      "authors": [
+        "Ribeiro, R. R.",
+        "Ramirez, E. E.",
+        "Simões, J. C.",
+        "Machaca, A."
+      ],
+      "venue": "Annals of Glaciology 54, 272–278",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "ribeiro-2007",
+      "year": 2007,
+      "title": "Inventory of glacier-front positions using CBERS-2 data: a case study for the Bolivian Andes",
+      "authors": [
+        "Ribeiro, R. R.",
+        "Simões, J. C.",
+        "Arigony-Neto, J.",
+        "Ramirez, E. E."
+      ],
+      "venue": "IAHS-AISH Publication 318, 135–142",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "de-angelis-2003",
+      "year": 2003,
+      "title": "Volcanic eruptions recorded in the Illimani ice core (Bolivia): 1918–1998 and Tambora periods",
+      "authors": [
+        "De Angelis, M.",
+        "Simões, J.",
+        "Bonnaveira, H.",
+        "Taupin, J.-D.",
+        "Delmas, R."
+      ],
+      "venue": "Atmospheric Chemistry and Physics 3, 1725–1741",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "correia-2003",
+      "year": 2003,
+      "title": "Trace elements in South America aerosol during 20th century inferred from a Nevado Illimani ice core, Eastern Bolivian Andes (6350 m asl)",
+      "authors": [
+        "Correia, A. L.",
+        "Freydier, R.",
+        "Delmas, R.",
+        "Simões, J. C.",
+        "Taupin, J.-D.",
+        "Dupré, B.",
+        "Artaxo, P."
+      ],
+      "venue": "Atmospheric Chemistry and Physics 3, 1337–1352",
+      "countries": [
+        "bolivia-plurinational-state-of-"
+      ],
+      "link": "",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "maisincho-2007",
+      "year": 2007,
+      "title": "Glaciares del Ecuador: Antisana y Carihuayrazo. Balance de masa, topografía, pluviometría, meteorología e hidrología",
+      "authors": [
+        "Maisincho, Luis",
+        "et al."
+      ],
+      "venue": "",
+      "countries": [
+        "ecuador"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/1informe2005_versionfinal.pdf",
+      "language": "es",
+      "note": ""
+    },
+    {
+      "key": "caceres-2006",
+      "year": 2006,
+      "title": "El glaciar 15 del Antisana: investigaciones glaciológicas y su relación con el recurso hídrico",
+      "authors": [
+        "Cáceres, Bolívar",
+        "et al."
+      ],
+      "venue": "",
+      "countries": [
+        "ecuador"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/2.29-308-bolivar-caceres-final-version.pdf",
+      "language": "es",
+      "note": ""
+    },
+    {
+      "key": "caceres-2004",
+      "year": 2004,
+      "title": "Determinación del volumen del casquete de hielo del volcán Cotopaxi",
+      "authors": [
+        "Cáceres, Bolívar",
+        "et al."
+      ],
+      "venue": "",
+      "countries": [
+        "ecuador"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/3informe-cotopaxi-2004.pdf",
+      "language": "es",
+      "note": ""
+    },
+    {
+      "key": "julio-miranda-2008",
+      "year": 2008,
+      "title": "Impact of the eruptive activity on glacier evolution at Popocatépetl volcano (México) during 1994–2001",
+      "authors": [
+        "Julio-Miranda, P.",
+        "Delgado-Granados, H.",
+        "Huggel, C.",
+        "Kääb, A."
+      ],
+      "venue": "Journal of Volcanology and Geothermal Research 170, 86–98",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/1.11julio-et-al.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "huggel-2008",
+      "year": 2008,
+      "title": "Evaluation of ASTER and SRTM DEM data for lahar modeling: a case study of lahars from Popocatépetl volcano, Mexico",
+      "authors": [
+        "Huggel, C.",
+        "Schneider, D.",
+        "Julio-Miranda, P.",
+        "Delgado-Granados, H.",
+        "Kääb, A."
+      ],
+      "venue": "Journal of Volcanology and Geothermal Research 170, 99–110",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/2.12huggel_et-al.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "delgado-2007-chronicle",
+      "year": 2007,
+      "title": "Chronicle of a death foretold: extinction of the small-size tropical glaciers of Popocatépetl volcano (México)",
+      "authors": [
+        "Delgado Granados, H.",
+        "Julio Miranda, P.",
+        "Huggel, C.",
+        "Ortega del Valle, S.",
+        "Alatorre Ibargüengoitia, M. A."
+      ],
+      "venue": "Global and Planetary Change 56, 13–22",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/3.09delgado-etal_chronicle.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "delgado-2007-climate",
+      "year": 2007,
+      "title": "Climate change vs. volcanic activity: forcing Mexican glaciers to extinguish and related hazards",
+      "authors": [
+        "Delgado Granados, H."
+      ],
+      "venue": "Proceedings of the First International Conference on the Impact of Climate Change on High-Mountain Systems, IDEAM, Bogotá, 153–168",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/4.10delg~1.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "julio-miranda-2005",
+      "year": 2005,
+      "title": "Glacier melting formation during January 22, 2001, eruption, Popocatépetl volcano (Mexico)",
+      "authors": [
+        "Julio-Miranda, P.",
+        "González-Huesca, A. E.",
+        "Delgado Granados, H.",
+        "Kääb, A."
+      ],
+      "venue": "Zeitschrift für Geomorphologie 140, 95–102",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/5.08delg~1.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "delgado-2005-ayoloco",
+      "year": 2005,
+      "title": "Study of Ayoloco glacier at Iztaccíhuatl volcano (Mexico): hazards related to volcanic activity–ice cover interactions",
+      "authors": [
+        "Delgado Granados, H.",
+        "Julio-Miranda, P.",
+        "Álvarez, R.",
+        "Cabral-Cano, E.",
+        "Cárdenas González, L.",
+        "Correa-Mora, F.",
+        "Luna Alonso, M.",
+        "Huggel, C."
+      ],
+      "venue": "Zeitschrift für Geomorphologie 140, 181–193",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/6.06juli~1.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "julio-miranda-2004",
+      "year": 2004,
+      "title": "Glacier retreat at Popocatépetl volcano",
+      "authors": [
+        "Julio-Miranda, P.",
+        "Delgado Granados, H.",
+        "Kääb, A."
+      ],
+      "venue": "In: Haeberli, W. et al. (eds.), Fluctuations of Glaciers 1995–2000, Vol. VIII. World Glacier Monitoring Service, Zürich",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/7.05juli~1.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "julio-miranda-2003",
+      "year": 2003,
+      "title": "Fast hazard evaluation employing digital photogrammetry: Popocatépetl glaciers, Mexico",
+      "authors": [
+        "Julio Miranda, P.",
+        "Delgado Granados, H."
+      ],
+      "venue": "Geofísica Internacional 42(2), 275–283",
+      "countries": [
+        "mexico"
+      ],
+      "link": "",
+      "language": "en",
+      "note": "The original site links this reference to the file of the 2002 paper by Alvarez and Delgado; the link is left out."
+    },
+    {
+      "key": "alvarez-2002",
+      "year": 2002,
+      "title": "Characterization of a tropical ice body on Iztaccíhuatl volcano, Mexico",
+      "authors": [
+        "Álvarez, R.",
+        "Delgado, H."
+      ],
+      "venue": "Ninth International Conference on Ground Penetrating Radar, Proceedings of SPIE 4758, 438–442",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/8.alvarez-delgado-2002.pdf",
+      "language": "en",
+      "note": ""
+    },
+    {
+      "key": "huggel-2000",
+      "year": 2000,
+      "title": "Glacier monitoring at Popocatépetl volcano, Mexico: glacier shrinkage and possible causes",
+      "authors": [
+        "Huggel, C.",
+        "Delgado, H."
+      ],
+      "venue": "In: Hegg, C., Vonder Mühll, D. (eds.), Beiträge zur Geomorphologie. WSL, Birmensdorf, 97–106",
+      "countries": [
+        "mexico"
+      ],
+      "link": "https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/assets/9.huggel-delgado-2000.pdf",
+      "language": "en",
+      "note": ""
+    }
+  ]
+}

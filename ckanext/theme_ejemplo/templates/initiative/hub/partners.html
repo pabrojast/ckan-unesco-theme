@@ -1,0 +1,66 @@
+{#
+  Initiative hub: pestaña Partners (/group/<name>/partners). Socio destacado,
+  resto de socios, organizaciones del cuestionario y sitios de interés.
+#}
+{% set d = h.theme_ejemplo_hub_data(group_dict) %}
+{% set featured = d.hub.partners | selectattr('featured') | list %}
+{% set others = d.hub.partners | rejectattr('featured') | list %}
+<section class="inh-section">
+  <div class="inh-wrap">
+    {% for p in featured %}
+    <article class="inh-partner-feature">
+      <div>
+        {% if p.eyebrow %}<div class="inh-kicker">{{ p.eyebrow }}</div>{% endif %}
+        <h2 class="inh-h2">{{ p.name }}</h2>
+        {% for para in h.theme_ejemplo_hub_paragraphs(p.text) %}<p>{{ para }}</p>{% endfor %}
+        {% if p.url %}<p><a href="{{ p.url }}" style="font-weight:600">{{ p.url_label or _('Visit the partner site') }}</a></p>{% endif %}
+        {% if p.links %}
+        <h3 style="font-size:16px;margin:20px 0 10px">{{ _('Related pages') }}</h3>
+        <div class="inh-linkrow">{% for link in p.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div>
+        {% endif %}
+      </div>
+      {% if p.logo or p.image %}
+      <div class="inh-partner-media">
+        {% if p.logo %}<div class="inh-logo"><img src="{{ p.logo }}" alt="{{ p.name }}" /></div>{% endif %}
+        {% if p.image %}<figure><img src="{{ p.image }}" alt="{{ p.image_alt }}" />{% if p.image_credit %}<figcaption>{{ p.image_credit }}</figcaption>{% endif %}</figure>{% endif %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+
+    <div class="inh-grid">
+      {% for p in others %}
+      <article class="inh-card">
+        <div class="inh-logo{% if not p.logo %} inh-logo--blank{% endif %}">{% if p.logo %}<img src="{{ p.logo }}" alt="" />{% else %}{{ p.eyebrow or '' }}{% endif %}</div>
+        <h2 style="font-size:20px;margin-bottom:8px">{{ p.name }}</h2>
+        {% for para in h.theme_ejemplo_hub_paragraphs(p.text) %}<p>{{ para }}</p>{% endfor %}
+        {% if p.url %}<a class="inh-btn inh-btn--outline" href="{{ p.url }}">{{ p.url_label or _('Visit') }}</a>{% endif %}
+      </article>
+      {% endfor %}
+      {% for org in ([d.ini.lead] if d.ini.lead else []) + d.ini.partners %}
+      <article class="inh-card">
+        <div class="inh-logo{% if not org.image %} inh-logo--blank{% endif %}">{% if org.image %}<img src="{{ org.image }}" alt="" />{% endif %}</div>
+        <h2 style="font-size:20px;margin-bottom:8px">{{ org.title }}</h2>
+        {% if org.description %}<p>{{ h.markdown_extract(org.description, 220) }}</p>{% endif %}
+        <a class="inh-btn inh-btn--outline" href="{{ org.url }}">{{ _('Organisation page') }}</a>
+      </article>
+      {% endfor %}
+      <article class="inh-card inh-empty">
+        <h2 style="font-size:20px;margin-bottom:8px">{{ _('Add a partner') }}</h2>
+        <p>{{ _('Universities, observatories, agencies and networks working with this initiative can be listed here with a logo, a short description and a link.') }}</p>
+        {% if d.can_manage %}
+        <a class="inh-btn inh-btn--solid" href="{{ h.url_for('theme_ejemplo.initiative_hub_manage_section', name=group_dict.name, section='partners') }}">{{ _('Manage partners') }}</a>
+        {% else %}
+        <p class="inh-small inh-muted" style="margin-top:10px !important">{{ _('Ask the initiative administrators to add your institution.') }}</p>
+        {% endif %}
+      </article>
+    </div>
+
+    {% if d.hub.links %}
+    <div style="margin-top:40px">
+      <h2 class="inh-h2">{{ _('Sites of interest') }}</h2>
+      <div class="inh-linkrow" style="margin-top:14px">{% for link in d.hub.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>

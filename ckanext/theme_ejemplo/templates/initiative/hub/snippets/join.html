@@ -1,0 +1,23 @@
+{#
+  Initiative hub: botones del "request to join" según el visitante.
+  Recibe: join (d.join), style ('solid' | 'light').
+#}
+{% set primary = 'inh-btn--light' if style == 'light' else 'inh-btn--solid' %}
+{% set secondary = 'inh-btn--ghost' if style == 'light' else 'inh-btn--outline' %}
+{% if join.enabled %}
+  {% if join.status == 'anonymous' %}
+    <a class="inh-btn {{ primary }}" href="{{ join.login_url }}">{{ _('Log in to join') }}</a>
+    <a class="inh-btn {{ secondary }}" href="/colab">{{ _('Register') }}</a>
+  {% elif join.status == 'available' %}
+    <a class="inh-btn {{ primary }}" href="{{ join.url }}">{{ _('Join the group') }}</a>
+  {% elif join.status == 'pending' %}
+    <span class="inh-badge inh-badge--warn">{{ _('Your request is awaiting review') }}</span>
+  {% elif join.status == 'member' %}
+    <span class="inh-badge inh-badge--ok">{{ _('You are a member') }}</span>
+  {% elif join.status == 'admin' %}
+    <a class="inh-btn {{ primary }}" href="{{ join.review_url }}">{{ _('Review join requests') }}{% if join.pending_count %} ({{ join.pending_count }}){% endif %}</a>
+  {% endif %}
+{% elif not c.userobj %}
+  <a class="inh-btn {{ primary }}" href="/colab">{{ _('Register') }}</a>
+  <a class="inh-btn {{ secondary }}" href="{{ h.url_for('user.login') }}">{{ _('Log in') }}</a>
+{% endif %}

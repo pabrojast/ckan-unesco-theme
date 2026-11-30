@@ -1,0 +1,8 @@
+{% extends "group/read_base.html" %}
+{# Initiative hub: páginas Activities y Partners. El contenido lo pone
+   ai_water_portal/group_frame.html con la plantilla de `replace`
+   (initiative_hub.HUB_LANDING). #}
+{% block subtitle %}{{ _('Activities') if hub_tab == 'activities' else _('Partners') }} {{ g.template_title_delimiter }} {{ group_dict.display_name }}{% endblock %}
+{% block primary_content_inner %}{% endblock %}
+{% block page_primary_action %}{% endblock %}
+{% block content_action %}{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "initiative/hub/manage/base.html" %}
+{% macro site_form(site) %}
+  <form method="post">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="site_save">
+    {% if site %}<input type="hidden" name="id" value="{{ site.id }}">{% endif %}
+    <div class="inh-row">
+      <div><label>{{ _('Name') }}<input class="form-control" type="text" name="name" maxlength="200" required value="{{ site.name if site else '' }}"></label></div>
+      <div><label>{{ _('Short label for the map') }}<input class="form-control" type="text" name="label" maxlength="60" value="{{ site.label if site else '' }}"></label></div>
+      <div class="inh-narrow"><label>{{ _('Kind') }}
+        <select class="form-control" name="kind">{% for code, label in site_kinds %}<option value="{{ code }}" {% if site and site.kind == code %}selected{% endif %}>{{ _(label) }}</option>{% endfor %}</select></label></div>
+      <div><label>{{ _('Country') }}
+        <select class="form-control" name="country"><option value="">{{ _('No country') }}</option>
+          {% for slug, title in country_choices %}<option value="{{ slug }}" {% if site and site.country == slug %}selected{% endif %}>{{ title }}</option>{% endfor %}</select></label></div>
+    </div>
+    <div class="inh-row">
+      <div class="inh-narrow"><label>{{ _('Latitude') }}<input class="form-control" type="number" step="any" min="-90" max="90" name="lat" required value="{{ site.lat if site else '' }}"></label></div>
+      <div class="inh-narrow"><label>{{ _('Longitude') }}<input class="form-control" type="number" step="any" min="-180" max="180" name="lon" required value="{{ site.lon if site else '' }}"></label></div>
+      <div><label>{{ _('Notes') }}<input class="form-control" type="text" name="note" maxlength="600" value="{{ site.note if site else '' }}"></label></div>
+      <div><label>{{ _('Link (optional)') }}<input class="form-control" type="text" name="url" maxlength="600" value="{{ site.url if site else '' }}"></label></div>
+    </div>
+    <button class="btn btn-primary" type="submit">{{ _('Save') }}</button>
+  </form>
+{% endmacro %}
+{% block manage_body %}
+  <h2>{{ _('Countries of the initiative') }}</h2>
+  <p class="inh-help">{{ _('Countries are the Member States of the portal. The order here is the order of the country buttons on the page. Leave latitude and longitude empty to place the country automatically.') }}</p>
+  <form method="post">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="countries">
+    {% for country in hub.countries + [{'slug': '', 'note': '', 'link_label': '', 'link_url': '', 'lat': none, 'lon': none}] * 3 %}
+    <fieldset>
+      <legend>{% if country.slug %}{{ country_titles.get(country.slug, country.slug) }}{% else %}{{ _('Add a country') }}{% endif %}</legend>
+      <div class="inh-row">
+        <div><label>{{ _('Country') }}
+          <select class="form-control" name="country-{{ loop.index0 }}-slug"><option value="">{{ _('— none (removes this row) —') }}</option>
+            {% for slug, title in country_choices %}<option value="{{ slug }}" {% if country.slug == slug %}selected{% endif %}>{{ title }}</option>{% endfor %}</select></label></div>
+        <div class="inh-narrow"><label>{{ _('Latitude') }}<input class="form-control" type="number" step="any" name="country-{{ loop.index0 }}-lat" value="{{ country.lat if country.lat is not none else '' }}"></label></div>
+        <div class="inh-narrow"><label>{{ _('Longitude') }}<input class="form-control" type="number" step="any" name="country-{{ loop.index0 }}-lon" value="{{ country.lon if country.lon is not none else '' }}"></label></div>
+      </div>
+      <label>{{ _('Note shown in the country panel') }}<textarea class="form-control" name="country-{{ loop.index0 }}-note" rows="2" maxlength="800">{{ country.note }}</textarea></label>
+      <div class="inh-row">
+        <div><label>{{ _('Extra link: label') }}<input class="form-control" type="text" name="country-{{ loop.index0 }}-link_label" maxlength="160" value="{{ country.link_label }}"></label></div>
+        <div><label>{{ _('Extra link: address') }}<input class="form-control" type="text" name="country-{{ loop.index0 }}-link_url" maxlength="600" value="{{ country.link_url }}"></label></div>
+      </div>
+    </fieldset>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit">{{ _('Save countries') }}</button>
+  </form>
+
+  <h2 style="margin-top:32px">{{ _('Sites of work and venues') }} ({{ sites | length }})</h2>
+  <fieldset><legend>{{ _('Add a site') }}</legend>{{ site_form(None) }}</fieldset>
+  {% for site in sites %}
+  <fieldset>
+    <legend>{{ site.name }}</legend>
+    {{ site_form(site) }}
+    <form method="post" class="inh-inline" style="margin-top:8px">
+      {{ h.csrf_input() }}
+      <input type="hidden" name="op" value="site_delete"><input type="hidden" name="id" value="{{ site.id }}">
+      <button class="btn btn-danger btn-sm" type="submit">{{ _('Remove') }}</button>
+    </form>
+  </fieldset>
+  {% endfor %}
+{% endblock %}

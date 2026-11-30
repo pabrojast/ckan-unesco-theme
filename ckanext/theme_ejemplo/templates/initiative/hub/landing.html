@@ -1,0 +1,510 @@
+{#
+  Initiative hub: portada del formato nuevo de página de iniciativa
+  (/group/<name> sin parámetros). Una sola página con anclas: hero y cifras,
+  About, dashboard de "Working locations and activities", Datasets, Data
+  stories, Events, News, Publications, Learning, Members y Contribute.
+
+  Los datos vienen de h.theme_ejemplo_hub_data (initiative_hub.page_data). El
+  dashboard se pinta entero en el servidor; public/js/initiative-hub.js añade
+  el mapa, los gráficos y los filtros.
+#}
+{% set d = h.theme_ejemplo_hub_data(group_dict) %}
+{% set gname = group_dict.name %}
+{% set dash = d.dashboard %}
+{% set intros = d.hub.intros %}
+<div class="inh" data-group="{{ gname }}" style="--inh-accent: {{ d.hub.accent }};">
+
+  {% include "initiative/hub/snippets/crumbs.html" %}
+
+  {# ---------- Hero y cifras ---------- #}
+  <section class="inh-hero" aria-labelledby="inh-title">
+    <div class="inh-wrap inh-hero-main">
+      <div class="inh-hero-text">
+        {% if d.eyebrow %}<div class="inh-hero-eyebrow">{{ d.eyebrow }}</div>{% endif %}
+        <h1 id="inh-title">{{ d.title }}{% if d.title_accent %} <span>{{ d.title_accent }}</span>{% endif %}</h1>
+        {% if d.summary %}<p class="inh-hero-summary">{{ d.summary }}</p>{% endif %}
+      </div>
+      {% if d.hero_image.url %}
+      <figure>
+        <img src="{{ d.hero_image.url }}" alt="{{ d.hero_image.alt }}" />
+        {% if d.hero_image.credit %}<figcaption>{{ d.hero_image.credit }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+    </div>
+    <div class="inh-wrap inh-stats">
+      {% for s in d.stats %}
+      <a class="inh-stat" href="{{ s.href }}"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% with on_landing = true, current = 'overview' %}{% include "initiative/hub/snippets/nav.html" %}{% endwith %}
+
+  {# ---------- About ---------- #}
+  <section id="about" class="inh-section inh-section--white">
+    <div class="inh-wrap">
+      <div class="inh-about">
+        <div class="inh-about-text">
+          <h2 class="inh-h2" style="margin-bottom:16px !important">{{ d.about.title }}</h2>
+          {% for para in d.about.paragraphs %}<p>{{ para }}</p>{% endfor %}
+          <p style="font-size:16px !important"><a href="{{ d.urls.partners }}" style="font-weight:600">{{ _('See partners and collaborations') }}</a></p>
+        </div>
+        {% if d.about.image.url %}
+        <figure>
+          <img src="{{ d.about.image.url }}" alt="{{ d.about.image.alt }}" />
+          {% if d.about.image.credit %}<figcaption>{{ d.about.image.credit }}</figcaption>{% endif %}
+        </figure>
+        {% endif %}
+      </div>
+      {% if d.about.cards %}
+      <div class="inh-themes">
+        {% for card in d.about.cards %}
+        <div><h3>{{ card.title }}</h3><p>{{ card.text }}</p></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# ---------- Dashboard: locations & activities ---------- #}
+  <section id="locations" class="inh-section" data-inh-dashboard data-inh-filter-root>
+    <div class="inh-wrap">
+      <h2 class="inh-h2">{{ _('Working locations and activities') }}</h2>
+      <p class="inh-lead" style="margin-bottom:24px !important">{{ intros.dashboard or _('Where the members of this initiative work and what they report. Pick a country or a type of activity to filter the map, the figures and the lists.') }}</p>
+
+      <div class="inh-kpis">
+        <div class="inh-kpi"><strong data-inh-kpi="activities">{{ dash.kpis.activities }}</strong><span>{{ _('Public activities') }}</span></div>
+        <div class="inh-kpi"><strong>{{ dash.kpis.countries }}</strong><span>{{ _('Countries') }}</span></div>
+        <div class="inh-kpi"><strong>{{ dash.kpis.sites }}</strong><span>{{ _('Sites of work') }}</span></div>
+        <div class="inh-kpi"><strong>{{ dash.kpis.venues }}</strong><span>{{ _('Meeting venues') }}</span></div>
+        <div class="inh-kpi"><strong>{{ dash.kpis.representatives }}</strong><span>{{ _('National representatives') }}</span></div>
+      </div>
+
+      <div class="inh-filters">
+        {% if dash.countries %}
+        <div>
+          <div class="inh-filter-label" id="inh-d-country">{{ _('Country') }}</div>
+          <div class="inh-chips" role="group" aria-labelledby="inh-d-country">
+            <button type="button" class="inh-chip" data-inh-country="" aria-pressed="true">{{ _('All countries') }}</button>
+            {% for country in dash.countries %}
+            <button type="button" class="inh-chip" data-inh-country="{{ country.slug }}" aria-pressed="false">{{ country.title }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% if dash.types | length > 1 %}
+        <div>
+          <div class="inh-filter-label" id="inh-d-type">{{ _('Type of activity') }}</div>
+          <div class="inh-chips" role="group" aria-labelledby="inh-d-type">
+            <button type="button" class="inh-chip" data-inh-type="" aria-pressed="true">{{ _('All types') }}</button>
+            {% for t in dash.types %}
+            <button type="button" class="inh-chip" data-inh-type="{{ t.code }}" aria-pressed="false">{{ d.type_labels[t.code] }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="inh-dash">
+        <div class="inh-card inh-dash-map">
+          <div id="inh-map" class="inh-map" role="img" aria-label="{{ _('Map of the sites of work and meeting venues of this initiative') }}" hidden></div>
+          <div class="inh-legend">
+            <span><i class="dot"></i>{{ _('Monitored site') }}</span>
+            <span><i></i>{{ _('Meeting or training venue') }}</span>
+            <span><i class="ring"></i>{{ _('Country, sized by reported activities') }}</span>
+            <span><i class="hot"></i>{{ _('Selected country') }}</span>
+          </div>
+          <details>
+            <summary>{{ _('Sites and venues as a list') }}</summary>
+            <div class="inh-scroll">
+              <table class="inh-table">
+                <thead><tr><th>{{ _('Name') }}</th><th>{{ _('Kind') }}</th><th>{{ _('Country') }}</th><th>{{ _('Notes') }}</th></tr></thead>
+                <tbody>
+                  {% for site in dash.sites %}
+                  <tr data-inh-site data-countries="{{ site.country }}">
+                    <td>{% if site.url %}<a href="{{ site.url }}">{{ site.name }}</a>{% else %}{{ site.name }}{% endif %}</td>
+                    <td>{{ d.kind_labels[site.kind] }}</td>
+                    <td>{{ (dash.countries | selectattr('slug', 'equalto', site.country) | map(attribute='title') | first) or '' }}</td>
+                    <td>{{ site.note }}</td>
+                  </tr>
+                  {% else %}
+                  <tr><td colspan="4">{{ _('No sites recorded yet.') }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="inh-card inh-dash-panel">
+          {# Resumen (todos los países) #}
+          <div data-inh-country-panel="">
+            <div class="inh-country-head"><h3>{{ _('All countries') }}</h3></div>
+            <div class="inh-scroll" style="margin-top:12px">
+              <table class="inh-table">
+                <thead><tr><th>{{ _('Country') }}</th><th>{{ _('National representative') }}</th><th>{{ _('Sites') }}</th><th>{{ _('Activities') }}</th></tr></thead>
+                <tbody>
+                  {% for country in dash.countries %}
+                  <tr>
+                    <td><button type="button" class="inh-chip" style="min-height:36px;padding:0 14px;font-size:14px" data-inh-country-pick="{{ country.slug }}">{{ country.title }}</button></td>
+                    <td>{% if country.representative %}{{ country.representative.name }}{% else %}<span class="inh-badge inh-badge--warn">{{ _('To be confirmed') }}</span>{% endif %}</td>
+                    <td>{{ country.sites | length }}</td>
+                    <td>{{ country.count }}</td>
+                  </tr>
+                  {% else %}
+                  <tr><td colspan="4">{{ _('No countries listed yet.') }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {# Un panel por país: sin JavaScript se ven todos, uno tras otro #}
+          {% for country in dash.countries %}
+          <div data-inh-country-panel="{{ country.slug }}" data-inh-enhance-hide>
+            {% if country.image %}<img class="inh-country-photo" src="{{ country.image }}" alt="" loading="lazy" />{% endif %}
+            <div class="inh-country-head" style="margin-top:14px">
+              <h3>{{ country.title }}</h3>
+              {% if country.representative %}
+              <span class="inh-badge inh-badge--ok">{{ _('National representative') }}</span>
+              {% else %}
+              <span class="inh-badge inh-badge--warn">{{ _('Representative to be confirmed') }}</span>
+              {% endif %}
+            </div>
+            {% if country.representative %}
+            <p style="margin-top:10px !important"><strong>{{ country.representative.name }}</strong>{% if country.representative.organization %}<br /><span class="inh-muted">{{ country.representative.organization }}</span>{% endif %}</p>
+            {% else %}
+            <p class="inh-muted" style="margin-top:10px !important">{{ _('No national representative is listed yet. Members from this country can nominate one through the group administrators.') }}</p>
+            {% endif %}
+            {% if country.note %}<p style="margin-top:12px !important;color:var(--inh-body) !important">{{ country.note }}</p>{% endif %}
+
+            <div class="inh-panel-block" style="margin-top:16px">
+              <h4>{{ _('Sites of work') }}</h4>
+              <ul>
+                {% for index in country.sites %}{% set site = dash.sites[index] %}
+                <li><strong>{{ site.name }}</strong>{% if site.kind == 'venue' %} <span>· {{ d.kind_labels.venue }}</span>{% endif %}{% if site.note %}<br /><span>{{ site.note }}</span>{% endif %}</li>
+                {% else %}
+                <li class="inh-muted">{{ _('No sites are recorded yet for this country.') }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <div class="inh-panel-block" style="margin-top:16px">
+              <h4>{{ _('Reported activities') }}</h4>
+              <ul>
+                {% for index in country.activities %}{% set a = dash.activities[index] %}
+                <li data-inh-activity data-type="{{ a.activity_type }}" data-countries="{{ a.countries | join(' ') }}">
+                  <span class="inh-badge inh-badge--{{ a.activity_type }}">{{ d.type_labels[a.activity_type] }}</span>
+                  {% if a.when_text %}<span>{{ a.when_text }}</span>{% endif %}
+                  <div style="font-weight:600;margin-top:4px">{% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</div>
+                  {% if a.where_text %}<span>{{ a.where_text }}</span>{% endif %}
+                </li>
+                {% else %}
+                <li class="inh-muted">{{ _('No public activities reported yet for this country.') }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <div class="inh-panel-actions" style="margin-top:16px">
+              <a class="inh-btn inh-btn--outline" href="{{ country.url }}">{{ _('Country page') }}</a>
+              <a class="inh-btn inh-btn--outline" href="/dataset/new">{{ _('Add data for this country') }}</a>
+              <a class="inh-btn inh-btn--solid" href="{{ d.urls.report }}&amp;country={{ country.slug }}">{{ _('Report an activity') }}</a>
+              {% if country.link_url %}<a class="inh-btn inh-btn--outline" href="{{ country.link_url }}">{{ country.link_label or _('More information') }}</a>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if dash.activities %}
+      <div class="inh-charts" data-inh-charts hidden>
+        <div class="inh-card"><h3>{{ _('Activities by type') }}</h3><div class="inh-chart"><canvas id="inh-chart-type" aria-label="{{ _('Activities by type') }}" role="img"></canvas></div></div>
+        <div class="inh-card"><h3>{{ _('Activities by year') }}</h3><div class="inh-chart"><canvas id="inh-chart-year" aria-label="{{ _('Activities by year') }}" role="img"></canvas></div></div>
+      </div>
+
+      <div class="inh-card" style="margin-top:24px">
+        <div class="inh-head" style="margin-bottom:8px">
+          <div><h3 style="margin:0">{{ _('Reported activities') }}</h3>
+            <p class="inh-muted inh-small" aria-live="polite" data-inh-count data-template="{{ _('Showing {shown} of {total} public activities') }}">{{ _('Showing {shown} of {total} public activities').replace('{shown}', dash.activities | length | string).replace('{total}', dash.activities | length | string) }}</p></div>
+          <a class="inh-btn inh-btn--outline" href="{{ d.urls.activities }}">{{ _('Explore all activities') }}</a>
+        </div>
+        <div class="inh-scroll">
+          <table class="inh-table">
+            <thead><tr><th>{{ _('Activity') }}</th><th>{{ _('Type') }}</th><th>{{ _('When') }}</th><th>{{ _('Where') }}</th></tr></thead>
+            <tbody>
+              {% for a in dash.activities %}
+              <tr data-inh-activity data-type="{{ a.activity_type }}" data-countries="{{ a.countries | join(' ') }}">
+                <td>{% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</td>
+                <td><span class="inh-badge inh-badge--{{ a.activity_type }}">{{ d.type_labels[a.activity_type] }}</span></td>
+                <td>{{ a.when_text }}</td>
+                <td>{{ a.where_text }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="inh-muted" data-inh-none hidden style="margin-top:12px !important">{{ _('No public activities match these filters') }}</p>
+      </div>
+      {% else %}
+      <div class="inh-empty" style="margin-top:24px">
+        <h3>{{ _('No public activities yet') }}</h3>
+        <p>{{ _('Activities reported under this initiative will appear here.') }}</p>
+      </div>
+      {% endif %}
+
+      <p style="margin-top:20px !important"><a href="{{ d.urls.activities }}" style="font-weight:600">{{ _('Explore all activities') }}</a> · <a href="{{ d.urls.report }}">{{ _('Report an activity (login required)') }}</a></p>
+      <script type="application/json" id="inh-dashboard-data">{{ d.dashboard_json | safe }}</script>
+    </div>
+  </section>
+
+  {# ---------- Datasets ---------- #}
+  <section id="datasets" class="inh-section inh-section--white">
+    <div class="inh-wrap">
+      <div class="inh-head">
+        <div><h2 class="inh-h2">{{ _('Datasets and map layers') }}</h2>
+          <p class="inh-lead">{{ intros.datasets or _('Any member can publish data to the catalogue of this initiative. Spatial files appear automatically in the geospatial viewer.') }}</p></div>
+        <a class="inh-btn inh-btn--outline" href="{{ d.urls.datasets }}">{{ _('Browse all datasets') }} ({{ d.datasets_count }})</a>
+      </div>
+      <div class="inh-grid">
+        {% if d.datasets %}
+        <div class="inh-card" style="flex:2 1 520px">
+          <ul class="inh-list-links">
+            {% for pkg in d.datasets %}
+            <li><a href="{{ h.url_for(pkg.type ~ '.read', id=pkg.name) }}">{{ pkg.title or pkg.name }}</a>
+              <span>{% if pkg.organization %}{{ pkg.organization.title }}{% endif %}{% set formats = h.dict_list_reduce(pkg.resources, 'format') %}{% if formats %} · {{ formats[:4] | join(', ') }}{% endif %}</span></li>
+            {% endfor %}
+          </ul>
+          <a class="inh-btn inh-btn--solid" href="/dataset/new">{{ _('Add a dataset') }}</a>
+        </div>
+        {% else %}
+        <div class="inh-card inh-empty">
+          <h3>{{ _('No datasets yet') }}</h3>
+          <p>{{ _('Datasets added by members will be listed here, newest first.') }}</p>
+          <a class="inh-btn inh-btn--solid" href="/dataset/new">{{ _('Add a dataset') }}</a>
+        </div>
+        {% endif %}
+        {% if d.hub.dataset_suggestions %}
+        <div class="inh-card">
+          <h3>{{ _('Suggested first uploads') }}</h3>
+          <ul class="inh-bullets">
+            {% for item in d.hub.dataset_suggestions %}<li><strong>{{ item.title }}</strong>{% if item.text %} – {{ item.text }}{% endif %}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if d.hub.dataset_note %}
+        <div class="inh-card">
+          <h3>{{ _('Metadata for every dataset') }}</h3>
+          <p>{{ d.hub.dataset_note }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Data stories ---------- #}
+  <section id="stories" class="inh-section">
+    <div class="inh-wrap">
+      <div class="inh-head">
+        <div><h2 class="inh-h2">{{ _('Data stories') }}</h2>
+          <p class="inh-lead">{{ intros.stories or _('Combine maps, charts and text to explain what the data show.') }}</p></div>
+        <a class="inh-btn inh-btn--outline" href="/data-stories/list">{{ _('All data stories on IHP-WINS') }}</a>
+      </div>
+      <div class="inh-grid">
+        {% for story in d.stories %}
+        <article class="inh-card">
+          <div class="inh-kicker">{{ _('Data story') }}</div>
+          <h3><a href="/data-stories/{{ story.slug or story.id }}">{{ story.title }}</a></h3>
+          {% if story.abstract %}<p>{{ h.markdown_extract(story.abstract, 220) }}</p>{% endif %}
+        </article>
+        {% endfor %}
+        {% if not d.stories %}
+        {% for idea in d.hub.story_ideas %}
+        <article class="inh-card">
+          {% if idea.image %}<figure><img src="{{ idea.image }}" alt="{{ idea.alt }}" loading="lazy" />{% if idea.credit %}<figcaption>{{ idea.credit }}</figcaption>{% endif %}</figure>{% endif %}
+          <div class="inh-kicker">{{ _('Story idea') }}</div>
+          <h3>{{ idea.title }}</h3>
+          <p>{{ idea.text }}</p>
+          <a class="inh-btn inh-btn--outline" href="/data-stories/list">{{ _('Start this story') }}</a>
+        </article>
+        {% else %}
+        <div class="inh-card inh-empty"><h3>{{ _('No data stories yet') }}</h3><p>{{ _('Stories linked to this initiative will appear here.') }}</p></div>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Events ---------- #}
+  <section id="events" class="inh-section inh-section--white">
+    <div class="inh-wrap">
+      <div class="inh-head">
+        <div><h2 class="inh-h2">{{ _('Events and meetings') }}</h2>
+          <p class="inh-lead">{{ intros.events or _('Workshops, courses, webinars and meetings of this initiative.') }}</p></div>
+        <a class="inh-btn inh-btn--outline" href="/water-events_edit?initiative={{ gname | urlencode }}">{{ _('Post an event') }}</a>
+      </div>
+      {% if d.events_upcoming %}
+      <h3 style="font-size:18px;margin-bottom:4px">{{ _('Upcoming events') }}</h3>
+      <ol class="inh-timeline">
+        {% for e in d.events_upcoming %}
+        <li><div class="inh-timeline-when"><strong>{{ e.year }}</strong><span>{{ e.location }}</span></div>
+          <div class="inh-timeline-what"><div class="inh-kicker">{{ e.tag or e.when }}</div><h3><a href="{{ e.url }}">{{ e.title }}</a></h3>{% if e.summary %}<p>{{ e.summary }}</p>{% endif %}</div></li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="inh-notice"><strong>{{ _('Upcoming events') }}</strong> – {{ _('none announced yet. Events posted by members appear here and in the IHP-WINS calendar.') }}</div>
+      {% endif %}
+      {% if d.events_past %}
+      <h3 style="font-size:18px;margin:28px 0 4px">{{ _('Past events') }}</h3>
+      <ol class="inh-timeline">
+        {% for e in d.events_past %}
+        <li><div class="inh-timeline-when"><strong>{{ e.year }}</strong><span>{{ e.location }}</span></div>
+          <div class="inh-timeline-what"><div class="inh-kicker">{{ e.tag or e.when }}</div><h3><a href="{{ e.url }}">{{ e.title }}</a></h3>{% if e.summary %}<p>{{ e.summary }}</p>{% endif %}</div></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </div>
+  </section>
+
+  {# ---------- News ---------- #}
+  <section id="news" class="inh-section">
+    <div class="inh-wrap">
+      <div class="inh-head">
+        <div><h2 class="inh-h2">{{ _('Latest news') }}</h2>
+          <p class="inh-lead">{{ intros.news or _('Results, field campaigns, calls and announcements from this community.') }}</p></div>
+        <a class="inh-btn inh-btn--outline" href="/water-news_edit?initiative={{ gname | urlencode }}">{{ _('Share news') }}</a>
+      </div>
+      <div class="inh-grid">
+        {% for item in d.news %}
+        <article class="inh-card">
+          {% if item.image %}<figure><img src="{{ item.image }}" alt="" loading="lazy" /></figure>{% endif %}
+          {% if item.date %}<div class="inh-kicker">{{ h.render_datetime(item.date) }}</div>{% endif %}
+          <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+          {% if item.summary %}<p>{{ h.markdown_extract(item.summary, 200) }}</p>{% endif %}
+        </article>
+        {% else %}
+        <div class="inh-card inh-empty"><h3>{{ _('No news yet') }}</h3><p>{{ _('News related to this initiative will appear here.') }}</p></div>
+        {% endfor %}
+      </div>
+      {% if d.news_count > 3 %}<p style="margin-top:16px !important"><a href="{{ d.urls.news }}" style="font-weight:600">{{ _('All news') }} ({{ d.news_count }})</a></p>{% endif %}
+    </div>
+  </section>
+
+  {# ---------- Publications ---------- #}
+  <section id="publications" class="inh-section inh-section--white" data-inh-pubs>
+    <div class="inh-wrap">
+      <div class="inh-head">
+        <div><h2 class="inh-h2">{{ _('Publications') }}</h2>
+          <p class="inh-lead">{{ intros.publications or _('Papers, reports and other documents shared by the members of this initiative.') }}</p></div>
+        <a class="inh-btn inh-btn--outline" href="{{ h.url_for('documents.new', group=gname) }}">{{ _('Submit a publication') }}</a>
+      </div>
+      {% if d.publications %}
+      {% if d.publication_areas | length > 1 %}
+      <div class="inh-chips" role="group" aria-label="{{ _('Filter by study area') }}" style="margin-bottom:16px">
+        <button type="button" class="inh-chip" data-inh-area="" aria-pressed="true">{{ _('All') }}</button>
+        {% for area in d.publication_areas %}
+        <button type="button" class="inh-chip" data-inh-area="{{ area }}" aria-pressed="false">{{ area }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <p class="inh-muted inh-small" aria-live="polite" data-inh-pub-count data-template="{{ _('Showing {shown} of {total} references') }}">{{ _('Showing {shown} of {total} references').replace('{shown}', d.publications | length | string).replace('{total}', d.publications | length | string) }}</p>
+      <ul class="inh-pubs">
+        {% for pub in d.publications %}
+        <li data-inh-pub data-areas="{{ pub.areas | join('|') }}">
+          <div class="inh-pub-year">{{ pub.year }}</div>
+          <div class="inh-pub-main"><a href="{{ pub.url }}">{{ pub.title }}</a>
+            <div>{{ pub.authors }}{% if pub.authors and pub.venue %} · {% endif %}{% if pub.venue %}<em>{{ pub.venue }}</em>{% endif %}</div></div>
+          <div class="inh-pub-side">
+            {% for area in pub.areas %}<span class="inh-badge">{{ area }}</span>{% endfor %}
+            {% if pub.link %}<a href="{{ pub.link }}">{{ _('View original file') }}</a>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if d.publications_count > d.publications | length %}<p style="margin-top:16px !important"><a href="{{ d.urls.publications }}" style="font-weight:600">{{ _('All documents') }} ({{ d.publications_count }})</a></p>{% endif %}
+      {% else %}
+      <div class="inh-card inh-empty"><h3>{{ _('No publications yet') }}</h3><p>{{ _('Documents added to this initiative will be listed here.') }}</p></div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# ---------- Learning ---------- #}
+  <section id="learning" class="inh-section">
+    <div class="inh-wrap">
+      <div class="inh-head">
+        <div><h2 class="inh-h2">{{ _('Training and learning materials') }}</h2>
+          <p class="inh-lead">{{ intros.learning or _('Course slides, tutorials, recorded talks and manuals published through IHP-WINS Learning and linked to this initiative.') }}</p></div>
+        <a class="inh-btn inh-btn--outline" href="/learning/">{{ _('IHP-WINS Learning') }}</a>
+      </div>
+      <div class="inh-grid">
+        {% for item in d.learning %}
+        <article class="inh-card"><div class="inh-kicker">{{ _('Learning') }}</div><h3><a href="{{ item.url }}">{{ item.title }}</a></h3>{% if item.summary %}<p>{{ h.markdown_extract(item.summary, 200) }}</p>{% endif %}</article>
+        {% endfor %}
+        {% for item in d.hub.learning_highlights %}
+        <article class="inh-card">
+          {% if item.image %}<figure><img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" />{% if item.credit %}<figcaption>{{ item.credit }}</figcaption>{% endif %}</figure>{% endif %}
+          {% if item.meta %}<div class="inh-kicker">{{ item.meta }}</div>{% endif %}
+          <h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+        {% endfor %}
+        <article class="inh-card inh-empty">
+          <h3>{{ _('Share your training material') }}</h3>
+          <p>{{ _('Slides, exercises, videos, webinars and manuals, in any language of the initiative.') }}</p>
+          <a class="inh-btn inh-btn--solid" href="/learning/">{{ _('Add training material') }}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Members ---------- #}
+  <section id="members" class="inh-section inh-section--white">
+    <div class="inh-wrap">
+      <h2 class="inh-h2">{{ _('Members') }}</h2>
+      <p class="inh-lead" style="margin-bottom:24px !important">{{ intros.members or _('The people behind this initiative. National representatives are the link between the group and the specialists of each country.') }}</p>
+      <div class="inh-people">
+        {% for person in d.associates %}
+        <article class="inh-person">
+          <div class="inh-avatar" aria-hidden="true">{{ person.initials }}</div>
+          <div><strong>{{ person.name }}</strong>
+            <span>{{ d.role_labels[person.role] }}{% if person.country_title %} · {{ person.country_title }}{% endif %}</span>
+            {% if person.organization %}<span>{{ person.organization }}</span>{% endif %}</div>
+        </article>
+        {% endfor %}
+        {% if d.vacancies.coordinator %}
+        <article class="inh-person inh-person--open"><div class="inh-avatar" aria-hidden="true">?</div><div><strong>{{ _('Coordinator') }}</strong><span>{{ _('To be confirmed by the group.') }}</span></div></article>
+        {% endif %}
+        {% if d.vacancies.vice_coordinator %}
+        <article class="inh-person inh-person--open"><div class="inh-avatar" aria-hidden="true">?</div><div><strong>{{ _('Vice-Coordinator') }}</strong><span>{{ _('To be confirmed by the group.') }}</span></div></article>
+        {% endif %}
+        {% if d.vacancies.countries %}
+        <article class="inh-person inh-person--open"><div class="inh-avatar" aria-hidden="true">?</div><div><strong>{{ d.vacancies.countries | join(', ') }}</strong><span>{{ _('National representatives to be confirmed.') }}</span></div></article>
+        {% endif %}
+      </div>
+      <p style="margin-top:16px !important"><a href="{{ d.urls.members }}" style="font-weight:600">{{ _('Members with an IHP-WINS account') }}</a></p>
+      <div class="inh-join">
+        <div><h3>{{ _('Join this initiative') }}</h3>
+          <p class="inh-muted">{{ _('Register on IHP-WINS, ask to join, and contribute data, activities, news, events and publications.') }}</p></div>
+        <div class="inh-cta-actions">{% with join = d.join, style = 'solid' %}{% include "initiative/hub/snippets/join.html" %}{% endwith %}</div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Contribute ---------- #}
+  <section id="contribute" class="inh-section">
+    <div class="inh-wrap">
+      <h2 class="inh-h2">{{ _('Contribute') }}</h2>
+      <p class="inh-lead" style="margin-bottom:24px !important">{{ intros.contribute or _('Share your experience, data and research with the community. Everything you add under this initiative appears in the sections above.') }}</p>
+      <div class="inh-grid">
+        <div class="inh-card"><h3>{{ _('Datasets and GIS layers') }}</h3><p>{{ _('Upload tables, shapefiles, GeoJSON or web map layers. They join the catalogue and the geospatial viewer.') }}</p><a class="inh-btn inh-btn--outline" href="/dataset/new">{{ _('Add a dataset') }}</a></div>
+        <div class="inh-card"><h3>{{ _('Data stories') }}</h3><p>{{ _('Build a narrative with maps, charts and text around a place, a basin or a campaign.') }}</p><a class="inh-btn inh-btn--outline" href="/data-stories/list">{{ _('Create a data story') }}</a></div>
+        <div class="inh-card"><h3>{{ _('News') }}</h3><p>{{ _('Share results, field campaigns, calls and announcements with the community.') }}</p><a class="inh-btn inh-btn--outline" href="/water-news_edit?initiative={{ gname | urlencode }}">{{ _('Share news') }}</a></div>
+        <div class="inh-card"><h3>{{ _('Activities') }}</h3><p>{{ _('Report research, monitoring, training and outreach through the IHP-IX form (login required). Activities you make public appear in the Activities tab.') }}</p><a class="inh-btn inh-btn--outline" href="{{ d.urls.report }}">{{ _('Report an activity') }}</a></div>
+        <div class="inh-card"><h3>{{ _('Events') }}</h3><p>{{ _('Post workshops, field courses, webinars and meetings, with dates and registration links.') }}</p><a class="inh-btn inh-btn--outline" href="/water-events_edit?initiative={{ gname | urlencode }}">{{ _('Post an event') }}</a></div>
+        <div class="inh-card"><h3>{{ _('Publications') }}</h3><p>{{ _('Submit papers, reports and theses, and link them to the datasets behind them.') }}</p><a class="inh-btn inh-btn--outline" href="{{ h.url_for('documents.new', group=gname) }}">{{ _('Submit a publication') }}</a></div>
+        <div class="inh-card"><h3>{{ _('Training materials') }}</h3><p>{{ _('Publish course slides, tutorials, videos and manuals in IHP-WINS Learning.') }}</p><a class="inh-btn inh-btn--outline" href="/learning/">{{ _('Add training material') }}</a></div>
+      </div>
+    </div>
+  </section>
+
+  {% include "initiative/hub/snippets/credit.html" %}
+</div>

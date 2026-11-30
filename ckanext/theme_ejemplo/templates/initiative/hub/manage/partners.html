@@ -1,0 +1,58 @@
+{% extends "initiative/hub/manage/base.html" %}
+{% block manage_body %}
+  <p class="inh-help">{{ _('Institutions and programmes shown in the Partners tab. A featured partner gets a wide block with its own image. To remove a partner, empty its name and save.') }}</p>
+  <form method="post" enctype="multipart/form-data">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="partners">
+    {% set blank = {'name': '', 'eyebrow': '', 'text': '', 'url': '', 'url_label': '', 'logo': '', 'image': '', 'image_alt': '', 'image_credit': '', 'featured': false, 'links': []} %}
+    {% for partner in hub.partners + [blank, blank] %}
+    {% set i = loop.index0 %}
+    <fieldset>
+      <legend>{{ partner.name or _('Add a partner') }}</legend>
+      <div class="inh-row">
+        <div><label>{{ _('Name') }}<input class="form-control" type="text" name="partner-{{ i }}-name" maxlength="200" value="{{ partner.name }}"></label></div>
+        <div><label>{{ _('Line above the name') }}<input class="form-control" type="text" name="partner-{{ i }}-eyebrow" maxlength="120" value="{{ partner.eyebrow }}"></label></div>
+      </div>
+      <label>{{ _('Description (leave an empty line between paragraphs)') }}<textarea class="form-control" name="partner-{{ i }}-text" rows="4" maxlength="3000">{{ partner.text }}</textarea></label>
+      <div class="inh-row">
+        <div><label>{{ _('Link') }}<input class="form-control" type="text" name="partner-{{ i }}-url" maxlength="600" value="{{ partner.url }}"></label></div>
+        <div><label>{{ _('Link text') }}<input class="form-control" type="text" name="partner-{{ i }}-url_label" maxlength="120" value="{{ partner.url_label }}"></label></div>
+      </div>
+      <div class="inh-row">
+        <div>
+          <label>{{ _('Logo') }}</label>
+          {% if partner.logo %}<img class="inh-thumb" src="{{ partner.logo }}" alt="">{% endif %}
+          <input type="hidden" name="partner-{{ i }}-logo" value="{{ partner.logo }}">
+          <input type="file" name="partner-{{ i }}-logo_file" accept="image/*">
+        </div>
+        <div>
+          <label>{{ _('Photo (featured partners)') }}</label>
+          {% if partner.image %}<img class="inh-thumb" src="{{ partner.image }}" alt="">{% endif %}
+          <input type="hidden" name="partner-{{ i }}-image" value="{{ partner.image }}">
+          <input type="file" name="partner-{{ i }}-image_file" accept="image/*">
+        </div>
+        <div><label>{{ _('Photo description') }}<input class="form-control" type="text" name="partner-{{ i }}-image_alt" maxlength="200" value="{{ partner.image_alt }}"></label></div>
+        <div><label>{{ _('Photo credit') }}<input class="form-control" type="text" name="partner-{{ i }}-image_credit" maxlength="200" value="{{ partner.image_credit }}"></label></div>
+      </div>
+      <label>{{ _('Related pages, one per line as: Label | https://address') }}
+        <textarea class="form-control" name="partner-{{ i }}-links" rows="3">{% for link in partner.links %}{{ link.label }} | {{ link.url }}
+{% endfor %}</textarea></label>
+      <div class="checkbox"><label><input type="checkbox" name="partner-{{ i }}-featured" value="1" {% if partner.featured %}checked{% endif %}> {{ _('Featured partner') }}</label></div>
+    </fieldset>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit">{{ _('Save partners') }}</button>
+  </form>
+
+  <h2 style="margin-top:32px">{{ _('Sites of interest') }}</h2>
+  <form method="post">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="links">
+    {% for link in hub.links + [{'label': '', 'url': ''}] * 3 %}
+    <div class="inh-row" style="margin-bottom:8px">
+      <div><input class="form-control" type="text" name="link-{{ loop.index0 }}-label" maxlength="160" placeholder="{{ _('Label') }}" aria-label="{{ _('Label') }}" value="{{ link.label }}"></div>
+      <div><input class="form-control" type="text" name="link-{{ loop.index0 }}-url" maxlength="600" placeholder="https://" aria-label="{{ _('Address') }}" value="{{ link.url }}"></div>
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit">{{ _('Save links') }}</button>
+  </form>
+{% endblock %}

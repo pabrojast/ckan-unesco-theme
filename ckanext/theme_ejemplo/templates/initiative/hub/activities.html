@@ -1,0 +1,87 @@
+{#
+  Initiative hub: pestaña Activities (/group/<name>/activities). Explorador de
+  las actividades públicas de la iniciativa (registros propios y actividades
+  IHP-IX publicadas y marcadas públicas), cómo se reporta y llamada a reportar.
+#}
+{% set d = h.theme_ejemplo_hub_data(group_dict) %}
+{% set acts = d.activities %}
+<section id="explore" class="inh-section" data-inh-filter-root>
+  <div class="inh-wrap">
+    <h2 class="inh-h2">{{ _('Explore reported activities') }}</h2>
+    <p class="inh-lead">{{ _('Only public activities are listed: the records kept by the initiative and the IHP-IX activities that their authors marked public once published.') }}</p>
+
+    <div class="inh-kpis" style="margin-top:24px">
+      <div class="inh-kpi"><strong>{{ acts | length }}</strong><span>{{ _('Public activities') }}</span></div>
+      {% for t in d.dashboard.types %}
+      <div class="inh-kpi"><strong>{{ t.count }}</strong><span>{{ d.type_labels[t.code] }}</span></div>
+      {% endfor %}
+    </div>
+
+    {% if acts %}
+    <div class="inh-filters">
+      <div>
+        <div class="inh-filter-label" id="inh-f-type">{{ _('Type of activity') }}</div>
+        <div class="inh-chips" role="group" aria-labelledby="inh-f-type">
+          <button type="button" class="inh-chip" data-inh-type="" aria-pressed="true">{{ _('All') }}</button>
+          {% for t in d.dashboard.types %}
+          <button type="button" class="inh-chip" data-inh-type="{{ t.code }}" aria-pressed="false">{{ d.type_labels[t.code] }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <div>
+        <div class="inh-filter-label" id="inh-f-country">{{ _('Country') }}</div>
+        <div class="inh-chips" role="group" aria-labelledby="inh-f-country">
+          <button type="button" class="inh-chip" data-inh-country="" aria-pressed="true">{{ _('All') }}</button>
+          {% for country in d.dashboard.countries if country.count %}
+          <button type="button" class="inh-chip" data-inh-country="{{ country.slug }}" aria-pressed="false">{{ country.title }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <p class="inh-muted inh-small" aria-live="polite" data-inh-count data-template="{{ _('Showing {shown} of {total} public activities') }}" style="margin-bottom:16px !important">{{ _('Showing {shown} of {total} public activities').replace('{shown}', acts | length | string).replace('{total}', acts | length | string) }}</p>
+    <div class="inh-grid">
+      {% for a in acts %}{% include "initiative/hub/snippets/activity_card.html" %}{% endfor %}
+    </div>
+    <div class="inh-empty" data-inh-none hidden>
+      <h3>{{ _('No public activities match these filters') }}</h3>
+      <p>{{ _('Try another type or country, or report an activity from your own team.') }}</p>
+    </div>
+    {% else %}
+    <div class="inh-empty">
+      <h3>{{ _('No public activities yet') }}</h3>
+      <p>{{ _('Activities reported under this initiative will appear here.') }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section id="how" class="inh-section inh-section--white">
+  <div class="inh-wrap">
+    <h2 class="inh-h2">{{ _('How reporting works') }}</h2>
+    <p class="inh-lead">{{ _('Activities are reported through the IHP-IX activity form, which is open to logged-in members of the initiative. An activity reported under this initiative is listed here once it is published and marked public.') }}</p>
+    <ol class="inh-steps" style="margin-top:28px">
+      <li><div class="inh-step-n" aria-hidden="true">1</div><h3>{{ _('Log in and join') }}</h3><p>{{ _('Log in to IHP-WINS and ask to join this initiative. Its administrators review the request.') }}</p></li>
+      <li><div class="inh-step-n" aria-hidden="true">2</div><h3>{{ _('Fill in the IHP-IX activity form') }}</h3><p>{{ _('Describe the activity, its dates and countries, and select this initiative as the group it belongs to.') }}</p></li>
+      <li><div class="inh-step-n" aria-hidden="true">3</div><h3>{{ _('Mark it public') }}</h3><p>{{ _('Activities marked public appear on this page after the IHP-IX review publishes them.') }}</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="inh-section">
+  <div class="inh-wrap">
+    <div class="inh-cta">
+      <div>
+        <h2 class="inh-h2">{{ _("Report your team's work") }}</h2>
+        <p>{{ _('Field campaigns, monitoring series, courses, outreach: let the community see what this initiative is doing in your country.') }}</p>
+        <div class="inh-cta-actions">
+          <a class="inh-btn inh-btn--light" href="{{ d.urls.report }}">{{ _('Open the activity form') }}</a>
+          {% with join = d.join, style = 'light' %}{% include "initiative/hub/snippets/join.html" %}{% endwith %}
+        </div>
+      </div>
+      {% set art = d.hub.images.activities_cta %}
+      {% if art.url %}
+      <figure><img src="{{ art.url }}" alt="{{ art.alt }}" />{% if art.credit %}<figcaption>{{ art.credit }}</figcaption>{% endif %}</figure>
+      {% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+{% extends "page.html" %}
+{#
+  Initiative hub: panel de administración de una iniciativa
+  (/group/<name>/manage). Solo para sus administradores y los sysadmins.
+  Cada sección extiende esta plantilla y rellena el bloque manage_body.
+#}
+{% set titles = {
+  'overview': _('Overview'), 'associates': _('Associates'), 'countries': _('Countries and sites'),
+  'activities': _('Activities'), 'partners': _('Partners'), 'content': _('Page content'),
+} %}
+{% block title %}{{ group_dict.display_name }} - {{ _('Manage initiative') }} - {{ super() }}{% endblock %}
+{% block subtitle %}{{ _('Manage initiative') }}{% endblock %}
+
+{% block breadcrumb_content %}
+  <li><a href="{{ h.url_for('theme_ejemplo.initiatives') }}">{{ _('Initiatives') }}</a></li>
+  <li><a href="{{ h.url_for('group.read', id=group_dict.name) }}">{{ group_dict.display_name }}</a></li>
+  <li class="active"><a href="">{{ _('Manage initiative') }}</a></li>
+{% endblock %}
+
+{% block secondary %}{% endblock %}
+{% block page_header %}{% endblock %}
+{% block primary %}
+  <div class="primary col-xs-12" role="main">{{ self.primary_content() }}</div>
+{% endblock %}
+
+{% block primary_content_inner %}
+  <link rel="stylesheet" href="{{ h.url_for_static('/css/initiative-hub.css') }}?v=20261130-1" />
+  <div class="inh-manage">
+    <h1>{{ _('Manage %(name)s', name=group_dict.display_name) }}</h1>
+    <ul class="inh-manage-nav">
+      {% for key in sections %}
+      <li><a href="{{ h.url_for('theme_ejemplo.initiative_hub_manage_section', name=group_dict.name, section=key) }}" {% if key == section %}aria-current="page"{% endif %}>{{ titles[key] }}</a></li>
+      {% endfor %}
+      <li><a href="{{ h.url_for('theme_ejemplo.initiative_page_setup', name=group_dict.name) }}">{{ _('Texts, images and colours') }}</a></li>
+      {% if join.enabled %}
+      <li><a href="{{ join.review_url }}">{{ _('Join requests') }}{% if join.pending_count %} ({{ join.pending_count }}){% endif %}</a></li>
+      {% endif %}
+      <li><a href="{{ h.url_for('group.read', id=group_dict.name) }}">{{ _('View page') }}</a></li>
+    </ul>
+    {% block manage_body %}{% endblock %}
+  </div>
+{% endblock %}

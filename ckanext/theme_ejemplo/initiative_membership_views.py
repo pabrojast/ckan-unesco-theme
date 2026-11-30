@@ -35,7 +35,9 @@ def access_state(group_dict):
         service.requests.c.group_id == group.id,
         service.requests.c.user_id == current_user.id,
         service.requests.c.status == 'pending')).first()
-    return {'name': group.name, 'status': 'pending' if pending else 'available'}
+    # Initiative hub: `member` indica si ya es miembro (puede pedir Admin)
+    return {'name': group.name, 'status': 'pending' if pending else 'available',
+            'member': bool(service._membership(current_user.id, group.id))}
 
 
 def pending_count():
@@ -68,19 +70,26 @@ def request_access(name):
                           else tk._('Your request is awaiting review.'))
         return tk.redirect_to('group.read', id=name)
     message = ''
+    # Initiative hub: unirse como miembro (por defecto) o pedir Admin
+    is_member = bool(state.get('member'))
+    role = request.values.get('role') or ('admin' if is_member else 'member')
+    if role not in service.ROLES or (is_member and role == 'member'):
+        role = 'admin'
     if request.method == 'POST':
         _validate_post()
         message = request.form.get('message', '')
         try:
             tk.get_action('initiative_membership_request_create')(
-                _context(), {'group_id': group['id'], 'message': message})
+                _context(), {'group_id': group['id'], 'message': message, 'role': role})
         except (tk.ValidationError, tk.NotAuthorized) as exc:
             tk.h.flash_error(str(exc))
         else:
-            tk.h.flash_success(tk._('Your administrator access request has been sent for review.'))
+            tk.h.flash_success(tk._('Your request to join has been sent for review.') if role == 'member'
+                               else tk._('Your administrator access request has been sent for review.'))
             return tk.redirect_to('group.read', id=name)
     return tk.render('initiative/access_request.html', extra_vars={
-        'group_dict': group, 'group_type': 'group', 'message': message})
+        'group_dict': group, 'group_type': 'group', 'message': message,
+        'role': role, 'is_member': is_member})
 
 
 def review_access(name):

@@ -1,0 +1,15 @@
+{# Initiative hub: migas. Recibe group_dict y, fuera de la portada, crumb. #}
+<div class="inh-crumbs">
+  <nav class="inh-wrap" aria-label="{{ _('Breadcrumb') }}">
+    <ol>
+      <li><a href="{{ h.url_for('/') }}">{{ _('Home') }}</a></li>
+      <li><a href="{{ h.url_for('theme_ejemplo.initiatives') }}">{{ _('Initiatives') }}</a></li>
+      {% if crumb %}
+      <li><a href="{{ h.url_for('group.read', id=group_dict.name) }}">{{ group_dict.display_name }}</a></li>
+      <li><span aria-current="page">{{ crumb }}</span></li>
+      {% else %}
+      <li><span aria-current="page">{{ group_dict.display_name }}</span></li>
+      {% endif %}
+    </ol>
+  </nav>
+</div>
