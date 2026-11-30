@@ -169,6 +169,9 @@ def initials(name):
     """Iniciales para el avatar de la nómina (se ignoran los tratamientos)."""
     words = [w for w in re.split(r'[\s.\-]+', name or '') if w]
     words = [w for w in words if w.lower() not in ('dr', 'dra', 'prof', 'ing', 'mr', 'mrs', 'ms', 'sr', 'sra')]
+    # Las partículas de un apellido no cuentan: "Rafael da Rocha" es RR.
+    words = [w for w in words if w.lower() not in ('da', 'de', 'del', 'di', 'do', 'dos', 'la', 'las', 'los',
+                                                   'van', 'von', 'der', 'den', 'y', 'e')] or words
     if not words:
         return '?'
     if len(words) == 1:

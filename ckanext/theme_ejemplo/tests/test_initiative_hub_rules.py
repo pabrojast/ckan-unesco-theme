@@ -57,6 +57,8 @@ def test_roster_order_is_by_role_then_position():
 def test_initials_skip_titles():
     assert R.initials('Dr. Gino Casassa') == 'GC'
     assert R.initials('Rodolfo Javier Iturraspe') == 'RJ'
+    assert R.initials('Rafael da Rocha Ribeiro') == 'RR'
+    assert R.initials('de la') == 'DL'
     assert R.initials('') == '?'
 
 
