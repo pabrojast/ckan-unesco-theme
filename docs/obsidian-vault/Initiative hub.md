@@ -67,8 +67,14 @@ solicitud, guardar un reporte) no capturan errores ni hacen `rollback`: un
 
 `data/initiatives/gtnh.json` y `scripts/seed_initiative.py`. La carga va por la
 API con un token temporal de la cuenta de servicio; repetirla actualiza por
-clave estable. Las fotos del diseño no están en el repositorio (es público):
-el script las sube desde una carpeta local y las convierte a JPEG.
+clave estable.
+
+Las fotos están en `public/initiative_media/gtnh/` y son todas de licencia
+abierta (Wikimedia Commons, NASA, Copernicus); autor, licencia y origen de cada
+una en `CREDITS.md`, y el crédito se muestra bajo la foto. Las del diseño eran
+de bancos de imágenes con licencia y no se usan: este repositorio es público.
+Para otra iniciativa, el script también puede subir imágenes desde una carpeta
+local (`--images`, valores `upload:<archivo>` en el archivo de datos).
 
 ## Pruebas
 

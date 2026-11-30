@@ -1,5 +1,5 @@
 {
-  "_about": "Carga repetible de la iniciativa GTNH (Working Group on Snow and Ice) para el formato nuevo de página de iniciativa. La usa scripts/seed_initiative.py. Contenido migrado del sitio original del grupo (https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/) y del diseño aprobado. Las imágenes del diseño no están en el repositorio: el script las sube desde una carpeta local (valores \"upload:<archivo>\").",
+  "_about": "Carga repetible de la iniciativa GTNH (Working Group on Snow and Ice) para el formato nuevo de página de iniciativa. La usa scripts/seed_initiative.py. Contenido migrado del sitio original del grupo (https://usuarios.geofisica.unam.mx/popoc/colaboracion/GTNH/) y del diseño aprobado. Las fotos son de licencia abierta y están en public/initiative_media/gtnh/, con sus créditos en CREDITS.md.",
   "group": {
     "name": "gtnh",
     "title": "Working Group on Snow and Ice (GTNH)",
@@ -33,14 +33,14 @@
     ],
     "images": {
       "hero": {
-        "url": "upload:hero.webp",
-        "alt": "Perito Moreno Glacier between forested mountains and a turquoise lake in Patagonia",
-        "credit": "Photo: Shutterstock"
+        "url": "/initiative_media/gtnh/hero.jpg",
+        "alt": "Front of the Perito Moreno Glacier above a lake full of ice floes, with mountains behind, in Patagonia",
+        "credit": "Photo: Luca Galuzzi, CC BY-SA 2.5, via Wikimedia Commons"
       },
       "support": {
-        "url": "upload:about.webp",
-        "alt": "Red tents of a field camp on a snow ridge below a high glacier peak",
-        "credit": "© Riccardo Selvatico – Ice Memory Foundation / CNR"
+        "url": "/initiative_media/gtnh/about.jpg",
+        "alt": "Layered ice walls and crevasses of the glaciers of Huayna Potosí in Bolivia",
+        "credit": "Photo: Hernan Payrumani, CC BY-SA 3.0, via Wikimedia Commons"
       }
     },
     "hero_layout": "photo"
@@ -141,23 +141,23 @@
       {
         "title": "Three decades of glacier observation in the tropical Andes",
         "text": "Follow Zongo in Bolivia and Antizana in Ecuador, from the first GREAT ICE measurements to today, with mass-balance series on a map.",
-        "image": "upload:story-andes.webp",
-        "alt": "Snow-covered glacier and summit under a clear blue sky",
-        "credit": "Photo: Tom Def / Unsplash"
+        "image": "/initiative_media/gtnh/story-andes.jpg",
+        "alt": "Snow-covered Nevado Illimani above the dry hills around La Paz",
+        "credit": "Photo: EEJCC, CC BY-SA 4.0, via Wikimedia Commons"
       },
       {
         "title": "Glaciers on active volcanoes",
         "text": "How eruptions and warming together shrink the ice of Popocatépetl and Iztaccíhuatl, and what this means for hazard assessment.",
-        "image": "upload:story-volcanoes.webp",
-        "alt": "Snow-capped peaks lit pink at dusk",
-        "credit": "Photo: Shutterstock"
+        "image": "/initiative_media/gtnh/story-volcanoes.jpg",
+        "alt": "Aerial view of the snow-capped volcanoes Popocatépetl and Iztaccíhuatl above the Mexican plateau",
+        "credit": "Photo: Haakon S. Krohn, CC BY-SA 3.0, via Wikimedia Commons"
       },
       {
         "title": "From ice to the tap",
         "text": "Where glacier and snow melt feed rivers in arid and semi-arid zones, and which communities depend on them.",
-        "image": "upload:story-tap.webp",
-        "alt": "Glacier ice front collapsing into a turquoise lake",
-        "credit": "Photo: Shutterstock"
+        "image": "/initiative_media/gtnh/story-tap.jpg",
+        "alt": "Turquoise Laguna de los Tres fed by the glacier below the Fitz Roy massif",
+        "credit": "Photo: Almonroth, CC BY-SA 3.0, via Wikimedia Commons"
       }
     ],
     "dataset_suggestions": [
@@ -188,17 +188,17 @@
         "title": "Geomatics applied to the study of glaciers",
         "meta": "Workshop · Mexico City · May 2007",
         "text": "Theory and lab practice on measuring and updating glacier inventories from aerial photographs and satellite images. A candidate to be republished as a training module.",
-        "image": "upload:learning-geomatics.webp",
-        "alt": "Aerial view of snow-covered mountain ridges above clouds",
-        "credit": "Photo: Shutterstock"
+        "image": "/initiative_media/gtnh/learning-geomatics.jpg",
+        "alt": "Satellite view in three dimensions of the Zongo Glacier on the Huayna Potosí massif",
+        "credit": "Image: European Union, Copernicus Sentinel-2 imagery"
       },
       {
         "title": "Glaciology and mass-balance field course",
         "meta": "Field course · La Paz · August 2005",
         "text": "Exchange of glacier measurement techniques across countries, comparing methods and their advantages and limits.",
-        "image": "upload:learning-field-course.webp",
-        "alt": "Two people walking across blue glacier ice among large ice blocks",
-        "credit": "Photo: Shutterstock"
+        "image": "/initiative_media/gtnh/learning-field-course.jpg",
+        "alt": "Snowfield with tracks on the glacier of the Zongo valley, above a sea of clouds",
+        "credit": "Photo: Tawaco, CC BY-SA 4.0, via Wikimedia Commons"
       }
     ],
     "partners": [
@@ -255,27 +255,16 @@
     ],
     "images": {
       "activities_hero": {
-        "url": "upload:activities-hero.webp",
-        "alt": "Glacier tongue below a snow-covered peak lit pink at sunrise",
-        "credit": "Photo: Wirestock / Freepik"
+        "url": "/initiative_media/gtnh/activities-hero.jpg",
+        "alt": "Upsala Glacier and its lakes in the Southern Patagonian Icefield, photographed from the International Space Station",
+        "credit": "Photo: NASA, ISS Expedition 21 crew (public domain)"
       },
       "activities_cta": {
-        "url": "upload:activities-cta.webp",
-        "alt": "Snow-covered mountain and glacier front reflected in calm water at sunset",
-        "credit": "Photo: Shutterstock"
+        "url": "/initiative_media/gtnh/activities-cta.jpg",
+        "alt": "Blue ice front of the Perito Moreno Glacier with a snow-covered mountain behind",
+        "credit": "Photo: Diego Delso, delso.photo, CC BY-SA 3.0, via Wikimedia Commons"
       }
     }
-  },
-  "image_files": {
-    "hero.webp": "20731699394517bd644f99026bdd5961.webp",
-    "about.webp": "6fa02dc5cb09ac3b579881bcd15f5ecc.webp",
-    "story-andes.webp": "36af11e837b1dacfcd3ed192087d2456.webp",
-    "story-volcanoes.webp": "a32ff821ffdb29f6a4d66bc75092ecaa.webp",
-    "story-tap.webp": "206a8b607857ad3d2b20ad6afa42f2f3.webp",
-    "learning-geomatics.webp": "901108b4423eb403c9906f85bc04c5b4.webp",
-    "learning-field-course.webp": "348b17237693bc0f4ac274db4fd88771.webp",
-    "activities-hero.webp": "ea2b7c1b457c768d56bc660b5a89d318.webp",
-    "activities-cta.webp": "1167af7ec87e8ebcc37733cf93b7b26c.webp"
   },
   "associates": [
     {

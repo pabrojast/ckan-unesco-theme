@@ -54,12 +54,36 @@ def test_hub_block_survives_normalisation():
     assert hub['intros']['footer_note']
 
 
-def test_images_are_not_in_the_repository():
-    """El repositorio es público: las fotos del diseño se suben al desplegar."""
+def _image_urls(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in ('url', 'image', 'logo') and isinstance(item, str) and item.lower().endswith(('.jpg', '.png', '.webp')):
+                yield item
+            else:
+                yield from _image_urls(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _image_urls(item)
+
+
+def test_every_photo_is_in_the_repository_with_an_open_licence():
+    """El repositorio es público: solo fotos de licencia abierta, con su crédito."""
+    media = Path(__file__).parents[1] / 'public/initiative_media/gtnh'
+    credits = (media / 'CREDITS.md').read_text(encoding='utf-8')
+    urls = sorted(set(_image_urls({'details': DATA['details'], 'hub': DATA['hub']})))
+    assert len(urls) == 9
+    for url in urls:
+        assert url.startswith('/initiative_media/gtnh/')
+        name = url.rsplit('/', 1)[1]
+        assert (media / name).is_file(), name
+        row = next(line for line in credits.splitlines() if line.startswith('| `%s`' % name))
+        assert re.search(r'CC BY(-SA)? \d\.\d|Public domain|Copernicus Sentinel data', row), row
+        assert 'commons.wikimedia.org/wiki/File:' in row
+    assert sorted(p.name for p in media.glob('*.jpg')) == [u.rsplit('/', 1)[1] for u in urls]
     text = json.dumps(DATA)
-    placeholders = set(re.findall(r'upload:([a-z0-9.\-]+)', text))
-    assert placeholders == set(DATA['image_files'])
-    assert not (Path(__file__).parents[1] / 'public/initiatives').exists()
+    assert 'upload:' not in text and 'image_files' not in DATA
+    for stock in ('Shutterstock', 'Freepik', 'Unsplash', 'Ice Memory'):
+        assert stock not in text
 
 
 def test_publications_and_events_have_what_the_loader_needs():
