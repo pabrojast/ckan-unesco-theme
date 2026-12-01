@@ -27,6 +27,7 @@ import io
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -54,16 +55,23 @@ class Api:
         request = urllib.request.Request(self.base + action, data=body, headers={
             'Content-Type': 'application/json', 'Authorization': self.token,
             'User-Agent': 'initiative-seed/1.0'})
-        try:
-            with urllib.request.urlopen(request, timeout=120) as response:
-                payload = json.load(response)
-        except urllib.error.HTTPError as error:
-            detail = error.read().decode('utf-8', 'replace')
+        for attempt in range(4):
             try:
-                detail = json.dumps(json.loads(detail).get('error'), ensure_ascii=False)
-            except ValueError:
-                detail = detail[:400]
-            raise ApiError(error.code, action, detail)
+                with urllib.request.urlopen(request, timeout=120) as response:
+                    payload = json.load(response)
+                break
+            except urllib.error.HTTPError as error:
+                detail = error.read().decode('utf-8', 'replace')
+                # El portal o su buscador pueden no responder un momento; la
+                # carga es repetible, así que se reintenta sin riesgo.
+                if error.code in (502, 503, 504) and attempt < 3:
+                    time.sleep(15 * (attempt + 1))
+                    continue
+                try:
+                    detail = json.dumps(json.loads(detail).get('error'), ensure_ascii=False)
+                except ValueError:
+                    detail = detail[:400]
+                raise ApiError(error.code, action, detail)
         if not payload.get('success'):
             raise ApiError(200, action, json.dumps(payload.get('error'), ensure_ascii=False))
         return payload['result']
@@ -206,7 +214,9 @@ def _publication_payload(publication, group, owner_org, contact_email, contact_n
         'groups': [{'name': group}] + [{'name': country} for country in publication['countries']],
     }
     if publication.get('link'):
-        payload['resources'] = [{'url': publication['link'], 'name': 'Original file (PDF)', 'format': 'PDF'}]
+        # Sin paréntesis tras "file": el WAF de DEV (CRS) lee "file (" como una
+        # llamada a función PHP y rechaza la petición con 403.
+        payload['resources'] = [{'url': publication['link'], 'name': 'Original PDF', 'format': 'PDF'}]
     return payload
 
 
@@ -215,16 +225,21 @@ def step_publications(api, data, owner_org, contact_email, contact_name):
     summary = {}
     for publication in data.get('publications') or []:
         payload = _publication_payload(publication, group, owner_org, contact_email, contact_name)
-        current = api.get('package_show', {'id': payload['name']})
-        if current:
-            payload['id'] = current['id']
-            if payload.get('resources') and current.get('resources'):
-                payload['resources'][0]['id'] = current['resources'][0]['id']
-            api.call('package_update', payload, write=True)
-            outcome = 'updated'
-        else:
-            api.call('package_create', payload, write=True)
-            outcome = 'created'
+        try:
+            current = api.get('package_show', {'id': payload['name']})
+            if current:
+                payload['id'] = current['id']
+                if payload.get('resources') and current.get('resources'):
+                    payload['resources'][0]['id'] = current['resources'][0]['id']
+                api.call('package_update', payload, write=True)
+                outcome = 'updated'
+            else:
+                api.call('package_create', payload, write=True)
+                outcome = 'created'
+        except ApiError as error:
+            # Decir cuál: un 403 sin cuerpo suele ser el cortafuegos de la
+            # pasarela, que rechaza algunos textos corrientes.
+            raise ApiError(error.status, 'publication %s' % publication['key'], str(error))
         summary[outcome] = summary.get(outcome, 0) + 1
     return summary
 

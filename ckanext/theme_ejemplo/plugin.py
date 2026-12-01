@@ -176,7 +176,11 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
             try:
                 from flask import request as flask_request
                 endpoint = flask_request.endpoint or ''
-                if endpoint in ('group.read', 'organization.read'):
+                # Initiative hub: las búsquedas de su portada eligen los tipos
+                # ellas mismas (también piden documentos) y se marcan con
+                # ext_initiative_hub para que este filtro no las vacíe.
+                from ckanext.theme_ejemplo.initiative_hub_rules import is_hub_search
+                if endpoint in ('group.read', 'organization.read') and not is_hub_search(search_params):
                     fq = search_params.get('fq', '')
                     search_params['fq'] = fq + ' -type:documents -type:learning'
                 # schemingdcat reemplaza /dataset con su blueprint

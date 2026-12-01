@@ -217,3 +217,15 @@ def test_filter_matches_the_browser_filter():
     assert [a['id'] for a in R.filter_activities(activities, country='peru')] == ['a2', 'a3']
     assert [a['id'] for a in R.filter_activities(activities, 'monitoring', 'peru')] == ['a3']
     assert len(R.filter_activities(activities)) == 4
+
+
+def test_landing_searches_are_marked_so_the_group_filter_keeps_their_documents():
+    """En /group/<name> el tema añade -type:documents a toda búsqueda; las de
+    la portada llevan una marca y esa regla las deja pasar."""
+    assert R.is_hub_search({'fq': 'groups:"gtnh" +type:documents', 'extras': R.hub_search_extras()})
+    assert not R.is_hub_search({'fq': 'groups:"gtnh"'})
+    assert not R.is_hub_search({'fq': '', 'extras': {}})
+    assert not R.is_hub_search({'extras': 'ext_initiative_hub'})
+    assert not R.is_hub_search(None)
+    # CKAN solo acepta en extras las claves que empiezan por ext_
+    assert all(key.startswith('ext_') for key in R.hub_search_extras())

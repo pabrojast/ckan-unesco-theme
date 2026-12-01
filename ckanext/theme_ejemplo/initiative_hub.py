@@ -482,8 +482,11 @@ def search_ihpix(query, group_id, limit=20):
 # --------------------------------------------------------------------------
 def _search(fq, rows, sort='metadata_modified desc'):
     try:
+        # ext_initiative_hub: en /group/<name> el tema quita los documentos de
+        # toda búsqueda (plugin.before_dataset_search); estas eligen sus tipos.
         return toolkit.get_action('package_search')(
-            {'ignore_auth': True}, {'fq': fq, 'rows': rows, 'sort': sort})
+            {'ignore_auth': True}, {'fq': fq, 'rows': rows, 'sort': sort,
+                                    'extras': R.hub_search_extras()})
     except Exception as e:
         log.warning('initiative hub: package_search failed (%s): %s', fq, e)
         return {'count': 0, 'results': []}

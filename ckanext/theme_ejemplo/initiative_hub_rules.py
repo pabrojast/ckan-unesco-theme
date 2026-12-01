@@ -165,6 +165,22 @@ def script_json(payload):
             .replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'))
 
 
+HUB_SEARCH_FLAG = 'ext_initiative_hub'
+
+
+def hub_search_extras():
+    """`extras` de las búsquedas de la portada: las marca para que el filtro
+    del tema que quita los documentos en /group/<name> no las vacíe."""
+    return {HUB_SEARCH_FLAG: '1'}
+
+
+def is_hub_search(search_params):
+    """True si la búsqueda la hizo la portada del formato nuevo (elige sus
+    tipos ella misma, también documentos)."""
+    extras = (search_params or {}).get('extras')
+    return bool(isinstance(extras, dict) and extras.get(HUB_SEARCH_FLAG))
+
+
 def initials(name):
     """Iniciales para el avatar de la nómina (se ignoran los tratamientos)."""
     words = [w for w in re.split(r'[\s.\-]+', name or '') if w]
