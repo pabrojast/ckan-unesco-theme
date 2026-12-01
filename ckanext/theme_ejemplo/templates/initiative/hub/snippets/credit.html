@@ -1,0 +1,5 @@
+{# Initiative hub: nota al pie de la iniciativa (opcional). #}
+{% set d = h.theme_ejemplo_hub_data(group_dict) %}
+{% if d.hub.intros.footer_note %}
+<div class="inh-credit"><div class="inh-wrap">{{ d.hub.intros.footer_note }}</div></div>
+{% endif %}

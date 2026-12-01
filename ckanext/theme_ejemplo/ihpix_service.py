@@ -131,6 +131,9 @@ def save(context, data, activity=None, autosave=False, new_id=None):
     if activity.status == 'pending':
         A._ihpix_ledger_on_submit(activity)
     model.Session.flush()
+    # Initiative hub: iniciativas bajo las que se reporta (sin commit)
+    from ckanext.theme_ejemplo import initiative_hub
+    initiative_hub.sync_report_links(activity, data, user)
     return activity
 
 

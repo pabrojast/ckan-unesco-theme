@@ -1,3 +1,9 @@
+{# Initiative hub: las iniciativas con el formato nuevo cargan solo sus propios
+   estilos y scripts (initiative/hub/snippets/head.html). #}
+{% set hub_head = h.theme_ejemplo_group_landing(group_dict) %}
+{% if hub_head and hub_head.hub %}
+{% include "initiative/hub/snippets/head.html" %}
+{% else %}
 {# Fuentes, estilos y script de las páginas con diseño propio (todo bajo .aiw).
    Fuente: Jost (sustituto web de Futura, la de la publicación). #}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,3 +16,4 @@
 {# Initiative pages (added by Jorgen Van Der Biest): colores y elementos de la plantilla común #}
 {% set ini_head = h.theme_ejemplo_group_landing(group_dict) %}
 {% if ini_head and ini_head.initiative %}<link rel="stylesheet" href="{{ h.url_for_static('/css/initiative.css') }}?v=20261015-1" />{% endif %}
+{% endif %}

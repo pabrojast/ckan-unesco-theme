@@ -1,0 +1,42 @@
+{% extends "initiative/hub/manage/base.html" %}
+{% block manage_body %}
+  <form method="post">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="format">
+    <fieldset>
+      <legend>{{ _('Page format') }}</legend>
+      <p class="inh-help">{{ _('The new format turns the initiative page into a single page with key figures, a dashboard of working locations and activities, and the Activities and Partners tabs. The standard tabs keep their addresses.') }}</p>
+      <div class="checkbox">
+        <label><input type="checkbox" name="enabled" value="1" {% if hub.enabled %}checked{% endif %}> {{ _('Use the new page format for this initiative') }}</label>
+      </div>
+      {% if not has_page %}
+      <p class="inh-help">{{ _('This initiative has no full page yet. Turning the format on creates it; add the texts and images under "Texts, images and colours".') }}</p>
+      {% endif %}
+      <div class="inh-row">
+        <div class="inh-narrow">
+          <label for="inh-accent">{{ _('Accent colour') }}</label>
+          <input class="form-control" type="color" id="inh-accent" name="accent" value="{{ hub.accent }}">
+        </div>
+        <div>
+          <label for="inh-region">{{ _('Programme and region line') }}</label>
+          <input class="form-control" type="text" id="inh-region" name="region" maxlength="160" value="{{ hub.region }}">
+          <p class="inh-help">{{ _('Shown above the title when the page has no own heading line, for example "UNESCO International Hydrological Programme · Latin America and the Caribbean".') }}</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">{{ _('Save') }}</button>
+    </fieldset>
+  </form>
+
+  <h2>{{ _('What this initiative has') }}</h2>
+  <table>
+    <tbody>
+      <tr><th>{{ _('Associates') }}</th><td>{{ counts.associates }}</td><td><a href="{{ h.url_for('theme_ejemplo.initiative_hub_manage_section', name=group_dict.name, section='associates') }}">{{ _('Manage') }}</a></td></tr>
+      <tr><th>{{ _('Countries') }}</th><td>{{ counts.countries }}</td><td><a href="{{ h.url_for('theme_ejemplo.initiative_hub_manage_section', name=group_dict.name, section='countries') }}">{{ _('Manage') }}</a></td></tr>
+      <tr><th>{{ _('Sites and venues') }}</th><td>{{ counts.sites }}</td><td><a href="{{ h.url_for('theme_ejemplo.initiative_hub_manage_section', name=group_dict.name, section='countries') }}">{{ _('Manage') }}</a></td></tr>
+      <tr><th>{{ _('Activities') }}</th><td>{{ counts.activities }}</td><td><a href="{{ h.url_for('theme_ejemplo.initiative_hub_manage_section', name=group_dict.name, section='activities') }}">{{ _('Manage') }}</a></td></tr>
+      <tr><th>{{ _('Partners') }}</th><td>{{ counts.partners }}</td><td><a href="{{ h.url_for('theme_ejemplo.initiative_hub_manage_section', name=group_dict.name, section='partners') }}">{{ _('Manage') }}</a></td></tr>
+    </tbody>
+  </table>
+  <p class="inh-help" style="margin-top:16px !important">{{ _('Members with an account are managed in the Members tab of the initiative; people ask to join from the initiative page.') }}
+    <a href="{{ h.url_for('group.members', id=group_dict.name) }}">{{ _('Group members') }}</a></p>
+{% endblock %}

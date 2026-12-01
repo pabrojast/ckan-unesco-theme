@@ -12,6 +12,9 @@
 </tbody></table>
 <h2>{{ _('Countries recorded in reporting, support or beneficiary roles') }}</h2>
 <dl><dt>{{ _('Country of the institution') }}</dt><dd>{{ prepared.country or '—' }}</dd><dt>{{ _('Supporting country') }}</dt><dd>{% for country, roles in prepared.impacted_roles.items() if 'supporter' in roles %}{{ country }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</dd><dt>{{ _('Which Member States benefited from the implemented activity?') }}</dt><dd>{{ prepared.member_states|join(', ') or '—' }}</dd></dl>
+{# Initiative hub: iniciativas que muestran esta actividad en su página #}
+{% set hub_initiatives = h.theme_ejemplo_hub_initiative_chips(activity.id) %}
+{% if hub_initiatives %}<h2>{{ _('Initiatives') }}</h2><ul>{% for item in hub_initiatives %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>{% endif %}
 {% if resources %}<h2>{{ _('Publications, events and data') }}</h2><ul>{% for resource in resources %}<li><a href="{{ resource.url }}" rel="noopener">{{ resource.title }}</a></li>{% endfor %}</ul>{% endif %}
 <p>{{ _('Reported') }}: {{ activity.reported_date or activity.created_at }} · {{ _('Version') }} {{ activity.revision }}</p>
 </article>

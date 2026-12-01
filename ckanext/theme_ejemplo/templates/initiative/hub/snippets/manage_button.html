@@ -1,0 +1,5 @@
+{# Initiative hub: acceso al panel de administración para los admin de una
+   iniciativa (también antes de activar el formato nuevo). #}
+{% if h.theme_ejemplo_hub_can_manage(group_dict) %}
+<a class="btn btn-default" href="{{ h.url_for('theme_ejemplo.initiative_hub_manage', name=group_dict.name) }}"><i class="fa fa-sliders" aria-hidden="true"></i> {{ _('Manage initiative') }}</a>
+{% endif %}

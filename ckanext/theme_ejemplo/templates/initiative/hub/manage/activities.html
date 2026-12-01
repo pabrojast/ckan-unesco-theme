@@ -1,0 +1,93 @@
+{% extends "initiative/hub/manage/base.html" %}
+{% macro own_form(activity) %}
+  <form method="post">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="own_save">
+    {% if activity %}<input type="hidden" name="id" value="{{ activity.id }}">{% endif %}
+    <div class="inh-row">
+      <div><label>{{ _('Title') }}<input class="form-control" type="text" name="title" maxlength="300" required value="{{ activity.title if activity else '' }}"></label></div>
+      <div><label>{{ _('Type') }}
+        <select class="form-control" name="activity_type">{% for code, label in activity_types %}<option value="{{ code }}" {% if activity and activity.activity_type == code %}selected{% endif %}>{{ _(label) }}</option>{% endfor %}</select></label></div>
+    </div>
+    <div class="inh-row">
+      <div><label>{{ _('When (free text)') }}<input class="form-control" type="text" name="when_text" maxlength="80" placeholder="{{ _('e.g. May 2007, Since 1991') }}" value="{{ activity.when_text if activity else '' }}"></label></div>
+      <div class="inh-narrow"><label>{{ _('Start date') }}<input class="form-control" type="date" name="start_date" value="{{ activity.start_date if activity else '' }}"></label></div>
+      <div class="inh-narrow"><label>{{ _('End date') }}<input class="form-control" type="date" name="end_date" value="{{ activity.end_date if activity else '' }}"></label></div>
+      <div><label>{{ _('Where') }}<input class="form-control" type="text" name="where_text" maxlength="200" value="{{ activity.where_text if activity else '' }}"></label></div>
+    </div>
+    <label>{{ _('Countries (hold Ctrl or Cmd to pick several)') }}
+      <select class="form-control" name="countries" multiple size="5">
+        {% for slug, title in country_choices %}<option value="{{ slug }}" {% if activity and slug in activity.countries %}selected{% endif %}>{{ title }}</option>{% endfor %}
+      </select></label>
+    <label>{{ _('Summary') }}<textarea class="form-control" name="summary" rows="3" maxlength="1500">{{ activity.summary if activity else '' }}</textarea></label>
+    <div class="inh-row">
+      <div><label>{{ _('Link (optional)') }}<input class="form-control" type="text" name="url" maxlength="600" value="{{ activity.url if activity else '' }}"></label></div>
+      <div><label>{{ _('Source (optional)') }}<input class="form-control" type="text" name="source" maxlength="120" value="{{ activity.source if activity else '' }}"></label></div>
+    </div>
+    <div class="checkbox"><label><input type="checkbox" name="public" value="1" {% if not activity or activity.public %}checked{% endif %}> {{ _('Show on the public page') }}</label></div>
+    <button class="btn btn-primary" type="submit">{{ _('Save') }}</button>
+  </form>
+{% endmacro %}
+{% block manage_body %}
+  <p class="inh-help">{{ _('The public page lists the records kept by the initiative and the IHP-IX activities linked to it, once they are published in IHP-IX and marked public. Members link their own reports from the IHP-IX form.') }}</p>
+
+  <fieldset>
+    <legend>{{ _('Add a published IHP-IX activity') }}</legend>
+    <form method="get" class="inh-row">
+      <div><label for="inh-q">{{ _('Search by title') }}</label><input class="form-control" id="inh-q" type="search" name="q" value="{{ q }}" minlength="2"></div>
+      <div class="inh-narrow" style="align-self:flex-end"><button class="btn btn-default" type="submit">{{ _('Search') }}</button></div>
+    </form>
+    {% if q %}
+    <table style="margin-top:12px">
+      <tbody>
+        {% for item in results %}
+        <tr>
+          <td><a href="{{ item.url }}">{{ item.title }}</a><br><small>{{ item.when }} {{ item.institution }}</small></td>
+          <td><form method="post" class="inh-inline">{{ h.csrf_input() }}<input type="hidden" name="op" value="attach"><input type="hidden" name="activity_id" value="{{ item.id }}"><input type="hidden" name="public" value="1">
+            <button class="btn btn-primary btn-sm" type="submit">{{ _('Add to this initiative') }}</button></form></td>
+        </tr>
+        {% else %}
+        <tr><td>{{ _('No published IHP-IX activity matches, or it is already listed.') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </fieldset>
+
+  <fieldset><legend>{{ _('Add a record of the initiative') }}</legend>
+    <p class="inh-help">{{ _('For activities that are not IHP-IX reports, such as past meetings carried over from an earlier site. They do not count in IHP-IX statistics.') }}</p>
+    {{ own_form(None) }}
+  </fieldset>
+
+  <h2>{{ _('Activities') }} ({{ activities | length }})</h2>
+  {% for activity in activities %}
+  <fieldset>
+    <legend>{{ activity.title }} —
+      {% if activity.origin == 'ihpix' %}{{ _('IHP-IX') }} ({{ activity.ihpix_status }}){% else %}{{ _('Record of the initiative') }}{% endif %}
+      · {{ _('visible') if activity.visible else _('not visible') }}</legend>
+    {% if activity.origin == 'ihpix' %}
+    {% if activity.ihpix_url %}<p><a href="{{ activity.ihpix_url }}">{{ _('Open the IHP-IX activity') }}</a></p>{% endif %}
+    <form method="post" class="inh-row">
+      {{ h.csrf_input() }}
+      <input type="hidden" name="op" value="flags"><input type="hidden" name="id" value="{{ activity.id }}">
+      <div><label>{{ _('Type on the dashboard') }}
+        <select class="form-control" name="activity_type">
+          <option value="">{{ _('Automatic') }} ({{ _(dict(activity_types)[activity.derived_type]) }})</option>
+          {% for code, label in activity_types %}<option value="{{ code }}" {% if activity.activity_type == code %}selected{% endif %}>{{ _(label) }}</option>{% endfor %}
+        </select></label></div>
+      <div class="checkbox" style="align-self:flex-end"><label><input type="checkbox" name="public" value="1" {% if activity.public %}checked{% endif %}> {{ _('Show on the public page') }}</label></div>
+      <div class="inh-narrow" style="align-self:flex-end"><button class="btn btn-primary" type="submit">{{ _('Save') }}</button></div>
+    </form>
+    {% else %}
+    {{ own_form(activity) }}
+    {% endif %}
+    <form method="post" class="inh-inline" style="margin-top:8px">
+      {{ h.csrf_input() }}
+      <input type="hidden" name="op" value="delete"><input type="hidden" name="id" value="{{ activity.id }}">
+      <button class="btn btn-danger btn-sm" type="submit">{{ _('Remove from this initiative') }}</button>
+    </form>
+  </fieldset>
+  {% else %}
+  <p>{{ _('No activities yet.') }}</p>
+  {% endfor %}
+{% endblock %}

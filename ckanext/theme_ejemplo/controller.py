@@ -2042,6 +2042,10 @@ class MyLogica():
                 except Exception:
                     member_names = set()
                 tab_scope, tab_value = E.group_scope(group.get('name'), group.get('title'), member_names)
+                # Initiative hub: una iniciativa sin flagship ni CTWG propio
+                # muestra las actividades IHP-IX enlazadas a ella.
+                from ckanext.theme_ejemplo import initiative_hub
+                hub_linked = [] if tab_scope else initiative_hub.linked_ihpix_ids(group['id'])
                 scope_filter = {}
                 if tab_scope == 'country':
                     scope_filter['country'] = group.get('name')
@@ -2059,6 +2063,10 @@ class MyLogica():
                             offset=offset,
                             **scope_filter
                         )
+                    elif hub_linked:
+                        results, total = initiative_hub.linked_published(
+                            hub_linked, priority_area=pa_filter, output=output_filter, q=q,
+                            biennium=biennium_filter, limit=items_per_page, offset=offset)
                     else:
                         results, total = [], 0
                     activities = [a.as_dict() for a in results]
@@ -4477,6 +4485,10 @@ class MyLogica():
             try:
                 data_dict = _collect_report_form(request.form)
                 data_dict.update(extra)
+                # Initiative hub: iniciativas bajo las que se reporta
+                data_dict.update(initiatives_present=request.form.get('initiatives_present'),
+                                 initiatives=request.form.getlist('initiatives'),
+                                 initiative_public=request.form.get('initiative_public'))
                 context = {'user': c.user, 'model': model,
                            'auth_user_obj': c.userobj}
                 result = toolkit.get_action(action_name)(context, data_dict)
@@ -4558,6 +4570,10 @@ class MyLogica():
                 form_initial['priority_area'] = pa
                 if output and C.is_valid_output_for_pa(pa, output):
                     form_initial['output'] = output
+            # Initiative hub: país preseleccionado desde la página de una iniciativa
+            hub_country = request.args.get('country', '').strip()
+            if hub_country and hub_country in dict(get_member_states_for_select()):
+                form_initial['country'] = hub_country
 
             return render_template(
                 'ihpix/report.html',

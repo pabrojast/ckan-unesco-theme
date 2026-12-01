@@ -1,0 +1,49 @@
+{#
+  Initiative hub: cabecera de las páginas de una iniciativa con el formato
+  nuevo, salvo la portada (migas, título de la página y menú de secciones).
+  La incluye ai_water_portal/group_frame.html. Recibe group_dict.
+#}
+{% set d = h.theme_ejemplo_hub_data(group_dict) %}
+{% set ep = request.endpoint %}
+{% set pages = {
+  'theme_ejemplo.initiative_hub_activities': ('activities', _('Activities'),
+      d.hub.intros.activities or _('Research, monitoring, training and outreach carried out by the members of this initiative. Explore what is being done, and add your own.')),
+  'theme_ejemplo.initiative_hub_partners': ('partners', _('Partners and collaborations'),
+      d.hub.intros.partners or _('The institutions and programmes that created, support and work with this initiative.')),
+  'group.read': ('datasets', _('Datasets'), _('Datasets and map layers shared under this initiative.')),
+  'theme_ejemplo.group_news': ('news', _('News'), ''),
+  'theme_ejemplo.group_events': ('events', _('Events'), ''),
+  'theme_ejemplo.group_publications': ('publications', _('Documents'), ''),
+  'theme_ejemplo.group_members': ('members', _('Members'), ''),
+  'theme_ejemplo.group_data_stories': ('stories', _('Data stories'), ''),
+  'theme_ejemplo.group_ihpix': ('ihpix', _('IHP-IX'), ''),
+  'group.about': ('about', _('About'), ''),
+} %}
+{% set meta = pages.get(ep) or ('other', group_dict.display_name, '') %}
+{% with crumb = meta[1] %}{% include "initiative/hub/snippets/crumbs.html" %}{% endwith %}
+
+<section class="inh-hero inh-hero--compact" aria-labelledby="inh-page-title">
+  <div class="inh-wrap inh-hero-main">
+    <div class="inh-hero-text">
+      <div class="inh-hero-eyebrow">{{ group_dict.display_name }}</div>
+      <h1 id="inh-page-title">{{ meta[1] }}</h1>
+      {% if meta[2] %}<p class="inh-hero-summary">{{ meta[2] }}</p>{% endif %}
+      {% if meta[0] == 'activities' %}
+      <div class="inh-hero-actions">
+        <a class="inh-btn inh-btn--light" href="{{ d.urls.report }}">{{ _('Report an activity') }}</a>
+        <a class="inh-btn inh-btn--ghost" href="#how">{{ _('How reporting works') }}</a>
+      </div>
+      <p class="inh-hero-note">{{ _('The report form is available after logging in to IHP-WINS.') }}</p>
+      {% endif %}
+    </div>
+    {% set art = d.hub.images.activities_hero if meta[0] == 'activities' else None %}
+    {% if art and art.url %}
+    <figure>
+      <img src="{{ art.url }}" alt="{{ art.alt }}" />
+      {% if art.credit %}<figcaption>{{ art.credit }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </div>
+</section>
+
+{% with on_landing = false, current = meta[0] %}{% include "initiative/hub/snippets/nav.html" %}{% endwith %}

@@ -1,0 +1,49 @@
+{% extends "initiative/hub/manage/base.html" %}
+{% macro person_form(person, username) %}
+  <form method="post">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="save">
+    {% if person %}<input type="hidden" name="id" value="{{ person.id }}">{% endif %}
+    <div class="inh-row">
+      <div><label>{{ _('Name') }}<input class="form-control" type="text" name="name" maxlength="200" required value="{{ person.name if person else '' }}"></label></div>
+      <div><label>{{ _('Role') }}
+        <select class="form-control" name="role">
+          {% for code, label in roles %}<option value="{{ code }}" {% if person and person.role == code %}selected{% elif not person and code == 'member' %}selected{% endif %}>{{ _(label) }}</option>{% endfor %}
+        </select></label></div>
+      <div><label>{{ _('Country') }}
+        <select class="form-control" name="country">
+          <option value="">{{ _('No country') }}</option>
+          {% for slug, title in country_choices %}<option value="{{ slug }}" {% if person and person.country == slug %}selected{% endif %}>{{ title }}</option>{% endfor %}
+        </select></label></div>
+    </div>
+    <div class="inh-row">
+      <div><label>{{ _('Institution') }}<input class="form-control" type="text" name="organization" maxlength="300" value="{{ person.organization if person else '' }}"></label></div>
+      <div><label>{{ _('Email (never shown in public)') }}<input class="form-control" type="email" name="email" maxlength="200" value="{{ person.email if person else '' }}"></label></div>
+      <div><label>{{ _('IHP-WINS username (optional)') }}<input class="form-control" type="text" name="user" maxlength="100" value="{{ username or '' }}"></label></div>
+      <div class="inh-narrow"><label>{{ _('Order') }}<input class="form-control" type="number" name="position" min="0" max="9999" value="{{ person.position if person else 0 }}"></label></div>
+    </div>
+    <div class="checkbox"><label><input type="checkbox" name="public" value="1" {% if not person or person.public %}checked{% endif %}> {{ _('Show on the public page') }}</label></div>
+    <button class="btn btn-primary" type="submit">{{ _('Save') }}</button>
+  </form>
+{% endmacro %}
+{% block manage_body %}
+  <p class="inh-help">{{ _('People linked to the initiative, with or without an IHP-WINS account. There is one coordinator, one vice-coordinator and one national representative per country.') }}</p>
+  <fieldset>
+    <legend>{{ _('Add an associate') }}</legend>
+    {{ person_form(None, '') }}
+  </fieldset>
+  <h2>{{ _('Associates') }} ({{ associates | length }})</h2>
+  {% for person in associates %}
+  <fieldset>
+    <legend>{{ person.name }} — {{ _(dict(roles)[person.role]) }}{% if person.country %} · {{ country_titles.get(person.country, person.country) }}{% endif %}{% if not person.public %} · {{ _('hidden') }}{% endif %}</legend>
+    {{ person_form(person, usernames.get(person.id)) }}
+    <form method="post" class="inh-inline" style="margin-top:8px">
+      {{ h.csrf_input() }}
+      <input type="hidden" name="op" value="delete"><input type="hidden" name="id" value="{{ person.id }}">
+      <button class="btn btn-danger btn-sm" type="submit">{{ _('Remove') }}</button>
+    </form>
+  </fieldset>
+  {% else %}
+  <p>{{ _('No associates yet.') }}</p>
+  {% endfor %}
+{% endblock %}

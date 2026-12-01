@@ -27,7 +27,10 @@ requests = sa.Table(
     sa.Column('admin_note', sa.UnicodeText),
     sa.Column('prior_capacity', sa.UnicodeText),
     sa.Column('member_id', sa.UnicodeText),
+    # Initiative hub: 'member' (unirse como asociado) o 'admin' (lo de siempre)
+    sa.Column('requested_role', sa.UnicodeText, nullable=False, default='admin', server_default='admin'),
 )
+ROLES = ('member', 'admin')
 sa.Index('initiative_membership_pending_unique', requests.c.group_id,
          requests.c.user_id, unique=True,
          postgresql_where=requests.c.status == 'pending')
@@ -46,6 +49,10 @@ def init_db():
     with model.meta.engine.begin() as conn:
         conn.execute(sa.text('SELECT pg_advisory_xact_lock(19591110)'))
         metadata.create_all(conn)
+        # Initiative hub: las tablas ya creadas reciben la columna (idempotente)
+        conn.execute(sa.text(
+            "ALTER TABLE initiative_membership_request "
+            "ADD COLUMN IF NOT EXISTS requested_role TEXT NOT NULL DEFAULT 'admin'"))
 
 
 def enabled():
@@ -124,8 +131,19 @@ def _serialize(row):
     user = model.User.get(result['user_id'])
     result['user_name'] = user.name if user else ''
     result['user_fullname'] = (user.fullname or user.name) if user else ''
-    result['role'] = 'admin'
+    result['role'] = result.get('requested_role') or 'admin'
     return result
+
+
+def has_pending(group_id, user_id):
+    return bool(model.Session.execute(sa.select(requests.c.id).where(
+        requests.c.group_id == group_id, requests.c.user_id == user_id,
+        requests.c.status == 'pending')).first())
+
+
+def pending_for_group(group_id):
+    return model.Session.execute(sa.select(sa.func.count(requests.c.id)).where(
+        requests.c.group_id == group_id, requests.c.status == 'pending')).scalar() or 0
 
 
 def _text(data, key, limit):
@@ -156,9 +174,15 @@ def _after_commit(group, request_row, created=False):
     approvals.invalidate()
     recipients = reviewer_ids if created else [request_row['user_id']]
     url = tk.config.get('ckan.site_url', '').rstrip('/') + '/group/' + group.name
-    subject = tk._('Initiative administrator access: {title}').format(title=group.title or group.name)
-    body = (tk._('A request to administer this initiative is awaiting review.') if created else
-            tk._('Your initiative administrator access request was {status}.').format(status=request_row['status']))
+    if (request_row.get('requested_role') or 'admin') == 'member':
+        # Initiative hub: solicitud para unirse como miembro
+        subject = tk._('Initiative membership: {title}').format(title=group.title or group.name)
+        body = (tk._('A request to join this initiative is awaiting review.') if created else
+                tk._('Your request to join this initiative was {status}.').format(status=request_row['status']))
+    else:
+        subject = tk._('Initiative administrator access: {title}').format(title=group.title or group.name)
+        body = (tk._('A request to administer this initiative is awaiting review.') if created else
+                tk._('Your initiative administrator access request was {status}.').format(status=request_row['status']))
     body += '\n\n' + url + ('/membership-requests' if created else '')
     for user_id in set(recipients):
         user = model.User.get(user_id)
@@ -175,9 +199,15 @@ def initiative_membership_request_create(context, data_dict):
     group = _group(tk.get_or_bust(data_dict, 'group_id'))
     if can_review(user, group):
         raise tk.ValidationError({'group_id': [tk._('You already administer this initiative.')]})
+    # Initiative hub: sin `role` la solicitud es de Admin, como antes
+    role = data_dict.get('role') or 'admin'
+    if role not in ROLES:
+        raise tk.ValidationError({'role': [tk._('Choose member or administrator.')]})
+    if role == 'member' and _membership(user.id, group.id):
+        raise tk.ValidationError({'group_id': [tk._('You are already a member of this initiative.')]})
     row = dict(id=str(uuid.uuid4()), group_id=group.id, user_id=user.id,
                message=_text(data_dict, 'message', 4000), status='pending',
-               created_at=dt.datetime.utcnow())
+               created_at=dt.datetime.utcnow(), requested_role=role)
     try:
         model.Session.execute(requests.insert().values(**row))
         model.Session.commit()
@@ -229,7 +259,25 @@ def initiative_membership_request_process(context, data_dict):
             raise tk.ValidationError({'user_id': [tk._('Applicant is no longer active.')]})
         changes = dict(status=desired, handled_by=actor.id,
                        handled_at=dt.datetime.utcnow(), admin_note=note)
-        if decision == 'approve':
+        if decision == 'approve' and (row.get('requested_role') or 'admin') == 'member':
+            # Initiative hub: unirse como miembro (asociado con cuenta). Nunca
+            # rebaja una capacidad que el usuario ya tenga y no concede Admin.
+            _lock_group(group.id)
+            member = _membership(applicant.id, group.id)
+            changes['prior_capacity'] = member.capacity if member else None
+            if not member:
+                tk.get_action('member_create')(
+                    dict(context, model=model, user=actor.name, auth_user_obj=actor, defer_commit=True),
+                    {'id': group.id, 'object': applicant.id,
+                     'object_type': 'user', 'capacity': 'member'})
+                model.Session.flush()
+                member = _membership(applicant.id, group.id)
+                if not member:
+                    raise tk.ValidationError({'group_id': [tk._('Membership could not be confirmed.')]})
+            changes['member_id'] = member.id
+            from . import initiative_hub
+            initiative_hub.add_associate_for_member(group.id, applicant, actor.name)
+        elif decision == 'approve':
             # Serializar membresías y solicitudes del mismo grupo/usuario.
             _lock_group(group.id)
             member = _membership(applicant.id, group.id)

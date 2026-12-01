@@ -54,6 +54,9 @@ class InitiativeMembershipTest(unittest.TestCase):
         uids = [u.id for u in self.users]
         model.Session.execute(service.scopes.delete().where(service.scopes.c.group_id.in_(gids)))
         model.Session.execute(service.requests.delete().where(service.requests.c.group_id.in_(gids)))
+        from ckanext.theme_ejemplo import initiative_hub_store as store
+        store.init_db()
+        model.Session.execute(store.associates.delete().where(store.associates.c.group_id.in_(gids)))
         model.Session.query(model.Member).filter(model.Member.group_id.in_(gids)).delete(synchronize_session=False)
         for obj in self.groups + self.users:
             model.Session.delete(obj)
@@ -84,7 +87,7 @@ class InitiativeMembershipTest(unittest.TestCase):
         self.assertEqual(name, 'member_create')
         def create(context, data):
             self.assertTrue(context['defer_commit'])
-            self.assertEqual(data['capacity'], 'admin')
+            self.assertEqual(data['capacity'], self.expected_capacity)
             group = service._group(data['id'])
             self.assertTrue(authz.has_user_permission_for_group_or_org(group.id, context['user'], 'membership'))
             user = model.User.get(data['object'])
@@ -95,9 +98,90 @@ class InitiativeMembershipTest(unittest.TestCase):
                 self.add_member(user, group, data['capacity'])
         return create
 
-    def request(self, user=None, group=None):
-        return service.initiative_membership_request_create(self.ctx(user or self.applicant),
-                {'group_id': (group or self.a).id, 'message': '<script>untrusted</script>'})
+    # Capacidad que debe pedir la aprobación a member_create (Admin salvo en
+    # las solicitudes para unirse como miembro).
+    expected_capacity = 'admin'
+
+    def request(self, user=None, group=None, role=None):
+        data = {'group_id': (group or self.a).id, 'message': '<script>untrusted</script>'}
+        if role:
+            data['role'] = role
+        return service.initiative_membership_request_create(self.ctx(user or self.applicant), data)
+
+    def roster(self, group=None):
+        from ckanext.theme_ejemplo import initiative_hub_store as store
+        return store.rows('associate', (group or self.a).id)
+
+    # ---- Initiative hub: unirse como miembro ----
+    def test_join_as_member_grants_member_only(self):
+        self.expected_capacity = 'member'
+        row = self.request(role='member')
+        self.assertEqual(row['role'], 'member')
+        result = self.process(row)
+        self.assertEqual((result['status'], result['role'], result['prior_capacity']), ('approved', 'member', None))
+        self.assertEqual(service._membership(self.applicant.id, self.a.id).capacity, 'member')
+        for permission in ('update', 'membership', 'delete'):
+            for target in (self.a, self.b, self.child, self.org):
+                self.assertFalse(authz.has_user_permission_for_group_or_org(target.id, self.applicant.name, permission))
+        self.assertIsNone(model.Session.execute(sa.select(service.scopes.c.member_id).where(
+            service.scopes.c.user_id == self.applicant.id)).first())
+        self.assertFalse(service.can_review(self.applicant, self.a))
+
+    def test_join_as_member_adds_a_hidden_roster_row_once(self):
+        self.expected_capacity = 'member'
+        self.process(self.request(role='member'))
+        people = self.roster()
+        self.assertEqual([(p['user_id'], p['role'], p['public']) for p in people],
+                         [(self.applicant.id, 'member', False)])
+        # Otra aprobación del mismo usuario (tras salir del grupo) no duplica la fila
+        model.Session.query(model.Member).filter_by(group_id=self.a.id, table_id=self.applicant.id).delete()
+        model.Session.commit()
+        self.process(self.request(role='member'))
+        self.assertEqual(len(self.roster()), 1)
+
+    def test_request_without_role_is_still_an_admin_request(self):
+        row = self.request()
+        self.assertEqual(row['role'], 'admin')
+        self.process(row)
+        self.assertEqual(service._membership(self.applicant.id, self.a.id).capacity, 'admin')
+        self.assertEqual(self.roster(), [])
+
+    def test_unknown_role_and_existing_member_are_rejected(self):
+        with self.assertRaises(tk.ValidationError):
+            self.request(role='sysadmin')
+        self.add_member(self.applicant, self.a, 'editor'); model.Session.commit()
+        with self.assertRaises(tk.ValidationError):
+            self.request(role='member')
+
+    def test_member_request_never_lowers_a_higher_capacity(self):
+        self.expected_capacity = 'member'
+        row = self.request(role='member')
+        self.add_member(self.applicant, self.a, 'editor'); model.Session.commit()
+        result = self.process(row)
+        self.assertEqual(result['prior_capacity'], 'editor')
+        self.assertEqual(service._membership(self.applicant.id, self.a.id).capacity, 'editor')
+
+    def test_member_can_later_request_admin(self):
+        self.expected_capacity = 'member'
+        self.process(self.request(role='member'))
+        self.expected_capacity = 'admin'
+        result = self.process(self.request(role='admin'))
+        self.assertEqual((result['role'], result['prior_capacity']), ('admin', 'member'))
+        self.assertTrue(service.can_review(self.applicant, self.a))
+        self.assertFalse(authz.has_user_permission_for_group_or_org(self.child.id, self.applicant.name, 'update'))
+
+    def test_rejected_member_request_grants_nothing(self):
+        result = self.process(self.request(role='member'), decision='reject', admin_note='no')
+        self.assertEqual((result['status'], result['role']), ('rejected', 'member'))
+        self.assertIsNone(service._membership(self.applicant.id, self.a.id))
+        self.assertEqual(self.roster(), [])
+
+    def test_only_one_pending_request_whatever_the_role(self):
+        self.request(role='member')
+        with self.assertRaises(tk.ValidationError):
+            self.request(role='admin')
+        self.assertTrue(service.has_pending(self.a.id, self.applicant.id))
+        self.assertEqual(service.pending_for_group(self.a.id), 1)
 
     def process(self, row, reviewer=None, decision='approve', **extra):
         return service.initiative_membership_request_process(self.ctx(reviewer or self.reviewer),

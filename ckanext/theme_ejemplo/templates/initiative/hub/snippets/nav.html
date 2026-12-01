@@ -1,0 +1,29 @@
+{#
+  Initiative hub: menú de secciones. En la portada son anclas; en el resto de
+  páginas enlazan a la portada. Activities y Partners son páginas propias.
+  Recibe: d (h.theme_ejemplo_hub_data), on_landing, current.
+#}
+{% set base = '' if on_landing else d.urls.home %}
+<div class="inh-tabs">
+  <nav class="inh-wrap" aria-label="{{ _('Initiative sections') }}">
+    <ul>
+      <li><a href="{{ base }}#about">{{ _('About') }}</a></li>
+      <li><a href="{{ base }}#locations">{{ _('Locations & activities') }}</a></li>
+      <li><a href="{{ base }}#datasets">{{ _('Datasets') }}</a></li>
+      <li><a href="{{ base }}#stories">{{ _('Data stories') }}</a></li>
+      <li><a href="{{ d.urls.activities }}" {% if current == 'activities' %}aria-current="page"{% endif %}>{{ _('Activities') }}</a></li>
+      <li><a href="{{ base }}#events">{{ _('Events') }}</a></li>
+      <li><a href="{{ base }}#news">{{ _('News') }}</a></li>
+      <li><a href="{{ base }}#publications">{{ _('Documents') }}</a></li>
+      <li><a href="{{ base }}#learning">{{ _('Learning') }}</a></li>
+      <li><a href="{{ base }}#members">{{ _('Members') }}</a></li>
+      <li><a href="{{ d.urls.partners }}" {% if current == 'partners' %}aria-current="page"{% endif %}>{{ _('Partners') }}</a></li>
+      {% if c.userobj %}
+      <li><a href="{{ h.url_for('theme_ejemplo.group_ihpix', name=group_dict.name) }}" {% if current == 'ihpix' %}aria-current="page"{% endif %}>{{ _('IHP-IX') }}</a></li>
+      {% endif %}
+      {% if d.can_manage %}
+      <li class="inh-tabs-manage"><a href="{{ d.urls.manage }}">{{ _('Manage initiative') }}{% if d.join.pending_count %} ({{ d.join.pending_count }}){% endif %}</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>

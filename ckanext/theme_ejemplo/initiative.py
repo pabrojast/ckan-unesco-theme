@@ -305,6 +305,11 @@ def landing_conf(group_dict):
     page = page_for_group(group_dict)
     if not page:
         return None
+    # Initiative hub: formato nuevo si la iniciativa lo tiene activado
+    from ckanext.theme_ejemplo import initiative_hub
+    hub_conf = initiative_hub.landing_conf(page)
+    if hub_conf:
+        return hub_conf
     conf = dict(GENERIC_LANDING)
     conf['initiative'] = True
     conf['root_class'] = 'ini'
@@ -626,6 +631,9 @@ def normalize_details(d):
         'featured_datasets': list(d.get('featured_datasets') or [])[:MAX_FEATURED],
         'links': list(d.get('links') or []),
         'image_rights': bool(d.get('image_rights')),
+        # Initiative hub: bloque del formato nuevo (ver initiative_hub.py); se
+        # conserva tal cual y lo valida initiative_hub_rules.clean_hub.
+        'hub': dict(d['hub']) if isinstance(d.get('hub'), dict) else {},
     }
     return out
 
@@ -1060,6 +1068,8 @@ def page_setup_view(name):
         toolkit.h.flash_error(_('Some images could not be saved: %s') % e)
         return _render_form('initiative/page_setup.html', details, palette, {}, request.form,
                             mode='setup', group=group, page=page)
+    # Initiative hub: el cuestionario no envía el bloque del formato nuevo
+    details['hub'] = (page['details'].get('hub') if page else None) or {}
     save_page(details, palette, group_id=group['id'], page_id=page['id'] if page else None)
     toolkit.h.flash_success(_('The initiative page was saved.'))
     return toolkit.redirect_to('group.read', id=group['name'])

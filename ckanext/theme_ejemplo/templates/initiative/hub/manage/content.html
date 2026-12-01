@@ -1,0 +1,83 @@
+{% extends "initiative/hub/manage/base.html" %}
+{% set intro_labels = {
+  'dashboard': _('Working locations and activities'), 'datasets': _('Datasets'), 'stories': _('Data stories'),
+  'events': _('Events'), 'news': _('News'), 'publications': _('Publications'), 'learning': _('Learning'),
+  'members': _('Members'), 'contribute': _('Contribute'), 'activities': _('Activities tab'),
+  'partners': _('Partners tab'), 'footer_note': _('Note at the foot of the page'),
+} %}
+{% block manage_body %}
+  <p class="inh-help">{{ _('Texts and cards of the new page format. The title, summary, About text, its three cards and the main images are under "Texts, images and colours". Empty fields use a standard text.') }}</p>
+  <form method="post" enctype="multipart/form-data">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="op" value="content">
+
+    <fieldset>
+      <legend>{{ _('Section introductions') }}</legend>
+      {% for key in intro_keys %}
+      <label>{{ intro_labels[key] }}<textarea class="form-control" name="intro-{{ key }}" rows="2" maxlength="600">{{ hub.intros[key] }}</textarea></label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ _('Suggested first uploads (Datasets)') }}</legend>
+      {% for item in hub.dataset_suggestions + [{'title': '', 'text': ''}] * 2 %}
+      <div class="inh-row" style="margin-bottom:8px">
+        <div><input class="form-control" type="text" name="suggest-{{ loop.index0 }}-title" maxlength="160" placeholder="{{ _('Title') }}" aria-label="{{ _('Title') }}" value="{{ item.title }}"></div>
+        <div><input class="form-control" type="text" name="suggest-{{ loop.index0 }}-text" maxlength="300" placeholder="{{ _('Text') }}" aria-label="{{ _('Text') }}" value="{{ item.text }}"></div>
+      </div>
+      {% endfor %}
+      <label>{{ _('Note about metadata') }}<textarea class="form-control" name="dataset_note" rows="2" maxlength="600">{{ hub.dataset_note }}</textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ _('Story ideas (shown while the initiative has no data stories)') }}</legend>
+      {% for item in hub.story_ideas + [{'title': '', 'text': '', 'image': '', 'alt': '', 'credit': ''}] %}
+      {% set i = loop.index0 %}
+      <div class="inh-row">
+        <div><label>{{ _('Title') }}<input class="form-control" type="text" name="story-{{ i }}-title" maxlength="200" value="{{ item.title }}"></label></div>
+        <div><label>{{ _('Image') }}</label>{% if item.image %}<img class="inh-thumb" src="{{ item.image }}" alt="">{% endif %}
+          <input type="hidden" name="story-{{ i }}-image" value="{{ item.image }}"><input type="file" name="story-{{ i }}-image_file" accept="image/*"></div>
+      </div>
+      <label>{{ _('Text') }}<textarea class="form-control" name="story-{{ i }}-text" rows="2" maxlength="600">{{ item.text }}</textarea></label>
+      <div class="inh-row" style="margin-bottom:16px">
+        <div><label>{{ _('Image description') }}<input class="form-control" type="text" name="story-{{ i }}-alt" maxlength="200" value="{{ item.alt }}"></label></div>
+        <div><label>{{ _('Image credit') }}<input class="form-control" type="text" name="story-{{ i }}-credit" maxlength="200" value="{{ item.credit }}"></label></div>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ _('Learning highlights') }}</legend>
+      {% for item in hub.learning_highlights + [{'title': '', 'text': '', 'meta': '', 'image': '', 'alt': '', 'credit': '', 'url': ''}] %}
+      {% set i = loop.index0 %}
+      <div class="inh-row">
+        <div><label>{{ _('Title') }}<input class="form-control" type="text" name="learn-{{ i }}-title" maxlength="200" value="{{ item.title }}"></label></div>
+        <div><label>{{ _('Line above the title') }}<input class="form-control" type="text" name="learn-{{ i }}-meta" maxlength="160" value="{{ item.meta }}"></label></div>
+        <div><label>{{ _('Link (optional)') }}<input class="form-control" type="text" name="learn-{{ i }}-url" maxlength="600" value="{{ item.url }}"></label></div>
+      </div>
+      <label>{{ _('Text') }}<textarea class="form-control" name="learn-{{ i }}-text" rows="2" maxlength="600">{{ item.text }}</textarea></label>
+      <div class="inh-row" style="margin-bottom:16px">
+        <div><label>{{ _('Image') }}</label>{% if item.image %}<img class="inh-thumb" src="{{ item.image }}" alt="">{% endif %}
+          <input type="hidden" name="learn-{{ i }}-image" value="{{ item.image }}"><input type="file" name="learn-{{ i }}-image_file" accept="image/*"></div>
+        <div><label>{{ _('Image description') }}<input class="form-control" type="text" name="learn-{{ i }}-alt" maxlength="200" value="{{ item.alt }}"></label></div>
+        <div><label>{{ _('Image credit') }}<input class="form-control" type="text" name="learn-{{ i }}-credit" maxlength="200" value="{{ item.credit }}"></label></div>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ _('Images of the Activities tab') }}</legend>
+      {% for key, label in [('activities_hero', _('Top image')), ('activities_cta', _('Image beside the closing call'))] %}
+      {% set img = hub.images[key] %}
+      <div class="inh-row" style="margin-bottom:16px">
+        <div><label>{{ label }}</label>{% if img.url %}<img class="inh-thumb" src="{{ img.url }}" alt="">{% endif %}
+          <input type="hidden" name="image-{{ key }}" value="{{ img.url }}"><input type="file" name="image-{{ key }}_file" accept="image/*"></div>
+        <div><label>{{ _('Image description') }}<input class="form-control" type="text" name="image-{{ key }}-alt" maxlength="200" value="{{ img.alt }}"></label></div>
+        <div><label>{{ _('Image credit') }}<input class="form-control" type="text" name="image-{{ key }}-credit" maxlength="200" value="{{ img.credit }}"></label></div>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <button class="btn btn-primary" type="submit">{{ _('Save page content') }}</button>
+  </form>
+{% endblock %}

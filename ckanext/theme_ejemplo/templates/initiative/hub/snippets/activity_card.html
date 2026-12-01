@@ -1,0 +1,14 @@
+{# Initiative hub: tarjeta de una actividad. Recibe a (actividad) y d. #}
+<article class="inh-card inh-activity" data-inh-activity data-type="{{ a.activity_type }}" data-countries="{{ a.countries | join(' ') }}" data-year="{{ a.year or '' }}">
+  <div class="inh-activity-meta">
+    <span class="inh-badge inh-badge--{{ a.activity_type }}">{{ d.type_labels[a.activity_type] }}</span>
+    {% if a.when_text %}<span>{{ a.when_text }}</span>{% endif %}
+  </div>
+  <h3>{% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</h3>
+  {% if a.where_text %}<div class="inh-muted inh-small">{{ a.where_text }}</div>{% endif %}
+  {% if a.summary %}<p>{{ a.summary | truncate(420) }}</p>{% endif %}
+  <div class="inh-activity-foot">
+    {% if a.source %}<span>{{ _('Source') }}: {{ a.source }}</span>{% endif %}
+    <span>{{ _('Public') }}</span>
+  </div>
+</article>
