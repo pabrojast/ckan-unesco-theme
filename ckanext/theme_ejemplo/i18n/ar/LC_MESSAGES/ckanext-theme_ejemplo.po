@@ -12037,3 +12037,1143 @@ msgstr "لا توجد طلبات تمت معالجتها."
 #: initiative_membership
 msgid "Request processed."
 msgstr "تمت معالجة الطلب."
+
+#: initiative_hub
+msgid "Request awaiting review"
+msgstr "الطلب قيد المراجعة"
+
+#: initiative_hub
+msgid "Join as a member"
+msgstr "الانضمام كعضو"
+
+#: initiative_hub
+msgid "Tell the administrators who you are and how you work with this initiative"
+msgstr "أخبر المسؤولين من أنت وكيف تعمل مع هذه المبادرة"
+
+#: initiative_hub
+msgid "What are you asking for?"
+msgstr "ما الذي تطلبه؟"
+
+#: initiative_hub
+msgid "contribute datasets, news, events, documents and IHP-IX activities under this initiative."
+msgstr "المساهمة بمجموعات البيانات والأخبار والفعاليات والوثائق وأنشطة IHP-IX ضمن هذه المبادرة."
+
+#: initiative_hub
+msgid "edit this initiative and manage its members. It grants no administrator access to other initiatives, subgroups, organizations or the platform."
+msgstr "تعديل هذه المبادرة وإدارة أعضائها. لا يمنح ذلك صلاحيات المسؤول على مبادرات أو مجموعات فرعية أو منظمات أخرى أو على المنصة."
+
+#: initiative_hub
+msgid "A member can contribute content and report activities under this initiative. Approving an Admin request grants Admin only for this initiative, including editing it and managing its members."
+msgstr "يمكن للعضو المساهمة بالمحتوى والإبلاغ عن الأنشطة ضمن هذه المبادرة. الموافقة على طلب الإدارة تمنح صلاحية المسؤول لهذه المبادرة فقط، بما يشمل تعديلها وإدارة أعضائها."
+
+#: initiative_hub
+msgid "Approve as member"
+msgstr "الموافقة كعضو"
+
+#: initiative_hub
+msgid "Activities are reported through the IHP-IX activity form, which is open to logged-in members of the initiative. An activity reported under this initiative is listed here once it is published and marked public."
+msgstr "يُبلَّغ عن الأنشطة عبر نموذج أنشطة IHP-IX المتاح لأعضاء المبادرة بعد تسجيل الدخول. يظهر هنا النشاط المبلَّغ عنه ضمن هذه المبادرة بعد نشره وتحديده كنشاط عام."
+
+#: initiative_hub
+msgid "Activities marked public appear on this page after the IHP-IX review publishes them."
+msgstr "تظهر الأنشطة المحددة كأنشطة عامة في هذه الصفحة بعد أن تنشرها مراجعة IHP-IX."
+
+#: initiative_hub
+msgid "Activities reported under this initiative will appear here."
+msgstr "ستظهر هنا الأنشطة المبلَّغ عنها ضمن هذه المبادرة."
+
+#: initiative_hub
+msgid "Add a published IHP-IX activity"
+msgstr "إضافة نشاط منشور من IHP-IX"
+
+#: initiative_hub
+msgid "Add a record of the initiative"
+msgstr "إضافة سجل خاص بالمبادرة"
+
+#: initiative_hub
+msgid "Add to this initiative"
+msgstr "إضافة إلى هذه المبادرة"
+
+#: initiative_hub
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: initiative_hub
+msgid "Countries (hold Ctrl or Cmd to pick several)"
+msgstr "البلدان (اضغط Ctrl أو Cmd لاختيار أكثر من بلد)"
+
+#: initiative_hub
+msgid "Describe the activity, its dates and countries, and select this initiative as the group it belongs to."
+msgstr "صِف النشاط وتواريخه وبلدانه، واختر هذه المبادرة بوصفها المجموعة التي ينتمي إليها."
+
+#: initiative_hub
+msgid "Explore reported activities"
+msgstr "استكشاف الأنشطة المبلَّغ عنها"
+
+#: initiative_hub
+msgid "Field campaigns, monitoring series, courses, outreach: let the community see what this initiative is doing in your country."
+msgstr "الحملات الميدانية وسلاسل الرصد والدورات والتوعية: أطلِع المجتمع على ما تقوم به هذه المبادرة في بلدك."
+
+#: initiative_hub
+msgid "Fill in the IHP-IX activity form"
+msgstr "املأ نموذج أنشطة IHP-IX"
+
+#: initiative_hub
+msgid "For activities that are not IHP-IX reports, such as past meetings carried over from an earlier site. They do not count in IHP-IX statistics."
+msgstr "للأنشطة التي ليست تقارير IHP-IX، مثل الاجتماعات السابقة المنقولة من موقع قديم. لا تدخل في إحصاءات IHP-IX."
+
+#: initiative_hub
+msgid "How reporting works"
+msgstr "كيف يتم الإبلاغ"
+
+#: initiative_hub
+msgid "Link (optional)"
+msgstr "رابط (اختياري)"
+
+#: initiative_hub
+msgid "Log in and join"
+msgstr "سجّل الدخول وانضم"
+
+#: initiative_hub
+msgid "Log in to IHP-WINS and ask to join this initiative. Its administrators review the request."
+msgstr "سجّل الدخول إلى IHP-WINS واطلب الانضمام إلى هذه المبادرة. يراجع مسؤولوها الطلب."
+
+#: initiative_hub
+msgid "Mark it public"
+msgstr "حدِّده كنشاط عام"
+
+#: initiative_hub
+msgid "No activities yet."
+msgstr "لا توجد أنشطة بعد."
+
+#: initiative_hub
+msgid "No public activities match these filters"
+msgstr "لا توجد أنشطة عامة تطابق عوامل التصفية هذه"
+
+#: initiative_hub
+msgid "No public activities yet"
+msgstr "لا توجد أنشطة عامة بعد"
+
+#: initiative_hub
+msgid "No published IHP-IX activity matches, or it is already listed."
+msgstr "لا يوجد نشاط منشور في IHP-IX يطابق البحث، أو أنه مدرج بالفعل."
+
+#: initiative_hub
+msgid "Only public activities are listed: the records kept by the initiative and the IHP-IX activities that their authors marked public once published."
+msgstr "تُعرض الأنشطة العامة فقط: السجلات التي تحتفظ بها المبادرة وأنشطة IHP-IX التي حدّدها أصحابها كأنشطة عامة بعد نشرها."
+
+#: initiative_hub
+msgid "Open the IHP-IX activity"
+msgstr "فتح نشاط IHP-IX"
+
+#: initiative_hub
+msgid "Open the activity form"
+msgstr "فتح نموذج الأنشطة"
+
+#: initiative_hub
+msgid "Public activities"
+msgstr "الأنشطة العامة"
+
+#: initiative_hub
+msgid "Record of the initiative"
+msgstr "سجل خاص بالمبادرة"
+
+#: initiative_hub
+msgid "Remove from this initiative"
+msgstr "إزالة من هذه المبادرة"
+
+#: initiative_hub
+msgid "Report your team's work"
+msgstr "أبلِغ عن عمل فريقك"
+
+#: initiative_hub
+msgid "Search by title"
+msgstr "البحث بالعنوان"
+
+#: initiative_hub
+msgid "Show on the public page"
+msgstr "إظهار في الصفحة العامة"
+
+#: initiative_hub
+msgid "Showing {shown} of {total} public activities"
+msgstr "عرض {shown} من أصل {total} من الأنشطة العامة"
+
+#: initiative_hub
+msgid "Source (optional)"
+msgstr "المصدر (اختياري)"
+
+#: initiative_hub
+msgid "Summary"
+msgstr "الملخص"
+
+#: initiative_hub
+msgid "The public page lists the records kept by the initiative and the IHP-IX activities linked to it, once they are published in IHP-IX and marked public. Members link their own reports from the IHP-IX form."
+msgstr "تعرض الصفحة العامة السجلات التي تحتفظ بها المبادرة وأنشطة IHP-IX المرتبطة بها بعد نشرها في IHP-IX وتحديدها كأنشطة عامة. يربط الأعضاء تقاريرهم من نموذج IHP-IX."
+
+#: initiative_hub
+msgid "Try another type or country, or report an activity from your own team."
+msgstr "جرّب نوعاً أو بلداً آخر، أو أبلِغ عن نشاط لفريقك."
+
+#: initiative_hub
+msgid "Type of activity"
+msgstr "نوع النشاط"
+
+#: initiative_hub
+msgid "Type on the dashboard"
+msgstr "النوع في لوحة المتابعة"
+
+#: initiative_hub
+msgid "When (free text)"
+msgstr "متى (نص حر)"
+
+#: initiative_hub
+msgid "e.g. May 2007, Since 1991"
+msgstr "مثال: مايو 2007، منذ 1991"
+
+#: initiative_hub
+msgid "not visible"
+msgstr "غير ظاهر"
+
+#: initiative_hub
+msgid "visible"
+msgstr "ظاهر"
+
+#: initiative_hub
+msgid "Add an associate"
+msgstr "إضافة منتسب"
+
+#: initiative_hub
+msgid "Associates"
+msgstr "المنتسبون"
+
+#: initiative_hub
+msgid "Email (never shown in public)"
+msgstr "البريد الإلكتروني (لا يُعرض للعموم أبداً)"
+
+#: initiative_hub
+msgid "IHP-WINS username (optional)"
+msgstr "اسم المستخدم في IHP-WINS (اختياري)"
+
+#: initiative_hub
+msgid "No associates yet."
+msgstr "لا يوجد منتسبون بعد."
+
+#: initiative_hub
+msgid "No country"
+msgstr "بدون بلد"
+
+#: initiative_hub
+msgid "Order"
+msgstr "الترتيب"
+
+#: initiative_hub
+msgid "People linked to the initiative, with or without an IHP-WINS account. There is one coordinator, one vice-coordinator and one national representative per country."
+msgstr "الأشخاص المرتبطون بالمبادرة، سواء كان لديهم حساب في IHP-WINS أم لا. هناك منسّق واحد ونائب منسّق واحد وممثل وطني واحد لكل بلد."
+
+#: initiative_hub
+msgid "hidden"
+msgstr "مخفي"
+
+#: initiative_hub
+msgid "Countries and sites"
+msgstr "البلدان والمواقع"
+
+#: initiative_hub
+msgid "Join requests"
+msgstr "طلبات الانضمام"
+
+#: initiative_hub
+msgid "Manage %(name)s"
+msgstr "إدارة %(name)s"
+
+#: initiative_hub
+msgid "Manage initiative"
+msgstr "إدارة المبادرة"
+
+#: initiative_hub
+msgid "Page content"
+msgstr "محتوى الصفحة"
+
+#: initiative_hub
+msgid "Texts, images and colours"
+msgstr "النصوص والصور والألوان"
+
+#: initiative_hub
+msgid "View page"
+msgstr "عرض الصفحة"
+
+#: initiative_hub
+msgid "Activities tab"
+msgstr "تبويب الأنشطة"
+
+#: initiative_hub
+msgid "Image beside the closing call"
+msgstr "الصورة بجانب الدعوة الختامية"
+
+#: initiative_hub
+msgid "Image credit"
+msgstr "حقوق الصورة"
+
+#: initiative_hub
+msgid "Image description"
+msgstr "وصف الصورة"
+
+#: initiative_hub
+msgid "Images of the Activities tab"
+msgstr "صور تبويب الأنشطة"
+
+#: initiative_hub
+msgid "Learning highlights"
+msgstr "مواد تعليمية مختارة"
+
+#: initiative_hub
+msgid "Line above the title"
+msgstr "السطر فوق العنوان"
+
+#: initiative_hub
+msgid "Note about metadata"
+msgstr "ملاحظة عن البيانات الوصفية"
+
+#: initiative_hub
+msgid "Note at the foot of the page"
+msgstr "ملاحظة في أسفل الصفحة"
+
+#: initiative_hub
+msgid "Partners tab"
+msgstr "تبويب الشركاء"
+
+#: initiative_hub
+msgid "Save page content"
+msgstr "حفظ محتوى الصفحة"
+
+#: initiative_hub
+msgid "Section introductions"
+msgstr "مقدمات الأقسام"
+
+#: initiative_hub
+msgid "Story ideas (shown while the initiative has no data stories)"
+msgstr "أفكار للقصص (تُعرض ما دامت المبادرة بلا قصص بيانات)"
+
+#: initiative_hub
+msgid "Suggested first uploads (Datasets)"
+msgstr "أولى المواد المقترح رفعها (مجموعات البيانات)"
+
+#: initiative_hub
+msgid "Text"
+msgstr "النص"
+
+#: initiative_hub
+msgid "Texts and cards of the new page format. The title, summary, About text, its three cards and the main images are under \"Texts, images and colours\". Empty fields use a standard text."
+msgstr "نصوص وبطاقات تنسيق الصفحة الجديد. العنوان والملخص ونص «حول» وبطاقاته الثلاث والصور الرئيسية موجودة في «النصوص والصور والألوان». الحقول الفارغة تستخدم نصاً قياسياً."
+
+#: initiative_hub
+msgid "Top image"
+msgstr "الصورة العلوية"
+
+#: initiative_hub
+msgid "Add a country"
+msgstr "إضافة بلد"
+
+#: initiative_hub
+msgid "Add a site"
+msgstr "إضافة موقع"
+
+#: initiative_hub
+msgid "Countries are the Member States of the portal. The order here is the order of the country buttons on the page. Leave latitude and longitude empty to place the country automatically."
+msgstr "البلدان هي الدول الأعضاء في البوابة. الترتيب هنا هو ترتيب أزرار البلدان في الصفحة. اترك خطَّي العرض والطول فارغين ليوضع البلد تلقائياً."
+
+#: initiative_hub
+msgid "Countries of the initiative"
+msgstr "بلدان المبادرة"
+
+#: initiative_hub
+msgid "Extra link: address"
+msgstr "رابط إضافي: العنوان"
+
+#: initiative_hub
+msgid "Extra link: label"
+msgstr "رابط إضافي: التسمية"
+
+#: initiative_hub
+msgid "Latitude"
+msgstr "خط العرض"
+
+#: initiative_hub
+msgid "Longitude"
+msgstr "خط الطول"
+
+#: initiative_hub
+msgid "Note shown in the country panel"
+msgstr "ملاحظة تظهر في لوحة البلد"
+
+#: initiative_hub
+msgid "Save countries"
+msgstr "حفظ البلدان"
+
+#: initiative_hub
+msgid "Short label for the map"
+msgstr "تسمية قصيرة للخريطة"
+
+#: initiative_hub
+msgid "Sites of work and venues"
+msgstr "مواقع العمل وأماكن الاجتماعات"
+
+#: initiative_hub
+msgid "— none (removes this row) —"
+msgstr "— لا شيء (يحذف هذا الصف) —"
+
+#: initiative_hub
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+#: initiative_hub
+msgid "Datasets and map layers shared under this initiative."
+msgstr "مجموعات البيانات وطبقات الخرائط المشاركة ضمن هذه المبادرة."
+
+#: initiative_hub
+msgid "Partners and collaborations"
+msgstr "الشركاء والتعاون"
+
+#: initiative_hub
+msgid "Research, monitoring, training and outreach carried out by the members of this initiative. Explore what is being done, and add your own."
+msgstr "البحث والرصد والتدريب والتوعية التي يقوم بها أعضاء هذه المبادرة. استكشف ما يجري وأضف ما لديك."
+
+#: initiative_hub
+msgid "The institutions and programmes that created, support and work with this initiative."
+msgstr "المؤسسات والبرامج التي أنشأت هذه المبادرة وتدعمها وتعمل معها."
+
+#: initiative_hub
+msgid "The report form is available after logging in to IHP-WINS."
+msgstr "نموذج الإبلاغ متاح بعد تسجيل الدخول إلى IHP-WINS."
+
+#: initiative_hub
+msgid "(activity no longer available)"
+msgstr "(النشاط لم يعد متاحاً)"
+
+#: initiative_hub
+msgid "A name is required."
+msgstr "الاسم مطلوب."
+
+#: initiative_hub
+msgid "A national representative needs a country."
+msgstr "الممثل الوطني يحتاج إلى بلد."
+
+#: initiative_hub
+msgid "A title is required."
+msgstr "العنوان مطلوب."
+
+#: initiative_hub
+msgid "Activity not found."
+msgstr "النشاط غير موجود."
+
+#: initiative_hub
+msgid "Associate not found."
+msgstr "المنتسب غير موجود."
+
+#: initiative_hub
+msgid "Initiative not found."
+msgstr "المبادرة غير موجودة."
+
+#: initiative_hub
+msgid "Invalid email address."
+msgstr "عنوان بريد إلكتروني غير صالح."
+
+#: initiative_hub
+msgid "Latitude must be between -90 and 90."
+msgstr "يجب أن يكون خط العرض بين -90 و90."
+
+#: initiative_hub
+msgid "Links must start with http://, https:// or /."
+msgstr "يجب أن تبدأ الروابط بـ http:// أو https:// أو /."
+
+#: initiative_hub
+msgid "Longitude must be between -180 and 180."
+msgstr "يجب أن يكون خط الطول بين -180 و180."
+
+#: initiative_hub
+msgid "Meeting or workshop"
+msgstr "اجتماع أو ورشة عمل"
+
+#: initiative_hub
+msgid "Monitoring and research"
+msgstr "الرصد والبحث"
+
+#: initiative_hub
+msgid "Named representatives"
+msgstr "الممثلون المعيَّنون"
+
+#: initiative_hub
+msgid "Only published IHP-IX activities can be added."
+msgstr "لا يمكن إضافة سوى أنشطة IHP-IX المنشورة."
+
+#: initiative_hub
+msgid "Only system administrators can import initiative content."
+msgstr "لا يمكن استيراد محتوى المبادرات إلا لمسؤولي النظام."
+
+#: initiative_hub
+msgid "Only the initiative administrators can change this."
+msgstr "لا يمكن تغيير هذا إلا لمسؤولي المبادرة."
+
+#: initiative_hub
+msgid "Other activity"
+msgstr "نشاط آخر"
+
+#: initiative_hub
+msgid "Record not found."
+msgstr "السجل غير موجود."
+
+#: initiative_hub
+msgid "Regional"
+msgstr "إقليمي"
+
+#: initiative_hub
+msgid "Site not found."
+msgstr "الموقع غير موجود."
+
+#: initiative_hub
+msgid "That account does not exist."
+msgstr "هذا الحساب غير موجود."
+
+#: initiative_hub
+msgid "That activity is already listed."
+msgstr "هذا النشاط مدرج بالفعل."
+
+#: initiative_hub
+msgid "That position is already taken in this initiative."
+msgstr "هذا المنصب مشغول بالفعل في هذه المبادرة."
+
+#: initiative_hub
+msgid "The end date is before the start date."
+msgstr "تاريخ الانتهاء يسبق تاريخ البدء."
+
+#: initiative_hub
+msgid "The roster is full."
+msgstr "قائمة المنتسبين ممتلئة."
+
+#: initiative_hub
+msgid "Too many sites."
+msgstr "عدد المواقع كبير جداً."
+
+#: initiative_hub
+msgid "Training and capacity building"
+msgstr "التدريب وبناء القدرات"
+
+#: initiative_hub
+msgid "Unknown country."
+msgstr "بلد غير معروف."
+
+#: initiative_hub
+msgid "Unknown kind of site."
+msgstr "نوع موقع غير معروف."
+
+#: initiative_hub
+msgid "Unknown role."
+msgstr "دور غير معروف."
+
+#: initiative_hub
+msgid "Unknown type of activity."
+msgstr "نوع نشاط غير معروف."
+
+#: initiative_hub
+msgid "Use the format YYYY-MM-DD."
+msgstr "استخدم الصيغة YYYY-MM-DD."
+
+#: initiative_hub
+msgid "Initiative not found"
+msgstr "المبادرة غير موجودة"
+
+#: initiative_hub
+msgid "Invalid security token. Reload the page and try again."
+msgstr "رمز الأمان غير صالح. أعد تحميل الصفحة وحاول مجدداً."
+
+#: initiative_hub
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+#: initiative_hub
+msgid "The IHP-IX activity was added."
+msgstr "أُضيف نشاط IHP-IX."
+
+#: initiative_hub
+msgid "The activity was removed from this initiative."
+msgstr "أُزيل النشاط من هذه المبادرة."
+
+#: initiative_hub
+msgid "The activity was saved."
+msgstr "حُفظ النشاط."
+
+#: initiative_hub
+msgid "The activity was updated."
+msgstr "حُدِّث النشاط."
+
+#: initiative_hub
+msgid "The associate was removed."
+msgstr "أُزيل المنتسب."
+
+#: initiative_hub
+msgid "The associate was saved."
+msgstr "حُفظ المنتسب."
+
+#: initiative_hub
+msgid "The countries were saved."
+msgstr "حُفظت البلدان."
+
+#: initiative_hub
+msgid "The links were saved."
+msgstr "حُفظت الروابط."
+
+#: initiative_hub
+msgid "The page content was saved."
+msgstr "حُفظ محتوى الصفحة."
+
+#: initiative_hub
+msgid "The page format was saved."
+msgstr "حُفظ تنسيق الصفحة."
+
+#: initiative_hub
+msgid "The partners were saved."
+msgstr "حُفظ الشركاء."
+
+#: initiative_hub
+msgid "The site was removed."
+msgstr "أُزيل الموقع."
+
+#: initiative_hub
+msgid "The site was saved."
+msgstr "حُفظ الموقع."
+
+#: initiative_hub
+msgid "Join the group"
+msgstr "الانضمام إلى المجموعة"
+
+#: initiative_hub
+msgid "Log in to join"
+msgstr "سجّل الدخول للانضمام"
+
+#: initiative_hub
+msgid "Review join requests"
+msgstr "مراجعة طلبات الانضمام"
+
+#: initiative_hub
+msgid "You are a member"
+msgstr "أنت عضو"
+
+#: initiative_hub
+msgid "Your request is awaiting review"
+msgstr "طلبك قيد المراجعة"
+
+#: initiative_hub
+msgid "Activities by type"
+msgstr "الأنشطة حسب النوع"
+
+#: initiative_hub
+msgid "Activities by year"
+msgstr "الأنشطة حسب السنة"
+
+#: initiative_hub
+msgid "Add data for this country"
+msgstr "إضافة بيانات لهذا البلد"
+
+#: initiative_hub
+msgid "Add training material"
+msgstr "إضافة مواد تدريبية"
+
+#: initiative_hub
+msgid "All data stories on IHP-WINS"
+msgstr "جميع قصص البيانات في IHP-WINS"
+
+#: initiative_hub
+msgid "All documents"
+msgstr "جميع الوثائق"
+
+#: initiative_hub
+msgid "All news"
+msgstr "جميع الأخبار"
+
+#: initiative_hub
+msgid "All types"
+msgstr "جميع الأنواع"
+
+#: initiative_hub
+msgid "Any member can publish data to the catalogue of this initiative. Spatial files appear automatically in the geospatial viewer."
+msgstr "يمكن لأي عضو نشر بيانات في فهرس هذه المبادرة. تظهر الملفات المكانية تلقائياً في العارض الجغرافي المكاني."
+
+#: initiative_hub
+msgid "Browse all datasets"
+msgstr "تصفح جميع مجموعات البيانات"
+
+#: initiative_hub
+msgid "Build a narrative with maps, charts and text around a place, a basin or a campaign."
+msgstr "ابنِ سرداً بالخرائط والرسوم البيانية والنص حول مكان أو حوض أو حملة."
+
+#: initiative_hub
+msgid "Combine maps, charts and text to explain what the data show."
+msgstr "اجمع بين الخرائط والرسوم البيانية والنص لشرح ما تُظهره البيانات."
+
+#: initiative_hub
+msgid "Contribute"
+msgstr "ساهم"
+
+#: initiative_hub
+msgid "Coordinator"
+msgstr "المنسّق"
+
+#: initiative_hub
+msgid "Country page"
+msgstr "صفحة البلد"
+
+#: initiative_hub
+msgid "Country, sized by reported activities"
+msgstr "البلد، بحجم يتناسب مع الأنشطة المبلَّغ عنها"
+
+#: initiative_hub
+msgid "Course slides, tutorials, recorded talks and manuals published through IHP-WINS Learning and linked to this initiative."
+msgstr "شرائح الدورات والدروس والمحاضرات المسجلة والأدلة المنشورة عبر IHP-WINS Learning والمرتبطة بهذه المبادرة."
+
+#: initiative_hub
+msgid "Create a data story"
+msgstr "إنشاء قصة بيانات"
+
+#: initiative_hub
+msgid "Data story"
+msgstr "قصة بيانات"
+
+#: initiative_hub
+msgid "Datasets added by members will be listed here, newest first."
+msgstr "ستُدرج هنا مجموعات البيانات التي يضيفها الأعضاء، الأحدث أولاً."
+
+#: initiative_hub
+msgid "Datasets and GIS layers"
+msgstr "مجموعات البيانات وطبقات نظم المعلومات الجغرافية"
+
+#: initiative_hub
+msgid "Datasets and map layers"
+msgstr "مجموعات البيانات وطبقات الخرائط"
+
+#: initiative_hub
+msgid "Documents added to this initiative will be listed here."
+msgstr "ستُدرج هنا الوثائق المضافة إلى هذه المبادرة."
+
+#: initiative_hub
+msgid "Events and meetings"
+msgstr "الفعاليات والاجتماعات"
+
+#: initiative_hub
+msgid "Explore all activities"
+msgstr "استكشاف جميع الأنشطة"
+
+#: initiative_hub
+msgid "Filter by study area"
+msgstr "التصفية حسب منطقة الدراسة"
+
+#: initiative_hub
+msgid "IHP-WINS Learning"
+msgstr "IHP-WINS Learning"
+
+#: initiative_hub
+msgid "Join this initiative"
+msgstr "الانضمام إلى هذه المبادرة"
+
+#: initiative_hub
+msgid "Kind"
+msgstr "النوع"
+
+#: initiative_hub
+msgid "Latest news"
+msgstr "آخر الأخبار"
+
+#: initiative_hub
+msgid "Map of the sites of work and meeting venues of this initiative"
+msgstr "خريطة مواقع العمل وأماكن الاجتماعات لهذه المبادرة"
+
+#: initiative_hub
+msgid "Meeting or training venue"
+msgstr "مكان اجتماع أو تدريب"
+
+#: initiative_hub
+msgid "Meeting venues"
+msgstr "أماكن الاجتماعات"
+
+#: initiative_hub
+msgid "Members with an IHP-WINS account"
+msgstr "الأعضاء الذين لديهم حساب في IHP-WINS"
+
+#: initiative_hub
+msgid "Metadata for every dataset"
+msgstr "بيانات وصفية لكل مجموعة بيانات"
+
+#: initiative_hub
+msgid "Monitored site"
+msgstr "موقع مرصود"
+
+#: initiative_hub
+msgid "National representative"
+msgstr "الممثل الوطني"
+
+#: initiative_hub
+msgid "National representatives"
+msgstr "الممثلون الوطنيون"
+
+#: initiative_hub
+msgid "National representatives to be confirmed."
+msgstr "الممثلون الوطنيون بانتظار التأكيد."
+
+#: initiative_hub
+msgid "News related to this initiative will appear here."
+msgstr "ستظهر هنا الأخبار المتعلقة بهذه المبادرة."
+
+#: initiative_hub
+msgid "No countries listed yet."
+msgstr "لا توجد بلدان مدرجة بعد."
+
+#: initiative_hub
+msgid "No data stories yet"
+msgstr "لا توجد قصص بيانات بعد"
+
+#: initiative_hub
+msgid "No datasets yet"
+msgstr "لا توجد مجموعات بيانات بعد"
+
+#: initiative_hub
+msgid "No national representative is listed yet. Members from this country can nominate one through the group administrators."
+msgstr "لم يُدرج ممثل وطني بعد. يمكن لأعضاء هذا البلد ترشيح ممثل عبر مسؤولي المجموعة."
+
+#: initiative_hub
+msgid "No news yet"
+msgstr "لا توجد أخبار بعد"
+
+#: initiative_hub
+msgid "No public activities reported yet for this country."
+msgstr "لم يُبلَّغ بعد عن أنشطة عامة لهذا البلد."
+
+#: initiative_hub
+msgid "No publications yet"
+msgstr "لا توجد منشورات بعد"
+
+#: initiative_hub
+msgid "No sites are recorded yet for this country."
+msgstr "لم تُسجَّل مواقع لهذا البلد بعد."
+
+#: initiative_hub
+msgid "No sites recorded yet."
+msgstr "لم تُسجَّل مواقع بعد."
+
+#: initiative_hub
+msgid "Papers, reports and other documents shared by the members of this initiative."
+msgstr "مقالات وتقارير ووثائق أخرى يشاركها أعضاء هذه المبادرة."
+
+#: initiative_hub
+msgid "Past events"
+msgstr "الفعاليات السابقة"
+
+#: initiative_hub
+msgid "Post an event"
+msgstr "نشر فعالية"
+
+#: initiative_hub
+msgid "Post workshops, field courses, webinars and meetings, with dates and registration links."
+msgstr "انشر ورش العمل والدورات الميدانية والندوات عبر الإنترنت والاجتماعات، مع التواريخ وروابط التسجيل."
+
+#: initiative_hub
+msgid "Publish course slides, tutorials, videos and manuals in IHP-WINS Learning."
+msgstr "انشر شرائح الدورات والدروس ومقاطع الفيديو والأدلة في IHP-WINS Learning."
+
+#: initiative_hub
+msgid "Register on IHP-WINS, ask to join, and contribute data, activities, news, events and publications."
+msgstr "سجّل في IHP-WINS واطلب الانضمام وساهم بالبيانات والأنشطة والأخبار والفعاليات والمنشورات."
+
+#: initiative_hub
+msgid "Report an activity (login required)"
+msgstr "الإبلاغ عن نشاط (يتطلب تسجيل الدخول)"
+
+#: initiative_hub
+msgid "Report research, monitoring, training and outreach through the IHP-IX form (login required). Activities you make public appear in the Activities tab."
+msgstr "أبلِغ عن أنشطة البحث والرصد والتدريب والتوعية عبر نموذج IHP-IX (يتطلب تسجيل الدخول). تظهر الأنشطة التي تجعلها عامة في تبويب الأنشطة."
+
+#: initiative_hub
+msgid "Reported activities"
+msgstr "الأنشطة المبلَّغ عنها"
+
+#: initiative_hub
+msgid "Representative to be confirmed"
+msgstr "الممثل بانتظار التأكيد"
+
+#: initiative_hub
+msgid "Results, field campaigns, calls and announcements from this community."
+msgstr "نتائج وحملات ميدانية ودعوات وإعلانات من هذا المجتمع."
+
+#: initiative_hub
+msgid "See partners and collaborations"
+msgstr "عرض الشركاء والتعاون"
+
+#: initiative_hub
+msgid "Share news"
+msgstr "مشاركة خبر"
+
+#: initiative_hub
+msgid "Share results, field campaigns, calls and announcements with the community."
+msgstr "شارك النتائج والحملات الميدانية والدعوات والإعلانات مع المجتمع."
+
+#: initiative_hub
+msgid "Share your experience, data and research with the community. Everything you add under this initiative appears in the sections above."
+msgstr "شارك خبرتك وبياناتك وأبحاثك مع المجتمع. كل ما تضيفه ضمن هذه المبادرة يظهر في الأقسام أعلاه."
+
+#: initiative_hub
+msgid "Share your training material"
+msgstr "شارك موادك التدريبية"
+
+#: initiative_hub
+msgid "Showing {shown} of {total} references"
+msgstr "عرض {shown} من أصل {total} من المراجع"
+
+#: initiative_hub
+msgid "Sites"
+msgstr "المواقع"
+
+#: initiative_hub
+msgid "Sites and venues as a list"
+msgstr "المواقع وأماكن الاجتماعات في قائمة"
+
+#: initiative_hub
+msgid "Sites of work"
+msgstr "مواقع العمل"
+
+#: initiative_hub
+msgid "Slides, exercises, videos, webinars and manuals, in any language of the initiative."
+msgstr "شرائح وتمارين ومقاطع فيديو وندوات عبر الإنترنت وأدلة، بأي لغة من لغات المبادرة."
+
+#: initiative_hub
+msgid "Start this story"
+msgstr "ابدأ هذه القصة"
+
+#: initiative_hub
+msgid "Stories linked to this initiative will appear here."
+msgstr "ستظهر هنا القصص المرتبطة بهذه المبادرة."
+
+#: initiative_hub
+msgid "Story idea"
+msgstr "فكرة قصة"
+
+#: initiative_hub
+msgid "Submit a publication"
+msgstr "تقديم منشور"
+
+#: initiative_hub
+msgid "Submit papers, reports and theses, and link them to the datasets behind them."
+msgstr "قدّم مقالات وتقارير وأطروحات، واربطها بمجموعات البيانات التي تستند إليها."
+
+#: initiative_hub
+msgid "Suggested first uploads"
+msgstr "أولى المواد المقترح رفعها"
+
+#: initiative_hub
+msgid "The people behind this initiative. National representatives are the link between the group and the specialists of each country."
+msgstr "الأشخاص الذين يقفون وراء هذه المبادرة. الممثلون الوطنيون هم حلقة الوصل بين المجموعة والمختصين في كل بلد."
+
+#: initiative_hub
+msgid "To be confirmed"
+msgstr "بانتظار التأكيد"
+
+#: initiative_hub
+msgid "To be confirmed by the group."
+msgstr "بانتظار تأكيد المجموعة."
+
+#: initiative_hub
+msgid "Training and learning materials"
+msgstr "مواد التدريب والتعلّم"
+
+#: initiative_hub
+msgid "Training materials"
+msgstr "المواد التدريبية"
+
+#: initiative_hub
+msgid "Upcoming events"
+msgstr "الفعاليات القادمة"
+
+#: initiative_hub
+msgid "Upload tables, shapefiles, GeoJSON or web map layers. They join the catalogue and the geospatial viewer."
+msgstr "ارفع جداول أو ملفات shapefile أو GeoJSON أو طبقات خرائط على الويب. تنضم إلى الفهرس وإلى العارض الجغرافي المكاني."
+
+#: initiative_hub
+msgid "Vice-Coordinator"
+msgstr "نائب المنسّق"
+
+#: initiative_hub
+msgid "View original file"
+msgstr "عرض الملف الأصلي"
+
+#: initiative_hub
+msgid "When"
+msgstr "متى"
+
+#: initiative_hub
+msgid "Where"
+msgstr "أين"
+
+#: initiative_hub
+msgid "Where the members of this initiative work and what they report. Pick a country or a type of activity to filter the map, the figures and the lists."
+msgstr "أين يعمل أعضاء هذه المبادرة وما الذي يبلّغون عنه. اختر بلداً أو نوع نشاط لتصفية الخريطة والأرقام والقوائم."
+
+#: initiative_hub
+msgid "Working locations and activities"
+msgstr "مواقع العمل والأنشطة"
+
+#: initiative_hub
+msgid "Workshops, courses, webinars and meetings of this initiative."
+msgstr "ورش العمل والدورات والندوات عبر الإنترنت والاجتماعات الخاصة بهذه المبادرة."
+
+#: initiative_hub
+msgid "none announced yet. Events posted by members appear here and in the IHP-WINS calendar."
+msgstr "لم يُعلن عن أي منها بعد. تظهر الفعاليات التي ينشرها الأعضاء هنا وفي تقويم IHP-WINS."
+
+#: initiative_hub
+msgid "Initiative sections"
+msgstr "أقسام المبادرة"
+
+#: initiative_hub
+msgid "Locations & activities"
+msgstr "المواقع والأنشطة"
+
+#: initiative_hub
+msgid "Accent colour"
+msgstr "لون التمييز"
+
+#: initiative_hub
+msgid "Group members"
+msgstr "أعضاء المجموعة"
+
+#: initiative_hub
+msgid "Members with an account are managed in the Members tab of the initiative; people ask to join from the initiative page."
+msgstr "تُدار حسابات الأعضاء من تبويب الأعضاء في المبادرة؛ ويطلب الأشخاص الانضمام من صفحة المبادرة."
+
+#: initiative_hub
+msgid "Page format"
+msgstr "تنسيق الصفحة"
+
+#: initiative_hub
+msgid "Programme and region line"
+msgstr "سطر البرنامج والمنطقة"
+
+#: initiative_hub
+msgid "Shown above the title when the page has no own heading line, for example \"UNESCO International Hydrological Programme · Latin America and the Caribbean\"."
+msgstr "يُعرض فوق العنوان عندما لا يكون للصفحة سطر ترويسة خاص بها، مثل «البرنامج الهيدرولوجي الحكومي الدولي لليونسكو · أمريكا اللاتينية والكاريبي»."
+
+#: initiative_hub
+msgid "Sites and venues"
+msgstr "المواقع وأماكن الاجتماعات"
+
+#: initiative_hub
+msgid "The new format turns the initiative page into a single page with key figures, a dashboard of working locations and activities, and the Activities and Partners tabs. The standard tabs keep their addresses."
+msgstr "يحوّل التنسيق الجديد صفحة المبادرة إلى صفحة واحدة تضم الأرقام الرئيسية ولوحة متابعة لمواقع العمل والأنشطة وتبويبَي الأنشطة والشركاء. تحتفظ التبويبات القياسية بعناوينها."
+
+#: initiative_hub
+msgid "This initiative has no full page yet. Turning the format on creates it; add the texts and images under \"Texts, images and colours\"."
+msgstr "ليست لهذه المبادرة صفحة كاملة بعد. تفعيل التنسيق ينشئها؛ أضف النصوص والصور في «النصوص والصور والألوان»."
+
+#: initiative_hub
+msgid "Use the new page format for this initiative"
+msgstr "استخدام تنسيق الصفحة الجديد لهذه المبادرة"
+
+#: initiative_hub
+msgid "What this initiative has"
+msgstr "ما تحتويه هذه المبادرة"
+
+#: initiative_hub
+msgid "Add a partner"
+msgstr "إضافة شريك"
+
+#: initiative_hub
+msgid "Address"
+msgstr "العنوان"
+
+#: initiative_hub
+msgid "Ask the initiative administrators to add your institution."
+msgstr "اطلب من مسؤولي المبادرة إضافة مؤسستك."
+
+#: initiative_hub
+msgid "Description (leave an empty line between paragraphs)"
+msgstr "الوصف (اترك سطراً فارغاً بين الفقرات)"
+
+#: initiative_hub
+msgid "Featured partner"
+msgstr "شريك مميَّز"
+
+#: initiative_hub
+msgid "Institutions and programmes shown in the Partners tab. A featured partner gets a wide block with its own image. To remove a partner, empty its name and save."
+msgstr "المؤسسات والبرامج المعروضة في تبويب الشركاء. يحصل الشريك المميَّز على مساحة عريضة بصورته الخاصة. لإزالة شريك، أفرغ اسمه واحفظ."
+
+#: initiative_hub
+msgid "Label"
+msgstr "التسمية"
+
+#: initiative_hub
+msgid "Line above the name"
+msgstr "السطر فوق الاسم"
+
+#: initiative_hub
+msgid "Link text"
+msgstr "نص الرابط"
+
+#: initiative_hub
+msgid "Manage partners"
+msgstr "إدارة الشركاء"
+
+#: initiative_hub
+msgid "Organisation page"
+msgstr "صفحة المنظمة"
+
+#: initiative_hub
+msgid "Photo (featured partners)"
+msgstr "صورة (للشركاء المميَّزين)"
+
+#: initiative_hub
+msgid "Photo credit"
+msgstr "حقوق الصورة"
+
+#: initiative_hub
+msgid "Photo description"
+msgstr "وصف الصورة"
+
+#: initiative_hub
+msgid "Related pages"
+msgstr "صفحات ذات صلة"
+
+#: initiative_hub
+msgid "Related pages, one per line as: Label | https://address"
+msgstr "صفحات ذات صلة، واحدة في كل سطر بالشكل: التسمية | https://address"
+
+#: initiative_hub
+msgid "Save links"
+msgstr "حفظ الروابط"
+
+#: initiative_hub
+msgid "Save partners"
+msgstr "حفظ الشركاء"
+
+#: initiative_hub
+msgid "Sites of interest"
+msgstr "مواقع ذات أهمية"
+
+#: initiative_hub
+msgid "Universities, observatories, agencies and networks working with this initiative can be listed here with a logo, a short description and a link."
+msgstr "يمكن إدراج الجامعات والمراصد والوكالات والشبكات العاملة مع هذه المبادرة هنا مع شعار ووصف قصير ورابط."
+
+#: initiative_hub
+msgid "Visit"
+msgstr "زيارة"
+
+#: initiative_hub
+msgid "Visit the partner site"
+msgstr "زيارة موقع الشريك"
+
+#: initiative_hub
+msgid "Is this activity carried out under an initiative you belong to?"
+msgstr "هل يُنفَّذ هذا النشاط ضمن مبادرة تنتمي إليها؟"
+
+#: initiative_hub
+msgid "Optional. The initiative lists the activity on its page once the report is published."
+msgstr "اختياري. تعرض المبادرة النشاط في صفحتها بعد نشر التقرير."
+
+#: initiative_hub
+msgid "Show this activity on the initiative's public page"
+msgstr "إظهار هذا النشاط في الصفحة العامة للمبادرة"
