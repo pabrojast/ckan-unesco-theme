@@ -1,6 +1,6 @@
 {% extends "page.html" %}
 
-{% block title %}{{ _('Citizen Science Portal') }} - {{ super() }}{% endblock %}
+{% block title %}{{ _('Citizen Science Portal') }} - {{ h.theme_ejemplo_translate_text(g.site_title) }}{% endblock %}
 
 {% block head_extras %}
   {{ super() }}
@@ -109,12 +109,13 @@
             <div class="csp-directory-grid">
               {% for card in cards %}
                 {% set card_url = toolbox if card.link.rstrip('/') == 'https://cs.ihp-wins.unesco.org' else card.link %}
+                {% set card_title = h.theme_ejemplo_translate_text(card.title) %}
                 <article>
                   {% if card.image_url %}<img src="{{ card.image_url }}" alt="" loading="lazy">{% endif %}
-                  <h3>{{ card.title }}</h3>
-                  {% if card.description %}<p>{{ card.description }}</p>{% endif %}
+                  <h3>{{ card_title }}</h3>
+                  {% if card.description %}<p>{{ h.theme_ejemplo_translate_text(card.description) }}</p>{% endif %}
                   {% if card.is_coming_soon %}<span class="csp-status csp-upcoming">{{ _('Coming Soon') }}</span>
-                  {% else %}<a href="{{ card_url }}" target="_blank" rel="noopener">{{ _('Access') }}<span class="sr-only"> {{ card.title }}</span></a>{% endif %}
+                  {% else %}<a href="{{ card_url }}" target="_blank" rel="noopener">{{ _('Access') }}<span class="sr-only"> {{ card_title }}</span></a>{% endif %}
                 </article>
               {% endfor %}
             </div>
