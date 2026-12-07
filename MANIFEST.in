@@ -5,3 +5,4 @@ recursive-include ckanext/theme_ejemplo *.html *.json *.js *.less *.css *.mo *.y
 recursive-include ckanext/theme_ejemplo/templates *.txt
 recursive-include ckanext/theme_ejemplo *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp *.woff *.woff2 *.ttf *.eot
 recursive-include ckanext/theme_ejemplo/migration *.ini *.py *.mako
+include ckanext/theme_ejemplo/public/citizen-science-portal/FONT-LICENSES.txt

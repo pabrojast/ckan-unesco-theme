@@ -12405,3 +12405,347 @@ msgstr "Aucune demande traitée."
 #: initiative_membership
 msgid "Request processed."
 msgstr "Demande traitée."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:32
+msgid ""
+"A UNESCO publication built on an analysis of more than 300 water citizen "
+"science projects worldwide: the methods, tools and learning resources that "
+"already exist, and where the gaps are."
+msgstr ""
+"Une publication de l’UNESCO fondée sur l’analyse de plus de 300 projets de "
+"sciences participatives de l’eau dans le monde. Elle recense les méthodes, "
+"les outils et les ressources pédagogiques disponibles, ainsi que les besoins"
+" encore à couvrir."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:24
+msgid ""
+"A shared direction for UNESCO-IHP and its partners for the coming decade: "
+"four areas of impact, a three-phase roadmap and guidelines for citizen "
+"science projects."
+msgstr ""
+"Une orientation commune pour le PHI de l’UNESCO et ses partenaires au cours "
+"de la prochaine décennie, avec quatre domaines d’impact, une feuille de "
+"route en trois phases et des lignes directrices pour les projets de sciences"
+" participatives."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:96
+msgid "Available"
+msgstr "Disponible"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "Be Resilient"
+msgstr "Be Resilient"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:28
+msgid ""
+"Bringing the citizen science for water community together. Projects, "
+"measurements, resources and events from people monitoring water around the "
+"world. Explore them, or add your own."
+msgstr ""
+"Un espace de rencontre pour la communauté des sciences participatives de "
+"l’eau. Découvrez les projets, mesures, ressources et événements de personnes"
+" qui suivent l’eau dans le monde entier ou ajoutez les vôtres."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:30
+msgid "Browse projects"
+msgstr "Parcourir les projets"
+
+#: ckanext/theme_ejemplo/model.py:548
+msgid ""
+"Centralized digital database with citizen scientist initiatives for water "
+"management around the world."
+msgstr ""
+"Base de données qui rassemble des initiatives de sciences participatives "
+"pour la gestion de l’eau à travers le monde."
+
+#: ckanext/theme_ejemplo/model.py:555
+msgid "Citizen Science toolbox"
+msgstr "Boîte à outils pour les sciences participatives"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:38
+msgid ""
+"Citizen science as a pathway for learning, scientific literacy and "
+"institutional capacity."
+msgstr ""
+"Les sciences participatives comme moyen d’apprendre, de développer la "
+"culture scientifique et de renforcer les capacités institutionnelles."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:60
+msgid "Citizen science for water"
+msgstr "Les sciences participatives pour l’eau"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:31
+msgid "Citizen science for water management"
+msgstr "Les sciences participatives au service de la gestion de l’eau"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:131
+msgid ""
+"Citizen science is more than collecting data. The Strategy organises UNESCO-"
+"IHP's work around four areas of impact."
+msgstr ""
+"Les sciences participatives vont au-delà de la collecte de données. La "
+"stratégie articule le travail du PHI de l’UNESCO autour de quatre domaines "
+"d’impact."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:69
+msgid ""
+"Citizen scientists and a water professional sampling a wetland stream "
+"together"
+msgstr ""
+"Des citoyens et un professionnel de l’eau prélèvent ensemble des "
+"échantillons dans un ruisseau en zone humide"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:37
+msgid ""
+"Citizen-generated knowledge turned into practical action and evidence-"
+"informed governance."
+msgstr ""
+"Des connaissances citoyennes qui se traduisent en actions concrètes et "
+"éclairent la gouvernance."
+
+#: ckanext/theme_ejemplo/templates/home/snippets/tools_hub.html
+msgid "Citizens4Water"
+msgstr "Citizens4Water"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "Citizens4Water initiative"
+msgstr "Initiative Citizens4Water"
+
+#: ckanext/theme_ejemplo/model.py:547
+msgid "Citizens4Water platform"
+msgstr "Plateforme Citizens4Water"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:27
+msgid "Community"
+msgstr "Communauté"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:36
+msgid "Community engagement and awareness"
+msgstr "Mobilisation et sensibilisation des communautés"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:30
+msgid ""
+"Community-led water monitoring supported by UNESCO, from river watch groups "
+"to island and resilience programmes. Browse the projects, read the news and "
+"see where they are on the map."
+msgstr ""
+"L’UNESCO soutient le suivi de l’eau mené par les communautés, des groupes de"
+" surveillance des rivières aux programmes insulaires et de résilience. "
+"Parcourez les projets, lisez les actualités et repérez-les sur la carte."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:35
+msgid ""
+"Credible, usable citizen-generated knowledge for research, monitoring and "
+"decision-making."
+msgstr ""
+"Des connaissances fiables produites par les citoyens et utilisables pour la "
+"recherche, le suivi et la prise de décision."
+
+#: ckanext/theme_ejemplo/templates/footer.html
+msgid "Data catalogue"
+msgstr "Catalogue de données"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:23
+msgid "Direction"
+msgstr "Orientation"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:38
+msgid "Educational impact and capacity building"
+msgstr "Impact éducatif et renforcement des capacités"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:61
+msgid ""
+"Everything UNESCO-IHP does on citizen science, in one place: a strategy that"
+" sets the direction, a toolbox for running projects, a global community to "
+"learn from, and projects already on the ground."
+msgstr ""
+"Retrouvez en un seul lieu les actions du PHI de l’UNESCO en sciences "
+"participatives. Une stratégie donne le cap, une boîte à outils accompagne "
+"les projets, une communauté mondiale partage son expérience et des projets "
+"sont déjà à l’œuvre sur le terrain."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:28
+msgid "Explore Citizens4Water"
+msgstr "Explorer Citizens4Water"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:146
+msgid ""
+"Find out how to contribute observations on the water in your area and join a"
+" project near you."
+msgstr ""
+"Découvrez comment partager vos observations sur l’eau dans votre région et "
+"rejoindre un projet près de chez vous."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:77
+msgid ""
+"Five connected resources. Start where you are: set a course with the "
+"Strategy, run a project with the Toolbox, learn from the community, see what"
+" is happening on the ground, and read what the evidence says."
+msgstr ""
+"Cinq ressources complémentaires. Choisissez votre point de départ. Orientez "
+"votre action avec la stratégie, menez un projet grâce à la boîte à outils, "
+"apprenez auprès de la communauté, découvrez les initiatives de terrain et "
+"explorez les résultats de la recherche."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:76
+msgid "From direction to knowledge"
+msgstr "De la stratégie aux connaissances"
+
+#: ckanext/theme_ejemplo/templates/footer.html
+msgid "Geospatial viewer"
+msgstr "Visionneuse géospatiale"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:147
+msgid "Get on board as a citizen scientist"
+msgstr "Participer en tant que scientifique citoyen"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:153
+msgid "Get on board as a project manager"
+msgstr "Participer en tant que responsable de projet"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:141
+msgid "Get started"
+msgstr "Premiers pas"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:151
+msgid "I run or want to start a project"
+msgstr "Je mène un projet ou souhaite en lancer un"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:145
+msgid "I want to take part"
+msgstr "Je souhaite participer"
+
+#. TRANSLATORS: Configured IHP-WINS site title.
+msgid "IHP Water Information Network System (IHP-WINS)"
+msgstr "Système de réseau d’information sur l’eau du PHI (IHP-WINS)"
+
+#: ckanext/theme_ejemplo/templates/footer.html
+msgid "IHP-WINS ecosystem"
+msgstr "Écosystème IHP-WINS"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:36
+msgid ""
+"Informed, engaged and empowered communities taking part in addressing water "
+"challenges."
+msgstr ""
+"Des communautés informées, engagées et outillées pour contribuer à relever "
+"les défis liés à l’eau."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "Island Watch"
+msgstr "Island Watch"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:63
+msgid "Join the community"
+msgstr "Rejoindre la communauté"
+
+#: ckanext/theme_ejemplo/model.py:556
+msgid ""
+"Mobile application and data portal for citizen science data collection and "
+"open access data visualization."
+msgstr ""
+"Application mobile et portail permettant de recueillir des données de "
+"sciences participatives et de les visualiser en libre accès."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:64
+msgid "Open the Toolbox"
+msgstr "Ouvrir la boîte à outils"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:37
+msgid "Participatory local action and policy"
+msgstr "Action locale et politiques participatives"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:108
+msgid "Portal resources"
+msgstr "Ressources du portail"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:29
+msgid "Practice"
+msgstr "Pratique"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:50
+msgid "Projects"
+msgstr "Projets"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:100
+msgid "Publication date to be announced"
+msgstr "Date de publication à venir"
+
+#: ckanext/theme_ejemplo/templates/home/snippets/tools_hub.html
+msgid "Rapid Response and Recovery"
+msgstr "Réponse rapide et relèvement"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:156
+msgid "Related links"
+msgstr "Liens connexes"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "River Watch"
+msgstr "River Watch"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:35
+msgid "Scientific knowledge co-production"
+msgstr "Coproduction de connaissances scientifiques"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:30
+msgid "See the map"
+msgstr "Voir la carte"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:152
+msgid ""
+"Set up your project with the Toolbox, learn from existing experience and "
+"list it on Citizens4Water."
+msgstr ""
+"Montez votre projet avec la boîte à outils, tirez parti des expériences "
+"existantes et référencez-le sur Citizens4Water."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:48
+msgid "Toolbox"
+msgstr "Boîte à outils"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:25
+msgid "Tools"
+msgstr "Outils"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:25
+msgid "UNESCO Citizen Science Toolbox"
+msgstr "Boîte à outils de l’UNESCO pour les sciences participatives"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:59
+msgid "UNESCO Intergovernmental Hydrological Programme"
+msgstr "Programme hydrologique intergouvernemental de l’UNESCO"
+
+#: ckanext/theme_ejemplo/templates/header.html:189
+msgid "UNESCO Portal"
+msgstr "Portail de l’UNESCO"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:29
+msgid "UNESCO projects and initiatives"
+msgstr "Projets et initiatives de l’UNESCO"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:23
+msgid "UNESCO-IHP Strategy on Citizen Science for Water, 2026-2035"
+msgstr ""
+"Stratégie du PHI de l’UNESCO sur les sciences participatives pour l’eau, "
+"2026-2035"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:99
+msgid "Upcoming"
+msgstr "À paraître"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:130
+msgid "What citizen science is for"
+msgstr "À quoi servent les sciences participatives ?"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:26
+msgid ""
+"What you need to run a water monitoring project. Collect field data with "
+"forms, GPS and photos, including where there is no connection. Protocols, "
+"the IHP Citizen Science Framework and training modules are added as they are"
+" published."
+msgstr ""
+"Les outils nécessaires pour mener un projet de suivi de l’eau. Recueillez "
+"des données sur le terrain avec des formulaires, des coordonnées GPS et des "
+"photos, même hors connexion. Les protocoles, le cadre du PHI pour les "
+"sciences participatives et les modules de formation sont ajoutés au fil de "
+"leur publication."

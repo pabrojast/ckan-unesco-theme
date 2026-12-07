@@ -186,15 +186,15 @@
     <div class="masthead-top-bar">
       <div class="topmenu masthead-topmenu">
         <ul class="topmenu-main">
-          <li class="topmenu-unesco"><a href="https://www.unesco.org/en/" alt="UNESCO Portal">UNESCO</a></li>
+          <li class="topmenu-unesco"><a href="https://www.unesco.org/en/" aria-label="{{ _('UNESCO Portal') }}">UNESCO</a></li>
           
           <!-- Full text on desktop, short on tablet, hidden on mobile -->
           {% if not c.userobj %}
           <li class="topmenu-enroll desktop-only">
-            <a href="{{ h.url_for('/colab') }}" alt="Register">{% trans %}Register{% endtrans %}</a>
+            <a href="{{ h.url_for('/colab') }}">{% trans %}Register{% endtrans %}</a>
           </li>
           <li class="topmenu-enroll tablet-only">
-            <a href="{{ h.url_for('/colab') }}" alt="Register">{% trans %}Register{% endtrans %}</a>
+            <a href="{{ h.url_for('/colab') }}">{% trans %}Register{% endtrans %}</a>
           </li>
           {% endif %}
           
@@ -246,11 +246,13 @@
     <!-- SEGUNDA FILA: Logo + menú principal + search -->
     <div class="masthead-nav" id="main-navigation-toggle">
       <hgroup class="{{ g.header_class }} navbar-left masthead-brand">
-        {% block header_logo %} {% if g.site_logo %}
-        <a class="logo" href="{{ h.url_for('/') }}"><img src="{{ h.url_for_static_or_external(g.site_logo) }}" alt="{{ g.site_title }}" title="{{ g.site_title }}" /></a>
+        {% block header_logo %}
+        {% set site_title = h.theme_ejemplo_translate_text(g.site_title) %}
+        {% if g.site_logo %}
+        <a class="logo" href="{{ h.url_for('/') }}"><img src="{{ h.url_for_static_or_external(g.site_logo) }}" alt="{{ site_title }}" title="{{ site_title }}" /></a>
         {% else %}
         <h1>
-          <a href="{{ h.url_for('/') }}">{{ g.site_title }}</a>
+          <a href="{{ h.url_for('/') }}">{{ site_title }}</a>
         </h1>
         {% if g.site_description %}
         <h2>{{ g.site_description }}</h2>{% endif %} {% endif %} {% endblock %}

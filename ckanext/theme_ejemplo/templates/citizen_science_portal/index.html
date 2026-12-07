@@ -1,111 +1,165 @@
 {% extends "page.html" %}
-{% block title %}
-{% trans %}Citizen Science Portal{% endtrans %} - {{ super() }}
+
+{% block title %}{{ _('Citizen Science Portal') }} - {{ h.theme_ejemplo_translate_text(g.site_title) }}{% endblock %}
+
+{% block head_extras %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ h.url_for_static('/citizen-science-portal/portal.css') }}">
 {% endblock %}
 
+{% macro icon(name) %}
+  <span class="csp-icon" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <use href="{{ h.url_for_static('/citizen-science-portal/icons.svg') }}#{{ name }}"></use>
+    </svg>
+  </span>
+{% endmacro %}
 
 {% block content %}
+  {% set toolbox = config.get('ckanext.csunesco.ofform_app_url') or h.url_for('/citizen-science/') %}
+  {% set community = h.url_for('/citizens4water/') %}
+  {% set projects = h.url_for('/citizen-science/projects') %}
+  {% set resources = [
+    ('strategy', _('Direction'), _('UNESCO-IHP Strategy on Citizen Science for Water, 2026-2035'),
+      _('A shared direction for UNESCO-IHP and its partners for the coming decade: four areas of impact, a three-phase roadmap and guidelines for citizen science projects.'), []),
+    ('tools', _('Tools'), _('UNESCO Citizen Science Toolbox'),
+      _('What you need to run a water monitoring project. Collect field data with forms, GPS and photos, including where there is no connection. Protocols, the IHP Citizen Science Framework and training modules are added as they are published.'), [(toolbox, _('Open the Toolbox'))]),
+    ('community', _('Community'), _('Citizens4Water'),
+      _('Bringing the citizen science for water community together. Projects, measurements, resources and events from people monitoring water around the world. Explore them, or add your own.'), [(community, _('Explore Citizens4Water'))]),
+    ('projects', _('Practice'), _('UNESCO projects and initiatives'),
+      _('Community-led water monitoring supported by UNESCO, from river watch groups to island and resilience programmes. Browse the projects, read the news and see where they are on the map.'), [(projects, _('Browse projects')), (h.url_for('/citizen-science/maps'), _('See the map'))]),
+    ('publication', _('Knowledge'), _('Citizen science for water management'),
+      _('A UNESCO publication built on an analysis of more than 300 water citizen science projects worldwide: the methods, tools and learning resources that already exist, and where the gaps are.'), [])
+  ] %}
+  {% set impacts = [
+    ('research', _('Scientific knowledge co-production'), _('Credible, usable citizen-generated knowledge for research, monitoring and decision-making.')),
+    ('awareness', _('Community engagement and awareness'), _('Informed, engaged and empowered communities taking part in addressing water challenges.')),
+    ('policy', _('Participatory local action and policy'), _('Citizen-generated knowledge turned into practical action and evidence-informed governance.')),
+    ('learning', _('Educational impact and capacity building'), _('Citizen science as a pathway for learning, scientific literacy and institutional capacity.'))
+  ] %}
 
-
-<div class="homepage layout-{{ homepage_style }}">
-    <div id="content" class="container">
-      {{ self.flash() }}
+  <main id="content" class="csp" dir="{{ 'rtl' if h.lang() == 'ar' else 'ltr' }}">
+    <div class="csp-wrap">{{ self.flash() }}</div>
+    <div class="csp-bar">
+      <div class="csp-wrap csp-bar-inner">
+        <div class="csp-brand"><a href="{{ h.url_for('home.index') }}">IHP-WINS</a> / {{ _('Citizen Science Portal') }}</div>
+        <nav aria-label="{{ _('Citizen Science Portal') }}">
+          <a href="#strategy">{{ _('Strategy') }}</a>
+          <a href="{{ toolbox }}">{{ _('Toolbox') }}</a>
+          <a href="{{ community }}">{{ _('Citizens4Water') }}</a>
+          <a href="{{ projects }}">{{ _('Projects') }}</a>
+          <a href="#publication">{{ _('Publication') }}</a>
+        </nav>
+      </div>
     </div>
-    {% block primary_content %}
 
-    <div class="main">
-
-        <div class="container">
-            
-            <div class="toolbar" role="navigation" aria-label="Breadcrumb">
-                <ol class="breadcrumb">                 
-                    <li class="home"><a href="{{ h.url_for('/') }}" aria-label="{{ _('Home') }}"><i class="fa fa-home"></i><span> {{ _('Home') }}</span></a></li>
-                    <li class="active"><a href="{{ h.url_for('/citizen-science-portal') }}">{% trans %}Citizen Science Portal{% endtrans %}</a></li>
-                </ol>
-            </div>
-
-            <!-- Banner with overlay text using same structure as FeaturedPublications -->
-            <section class="module module-narrow module-shallow">
-              <div class="section-title" style="margin-bottom: 2rem;">
-                <div class="section-title-bg" style="background-image: url(/Landing_page/Content/02IHP-CITIZEN.jpg');"></div>
-                <div class="section-title-overlay"></div>
-                <div class="section-title-content">
-                  <h2>{{ _('Citizen Science Portal') }}</h2>
-                  <p class="section-title-description">{{ _('Citizen Science for Water Management: engaging communities in research to protect our water and ecosystems.') }}</p>
-                </div>
-              </div>
-            </section>
+    <section class="csp-hero" aria-labelledby="csp-title">
+      <div class="csp-wrap csp-hero-inner">
+        <div class="csp-hero-copy">
+          <span class="csp-label">{{ _('UNESCO Intergovernmental Hydrological Programme') }}</span>
+          <h1 id="csp-title">{{ _('Citizen science for water') }}</h1>
+          <p>{{ _('Everything UNESCO-IHP does on citizen science, in one place: a strategy that sets the direction, a toolbox for running projects, a global community to learn from, and projects already on the ground.') }}</p>
+          <div class="csp-buttons">
+            <a class="csp-button csp-button-light" href="{{ community }}">{{ _('Join the community') }}</a>
+            <a class="csp-button csp-button-outline" href="{{ toolbox }}">{{ _('Open the Toolbox') }}</a>
           </div>
-        
-          <div class="container">
-            <div class="row">
-              <div class="col-md-12">
-                <!-- What is Citizen Science section -->
-                <div style="margin-bottom: 3rem;">
-                  <p>{{ _('Citizen Science involves public participation in scientific research, promoting collaboration between scientists and society. In water management, it empowers communities to collect and analyze hydrological and environmental data, enhancing both scientific understanding and informed local decision-making.') }}</p>
-                  
-                  <p>{{ _('UNESCO supports Citizen Science for water management through IHP IX and dedicated tools:') }}</p>
-                  
-                  <h3>{% trans %}Key principles of Citizen Science:{% endtrans %}</h3>
-                  
-                  <ul>
-                    <li>{% trans %}Active involvement of citizens{% endtrans %}</li>
-                    <li>{% trans %}Generating scientific knowledge{% endtrans %}</li>
-                    <li>{% trans %}Educational capacity-building{% endtrans %}</li>
-                  </ul>
-                </div>
+        </div>
+        <img class="csp-hero-image" width="372" height="285" fetchpriority="high"
+             src="{{ h.url_for_static('/citizen-science-portal/fieldwork.webp') }}"
+             alt="{{ _('Citizen scientists and a water professional sampling a wetland stream together') }}">
+      </div>
+    </section>
 
-                {% if is_sysadmin %}
-                <div style="margin-bottom: 2rem; text-align: right;">
-                  <a href="{{ h.url_for('theme_ejemplo.portal_cards_admin', portal_id='citizen_science') }}" class="btn btn-primary">
-                    <i class="fa fa-pencil"></i> {{ _('Edit Cards') }}
-                  </a>
-                </div>
-                {% endif %}
-
-                {% if cards %}
-                <!-- Portal Cards Section (dynamic from DB) -->
-                <div class="row">
-                  {% for card in cards %}
-                  <div class="col-md-6">
-                    <div class="col-small">
-                      <div class="cardsmall cardsmall-thematic cardsmall-cta cardsmall-hero"> 
-                        {% if card.image_url %}
-                        <img class="cardsmall-img-top image-style-cardsmall-1-column" src="{{ card.image_url }}" alt="{{ card.title }}" loading="lazy">
-                        {% endif %}
-                        <div class="cardsmall-body">
-                          <h3 class="cardsmall-title">{{ card.title }}</h3>
-                          {% if card.description %}
-                          <div class="cardsmall-text">
-                            <p>{{ card.description }}</p>
-                          </div>
-                          {% endif %}
-                          <div class="field field--name-field-link field--type-link field--label-hidden field__item">
-                            <a href="{{ card.link }}" class="btn btn-primary btn-arrow-right" {% if not card.is_coming_soon %}target="_blank"{% endif %}>{{ _("Access") }}</a>
-                          </div>
-                        </div>
-                        {% if card.is_coming_soon %}
-                        <span class="coming-soon-badge">{% trans %}Coming Soon{% endtrans %}</span>
-                        {% endif %}
-                      </div>
-                    </div>
+    <div class="csp-wrap csp-body">
+      <section aria-labelledby="ways-in">
+        <header class="csp-intro">
+          <h2 id="ways-in">{{ _('From direction to knowledge') }}</h2>
+          <p>{{ _('Five connected resources. Start where you are: set a course with the Strategy, run a project with the Toolbox, learn from the community, see what is happening on the ground, and read what the evidence says.') }}</p>
+        </header>
+        <div class="csp-resources">
+          {% for key, category, title, description, actions in resources %}
+            <article id="{{ key }}" class="csp-resource">
+              <div class="csp-category">{{ icon(key) }}<span class="csp-label">{{ category }}</span></div>
+              <div class="csp-resource-copy">
+                <h3>{{ title }}</h3>
+                <p>{{ description }}</p>
+                {% if key == 'projects' %}
+                  <div class="csp-links">
+                    {% for slug, name in [('riverwatch', _('River Watch')), ('islandwatch', _('Island Watch')), ('be-resilient', _('Be Resilient')), ('c4water', _('Citizens4Water initiative'))] %}
+                      <a href="{{ h.url_for('/citizen-science/initiative/' ~ slug) }}">{{ name }}</a>
+                    {% endfor %}
                   </div>
-                  {% endfor %}
-                </div>
                 {% endif %}
-        
-        
               </div>
+              <div class="csp-actions">
+                {% if actions %}
+                  <span class="csp-status">{{ _('Available') }}</span>
+                  {% for href, label in actions %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
+                {% else %}
+                  <span class="csp-status csp-upcoming">{{ _('Upcoming') }}</span>
+                  <span>{{ _('Publication date to be announced') }}</span>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        {% if cards %}
+          <details class="csp-directory">
+            <summary>{{ _('Portal resources') }}</summary>
+            <div class="csp-directory-grid">
+              {% for card in cards %}
+                {% set card_url = toolbox if card.link.rstrip('/') == 'https://cs.ihp-wins.unesco.org' else card.link %}
+                {% set card_title = h.theme_ejemplo_translate_text(card.title) %}
+                <article>
+                  {% if card.image_url %}<img src="{{ card.image_url }}" alt="" loading="lazy">{% endif %}
+                  <h3>{{ card_title }}</h3>
+                  {% if card.description %}<p>{{ h.theme_ejemplo_translate_text(card.description) }}</p>{% endif %}
+                  {% if card.is_coming_soon %}<span class="csp-status csp-upcoming">{{ _('Coming Soon') }}</span>
+                  {% else %}<a href="{{ card_url }}" target="_blank" rel="noopener">{{ _('Access') }}<span class="sr-only"> {{ card_title }}</span></a>{% endif %}
+                </article>
+              {% endfor %}
             </div>
-          </div>
+          </details>
+        {% endif %}
+        {% if is_sysadmin %}
+          <a class="csp-edit" href="{{ h.url_for('theme_ejemplo.portal_cards_admin', portal_id='citizen_science') }}">{{ _('Edit Cards') }}</a>
+        {% endif %}
+      </section>
 
-    
+      <section aria-labelledby="impact-heading">
+        <header class="csp-intro">
+          <h2 id="impact-heading">{{ _('What citizen science is for') }}</h2>
+          <p>{{ _("Citizen science is more than collecting data. The Strategy organises UNESCO-IHP's work around four areas of impact.") }}</p>
+        </header>
+        <div class="csp-impacts">
+          {% for key, title, description in impacts %}
+            <article class="csp-card">{{ icon(key) }}<h3>{{ title }}</h3><p>{{ description }}</p></article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section aria-labelledby="start-heading">
+        <h2 id="start-heading">{{ _('Get started') }}</h2>
+        <div class="csp-start">
+          <article class="csp-card csp-featured">
+            {{ icon('citizen') }}
+            <h3>{{ _('I want to take part') }}</h3>
+            <p>{{ _('Find out how to contribute observations on the water in your area and join a project near you.') }}</p>
+            <a class="csp-button csp-button-light" href="{{ h.url_for('/citizen-science/get-on-board/citizen') }}">{{ _('Get on board as a citizen scientist') }}</a>
+          </article>
+          <article class="csp-card">
+            {{ icon('manager') }}
+            <h3>{{ _('I run or want to start a project') }}</h3>
+            <p>{{ _('Set up your project with the Toolbox, learn from existing experience and list it on Citizens4Water.') }}</p>
+            <a class="csp-button" href="{{ h.url_for('/citizen-science/get-on-board/manager') }}">{{ _('Get on board as a project manager') }}</a>
+          </article>
+        </div>
+        <nav class="csp-links csp-more" aria-label="{{ _('Related links') }}">
+          {% for href, label in [('/colab', _('Register')), ('/dataset/', _('Datasets')), ('/learning/', _('Learning')), ('/citizen-science/news', _('News')), ('/citizen-science/publications', _('Publications'))] %}
+            <a href="{{ h.url_for(href) }}">{{ label }}</a>
+          {% endfor %}
+        </nav>
+      </section>
     </div>
-    </div>
-    {% endblock %}
-  </div>
-
-
-
-
-{% endblock %} 
+  </main>
+{% endblock %}
