@@ -1407,6 +1407,8 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
                  'get_user_organizations': helpers.get_user_organizations,
                  'is_org_member': helpers.is_org_member,
                  'is_org_admin': helpers.is_org_admin,
+                 # Textos configurables: gettext sin interpolación, con autoescape de Jinja.
+                 'theme_ejemplo_translate_text': toolkit._,
                  'theme_ejemplo_normalize_user_image_url': normalize_user_image_url,
                  'get_pending_membership_requests_count': helpers.get_pending_membership_requests_count,
                  'get_user_admin_orgs': helpers.get_user_admin_orgs,

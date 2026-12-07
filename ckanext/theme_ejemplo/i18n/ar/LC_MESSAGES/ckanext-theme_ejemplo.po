@@ -2584,7 +2584,7 @@ msgstr "مؤرشف"
 #: ckanext/theme_ejemplo/templates/flood_drought_portal/index.html:91
 #: ckanext/theme_ejemplo/templates/iot_portal/index.html:89
 msgid "Coming Soon"
-msgstr ""
+msgstr "قريباً"
 
 #: ckanext/theme_ejemplo/templates/admin/portal_cards.html:166
 #: ckanext/theme_ejemplo/templates/admin/portal_cards.html:167
@@ -3250,13 +3250,13 @@ msgstr ""
 #: ckanext/theme_ejemplo/templates/flood_drought_portal/index.html:62
 #: ckanext/theme_ejemplo/templates/iot_portal/index.html:62
 msgid "Edit Cards"
-msgstr ""
+msgstr "تعديل البطاقات"
 
 #: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:84
 #: ckanext/theme_ejemplo/templates/flood_drought_portal/index.html:87
 #: ckanext/theme_ejemplo/templates/iot_portal/index.html:85
 msgid "Access"
-msgstr ""
+msgstr "فتح"
 
 #: ckanext/theme_ejemplo/templates/courses/index.html:3
 #: ckanext/theme_ejemplo/templates/courses/index.html:28
@@ -12043,3 +12043,337 @@ msgstr "لا توجد طلبات تمت معالجتها."
 #: initiative_membership
 msgid "Request processed."
 msgstr "تمت معالجة الطلب."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:32
+msgid ""
+"A UNESCO publication built on an analysis of more than 300 water citizen "
+"science projects worldwide: the methods, tools and learning resources that "
+"already exist, and where the gaps are."
+msgstr ""
+"منشور لليونسكو يستند إلى تحليل أكثر من 300 مشروع لعلم المواطن في مجال المياه"
+" حول العالم، ويستعرض الأساليب والأدوات وموارد التعلّم المتاحة والفجوات "
+"المتبقية."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:24
+msgid ""
+"A shared direction for UNESCO-IHP and its partners for the coming decade: "
+"four areas of impact, a three-phase roadmap and guidelines for citizen "
+"science projects."
+msgstr ""
+"توجّه مشترك للبرنامج الهيدرولوجي الدولي لليونسكو وشركائه خلال العقد المقبل، "
+"يشمل أربعة مجالات للتأثير وخارطة طريق من ثلاث مراحل وإرشادات لمشاريع علم "
+"المواطن."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:96
+msgid "Available"
+msgstr "متاح"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "Be Resilient"
+msgstr "Be Resilient"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:28
+msgid ""
+"Bringing the citizen science for water community together. Projects, "
+"measurements, resources and events from people monitoring water around the "
+"world. Explore them, or add your own."
+msgstr ""
+"مساحة تجمع المهتمين بعلم المواطن في مجال المياه. استكشف المشاريع والقياسات "
+"والموارد والفعاليات التي يشاركها من يرصدون المياه حول العالم، أو أضف "
+"مساهماتك."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:30
+msgid "Browse projects"
+msgstr "تصفّح المشاريع"
+
+#: ckanext/theme_ejemplo/model.py:548
+msgid ""
+"Centralized digital database with citizen scientist initiatives for water "
+"management around the world."
+msgstr ""
+"قاعدة بيانات تجمع مبادرات علم المواطن في مجال إدارة المياه حول العالم."
+
+#: ckanext/theme_ejemplo/model.py:555
+msgid "Citizen Science toolbox"
+msgstr "مجموعة أدوات علم المواطن"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:38
+msgid ""
+"Citizen science as a pathway for learning, scientific literacy and "
+"institutional capacity."
+msgstr ""
+"علم المواطن وسيلة للتعلّم وتنمية الثقافة العلمية وتعزيز القدرات المؤسسية."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:60
+msgid "Citizen science for water"
+msgstr "علم المواطن من أجل المياه"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:31
+msgid "Citizen science for water management"
+msgstr "علم المواطن من أجل إدارة المياه"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:131
+msgid ""
+"Citizen science is more than collecting data. The Strategy organises UNESCO-"
+"IHP's work around four areas of impact."
+msgstr ""
+"يتجاوز علم المواطن جمع البيانات. وتنظّم الاستراتيجية عمل البرنامج "
+"الهيدرولوجي الدولي لليونسكو حول أربعة مجالات للتأثير."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:69
+msgid ""
+"Citizen scientists and a water professional sampling a wetland stream "
+"together"
+msgstr ""
+"مواطنون مشاركون في البحث ومختص في المياه يأخذون عينات معاً من مجرى مائي في "
+"أرض رطبة"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:37
+msgid ""
+"Citizen-generated knowledge turned into practical action and evidence-"
+"informed governance."
+msgstr ""
+"تتحول المعارف التي ينتجها المواطنون إلى إجراءات عملية وتُسهم في حوكمة تسترشد"
+" بالأدلة."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:49
+msgid "Citizens4Water"
+msgstr "Citizens4Water"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "Citizens4Water initiative"
+msgstr "مبادرة Citizens4Water"
+
+#: ckanext/theme_ejemplo/model.py:547
+msgid "Citizens4Water platform"
+msgstr "منصة Citizens4Water"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:27
+msgid "Community"
+msgstr "المجتمع"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:36
+msgid "Community engagement and awareness"
+msgstr "مشاركة المجتمع وتوعيته"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:30
+msgid ""
+"Community-led water monitoring supported by UNESCO, from river watch groups "
+"to island and resilience programmes. Browse the projects, read the news and "
+"see where they are on the map."
+msgstr ""
+"تدعم اليونسكو رصد المياه بقيادة المجتمعات المحلية، من مجموعات مراقبة الأنهار"
+" إلى برامج الجزر وتعزيز القدرة على الصمود. تصفّح المشاريع واقرأ الأخبار "
+"وتعرّف إلى مواقعها على الخريطة."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:35
+msgid ""
+"Credible, usable citizen-generated knowledge for research, monitoring and "
+"decision-making."
+msgstr ""
+"معارف موثوقة ينتجها المواطنون ويمكن استخدامها في البحث والرصد واتخاذ "
+"القرارات."
+
+#: ckanext/theme_ejemplo/templates/footer.html:7
+msgid "Data catalogue"
+msgstr "فهرس البيانات"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:23
+msgid "Direction"
+msgstr "التوجّه"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:38
+msgid "Educational impact and capacity building"
+msgstr "الأثر التعليمي وبناء القدرات"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:61
+msgid ""
+"Everything UNESCO-IHP does on citizen science, in one place: a strategy that"
+" sets the direction, a toolbox for running projects, a global community to "
+"learn from, and projects already on the ground."
+msgstr ""
+"كل ما يقدّمه البرنامج الهيدرولوجي الدولي لليونسكو في مجال علم المواطن في "
+"مكان واحد، من استراتيجية ترسم التوجّه ومجموعة أدوات لإدارة المشاريع إلى "
+"مجتمع عالمي لتبادل الخبرات ومشاريع قائمة في الميدان."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:28
+msgid "Explore Citizens4Water"
+msgstr "استكشف Citizens4Water"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:146
+msgid ""
+"Find out how to contribute observations on the water in your area and join a"
+" project near you."
+msgstr ""
+"تعرّف إلى كيفية المساهمة بملاحظات عن المياه في منطقتك والانضمام إلى مشروع "
+"قريب منك."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:77
+msgid ""
+"Five connected resources. Start where you are: set a course with the "
+"Strategy, run a project with the Toolbox, learn from the community, see what"
+" is happening on the ground, and read what the evidence says."
+msgstr ""
+"خمسة موارد مترابطة. ابدأ من حيث يناسبك، مستعيناً بالاستراتيجية لتحديد توجّهك"
+" وبمجموعة الأدوات لإدارة مشروعك. تعلّم من المجتمع وتابع ما يحدث في الميدان "
+"واطّلع على ما تقوله الأدلة."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:76
+msgid "From direction to knowledge"
+msgstr "من التوجّه الاستراتيجي إلى المعرفة"
+
+#: ckanext/theme_ejemplo/templates/footer.html:8
+msgid "Geospatial viewer"
+msgstr "عارض البيانات الجغرافية المكانية"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:147
+msgid "Get on board as a citizen scientist"
+msgstr "شارك في الرصد بصفة مواطن"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:153
+msgid "Get on board as a project manager"
+msgstr "شارك بصفة مدير مشروع"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:141
+msgid "Get started"
+msgstr "ابدأ من هنا"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:151
+msgid "I run or want to start a project"
+msgstr "أدير مشروعاً أو أرغب في إطلاق مشروع"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:145
+msgid "I want to take part"
+msgstr "أرغب في المشاركة"
+
+#. TRANSLATORS: Configured IHP-WINS site title.
+msgid "IHP Water Information Network System (IHP-WINS)"
+msgstr "نظام شبكة المعلومات المائية للبرنامج الهيدرولوجي الدولي (IHP-WINS)"
+
+#: ckanext/theme_ejemplo/templates/footer.html:5
+msgid "IHP-WINS ecosystem"
+msgstr "منظومة IHP-WINS"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:36
+msgid ""
+"Informed, engaged and empowered communities taking part in addressing water "
+"challenges."
+msgstr ""
+"مجتمعات مطّلعة ومشاركة تملك القدرة على المساهمة في مواجهة تحديات المياه."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "Island Watch"
+msgstr "Island Watch"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:63
+msgid "Join the community"
+msgstr "انضم إلى المجتمع"
+
+#: ckanext/theme_ejemplo/model.py:556
+msgid ""
+"Mobile application and data portal for citizen science data collection and "
+"open access data visualization."
+msgstr ""
+"تطبيق للهواتف المحمولة وبوابة لجمع بيانات علم المواطن وإتاحة عرضها للجميع."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:64
+msgid "Open the Toolbox"
+msgstr "فتح مجموعة الأدوات"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:37
+msgid "Participatory local action and policy"
+msgstr "العمل المحلي والسياسات التشاركية"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:108
+msgid "Portal resources"
+msgstr "موارد البوابة"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:29
+msgid "Practice"
+msgstr "التطبيق العملي"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:50
+msgid "Projects"
+msgstr "المشاريع"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:100
+msgid "Publication date to be announced"
+msgstr "سيُعلن عن موعد النشر لاحقاً"
+
+#: ckanext/theme_ejemplo/templates/footer.html:16
+msgid "Rapid Response and Recovery"
+msgstr "الاستجابة السريعة والتعافي"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:156
+msgid "Related links"
+msgstr "روابط ذات صلة"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:88
+msgid "River Watch"
+msgstr "River Watch"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:35
+msgid "Scientific knowledge co-production"
+msgstr "الإنتاج المشترك للمعرفة العلمية"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:30
+msgid "See the map"
+msgstr "عرض الخريطة"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:152
+msgid ""
+"Set up your project with the Toolbox, learn from existing experience and "
+"list it on Citizens4Water."
+msgstr ""
+"أعِدّ مشروعك باستخدام مجموعة الأدوات، واستفد من التجارب القائمة وأدرجه على "
+"منصة Citizens4Water."
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:48
+msgid "Toolbox"
+msgstr "مجموعة الأدوات"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:25
+msgid "Tools"
+msgstr "الأدوات"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:25
+msgid "UNESCO Citizen Science Toolbox"
+msgstr "مجموعة أدوات اليونسكو لعلم المواطن"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:59
+msgid "UNESCO Intergovernmental Hydrological Programme"
+msgstr "البرنامج الهيدرولوجي الدولي الحكومي لليونسكو"
+
+#: ckanext/theme_ejemplo/templates/header.html:189
+msgid "UNESCO Portal"
+msgstr "بوابة اليونسكو"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:29
+msgid "UNESCO projects and initiatives"
+msgstr "مشاريع اليونسكو ومبادراتها"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:23
+msgid "UNESCO-IHP Strategy on Citizen Science for Water, 2026-2035"
+msgstr ""
+"استراتيجية البرنامج الهيدرولوجي الدولي لليونسكو بشأن علم المواطن في مجال "
+"المياه للفترة 2026–2035"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:99
+msgid "Upcoming"
+msgstr "قريباً"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:130
+msgid "What citizen science is for"
+msgstr "ما الغاية من علم المواطن؟"
+
+#: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:26
+msgid ""
+"What you need to run a water monitoring project. Collect field data with "
+"forms, GPS and photos, including where there is no connection. Protocols, "
+"the IHP Citizen Science Framework and training modules are added as they are"
+" published."
+msgstr ""
+"كل ما تحتاج إليه لإدارة مشروع لرصد المياه. اجمع البيانات الميدانية باستخدام "
+"الاستمارات ونظام تحديد المواقع والصور، حتى دون اتصال بالإنترنت. تُضاف "
+"البروتوكولات وإطار البرنامج الهيدرولوجي الدولي لعلم المواطن ووحدات التدريب "
+"تباعاً عند نشرها."
