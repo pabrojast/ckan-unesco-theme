@@ -13871,3 +13871,35 @@ msgstr "Participer en tant que responsable de projet"
 #: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:156
 msgid "Related links"
 msgstr "Liens connexes"
+
+#: ckanext/theme_ejemplo/model.py:547
+msgid "Citizens4Water platform"
+msgstr "Plateforme Citizens4Water"
+
+#: ckanext/theme_ejemplo/model.py:548
+msgid ""
+"Centralized digital database with citizen scientist initiatives for water "
+"management around the world."
+msgstr ""
+"Base de données qui rassemble des initiatives de sciences participatives "
+"pour la gestion de l’eau à travers le monde."
+
+#: ckanext/theme_ejemplo/model.py:555
+msgid "Citizen Science toolbox"
+msgstr "Boîte à outils pour les sciences participatives"
+
+#: ckanext/theme_ejemplo/model.py:556
+msgid ""
+"Mobile application and data portal for citizen science data collection and "
+"open access data visualization."
+msgstr ""
+"Application mobile et portail permettant de recueillir des données de "
+"sciences participatives et de les visualiser en libre accès."
+
+#. TRANSLATORS: Configured IHP-WINS site title.
+msgid "IHP Water Information Network System (IHP-WINS)"
+msgstr "Système de réseau d’information sur l’eau du PHI (IHP-WINS)"
+
+#: ckanext/theme_ejemplo/templates/header.html:189
+msgid "UNESCO Portal"
+msgstr "Portail de l’UNESCO"

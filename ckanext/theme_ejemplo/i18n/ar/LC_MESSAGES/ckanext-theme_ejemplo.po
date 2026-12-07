@@ -13465,3 +13465,49 @@ msgstr "شارك بصفة مدير مشروع"
 #: ckanext/theme_ejemplo/templates/citizen_science_portal/index.html:156
 msgid "Related links"
 msgstr "روابط ذات صلة"
+
+#: ckanext/theme_ejemplo/model.py:547
+msgid "Citizens4Water platform"
+msgstr "منصة Citizens4Water"
+
+#: ckanext/theme_ejemplo/model.py:548
+msgid ""
+"Centralized digital database with citizen scientist initiatives for water "
+"management around the world."
+msgstr ""
+"قاعدة بيانات تجمع مبادرات علم المواطن في مجال إدارة المياه حول العالم."
+
+#: ckanext/theme_ejemplo/model.py:555
+msgid "Citizen Science toolbox"
+msgstr "مجموعة أدوات علم المواطن"
+
+#: ckanext/theme_ejemplo/model.py:556
+msgid ""
+"Mobile application and data portal for citizen science data collection and "
+"open access data visualization."
+msgstr ""
+"تطبيق للهواتف المحمولة وبوابة لجمع بيانات علم المواطن وإتاحة عرضها للجميع."
+
+#. TRANSLATORS: Configured IHP-WINS site title.
+msgid "IHP Water Information Network System (IHP-WINS)"
+msgstr "نظام شبكة المعلومات المائية للبرنامج الهيدرولوجي الدولي (IHP-WINS)"
+
+#: ckanext/theme_ejemplo/templates/header.html:189
+msgid "UNESCO Portal"
+msgstr "بوابة اليونسكو"
+
+#: ckanext/theme_ejemplo/templates/footer.html:5
+msgid "IHP-WINS ecosystem"
+msgstr "منظومة IHP-WINS"
+
+#: ckanext/theme_ejemplo/templates/footer.html:7
+msgid "Data catalogue"
+msgstr "فهرس البيانات"
+
+#: ckanext/theme_ejemplo/templates/footer.html:8
+msgid "Geospatial viewer"
+msgstr "عارض البيانات الجغرافية المكانية"
+
+#: ckanext/theme_ejemplo/templates/footer.html:16
+msgid "Rapid Response and Recovery"
+msgstr "الاستجابة السريعة والتعافي"
