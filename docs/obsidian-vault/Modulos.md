@@ -856,3 +856,7 @@ mayúsculas y variantes de apóstrofes, tanto en el total como en el ranking,
 respetando filtros y estado publicado. No cambia los nombres guardados.
 La portada incluye las cifras reales en el HTML; JavaScript sólo adapta el formato
 al idioma y ya no anima desde cero.
+
+## Visor de SWOT World
+
+`package/snippets/resources_list.html` limita el visor al sitio de producción, el identificador del dataset y la organización IHP. `package/snippets/swot_world.html` apunta a la ruta fija `/swot/` del mismo dominio. Los metadatos editables nunca controlan el origen del iframe.

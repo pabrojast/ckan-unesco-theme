@@ -45,7 +45,7 @@ jobs:
       - name: Homepage counters and Citizen Science portal translations
         run: python -m pytest -q ckanext/theme_ejemplo/tests/test_home_stats_render.py ckanext/theme_ejemplo/tests/test_citizen_portal_translations.py
       - name: Resource styles and tracking regressions
-        run: python -m pytest -q ckanext/theme_ejemplo/tests/test_resource_styles.py ckanext/theme_ejemplo/tests/test_pageview_tracking.py ckanext/theme_ejemplo/tests/test_sld_tracking_db.py
+        run: python -m pytest -q ckanext/theme_ejemplo/tests/test_resource_styles.py ckanext/theme_ejemplo/tests/test_swot_world.py ckanext/theme_ejemplo/tests/test_pageview_tracking.py ckanext/theme_ejemplo/tests/test_sld_tracking_db.py
       - name: Crawler rules for listings (robots.txt and meta robots)
         run: python -m pytest -q ckanext/theme_ejemplo/tests/test_crawl_policy.py
       - name: Official taxonomy snapshot

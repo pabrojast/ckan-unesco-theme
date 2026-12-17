@@ -479,3 +479,7 @@ La generación real del PDF también detectó que el anexo desaparecía al envia
 
 
 El CI de `dev210` ejecuta `test_citizen_portal_translations.py` para verificar en los catálogos compilados de ES, FR y AR los mensajes de la portada de ciencia ciudadana, las tarjetas editables y el título del sitio. También comprueba el escape de textos personalizados.
+
+## SWOT World
+
+Theme checks ejecuta `test_swot_world.py` para comprobar los tres idiomas del portal y la ausencia del mapa en otras fichas, organizaciones, dominios, edición e historial.

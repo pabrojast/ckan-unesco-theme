@@ -1,0 +1,24 @@
+{# Visor propio en la ficha de IHP. La URL nunca procede de campos editables. #}
+{% set lang = h.lang() %}
+{% set title, expand = {
+  'es': ('Mapa interactivo de SWOT', 'Abrir en pantalla completa'),
+  'fr': ('Carte interactive SWOT', 'Ouvrir en plein écran')
+}.get(lang, ('Interactive SWOT map', 'Open full screen')) %}
+{% set url = '/swot/?lang=' ~ ('es' if lang == 'es' else 'en') %}
+<section aria-labelledby="swot-world-title" style="margin:1.5rem 0 2rem">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:.75rem">
+    <h2 id="swot-world-title" style="margin:0">{{ title }}</h2>
+    <a id="swot-full" class="btn btn-primary" href="{{ url }}" target="_blank" rel="noopener">
+      <i class="fa fa-expand" aria-hidden="true"></i> {{ expand }}
+    </a>
+  </div>
+  <iframe id="swot-viewer" title="{{ title }}" src="{{ url }}" allowfullscreen
+          style="display:block;width:100%;height:clamp(540px,78dvh,840px);border:1px solid #cbdce8;border-radius:8px"></iframe>
+</section>
+<script>
+  // Abrir la misma selección y el idioma actual incluso tras cambiar de idioma dentro del mapa.
+  document.getElementById('swot-full').addEventListener('click', function () {
+    const loc = document.getElementById('swot-viewer').contentWindow.location;
+    if (loc.pathname === '/swot/') this.href = loc.pathname + loc.search + loc.hash;
+  });
+</script>

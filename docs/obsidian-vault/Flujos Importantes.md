@@ -1018,3 +1018,7 @@ Los datasets se crean con la visibilidad elegida; los eventos se envían a revis
 Una aprobación concede Admin solo al grupo de la solicitud; no es una solicitud
 de creación de iniciativa. Miembros y editores pueden solicitar el ascenso.
 Ver [[Administración limitada de iniciativas]].
+
+## SWOT World en producción
+
+La ficha pública de `swot-world` de IHP en `ihp-wins.unesco.org` muestra el mapa antes de los recursos. La selección y el idioma se conservan al abrir la vista completa. La interfaz del mapa usa español en ES e inglés en EN y FR. Las vistas de edición e historial mantienen la lista convencional.

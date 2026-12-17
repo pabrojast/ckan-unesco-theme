@@ -455,3 +455,7 @@ La imagen mantiene la base y el parche de [[Administración limitada de iniciati
 
 > [!note] Pendiente por confirmar
 > Faltan las pruebas con sesión: botones "Add" de AI for Water, "Request administrator access" y la lista de expertos con "Not public yet".
+
+## SWOT World en Azure
+
+Activar el servicio y la ruta HTTPS `/swot/` antes de publicar el dataset `swot-world`. El directorio `deploy/swot-world` del repositorio de despliegue contiene la configuración. Ejecutar Theme checks con las pruebas de aislamiento del visor antes de promover la imagen del portal.
