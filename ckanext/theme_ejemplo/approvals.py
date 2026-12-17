@@ -24,7 +24,7 @@ import ckan.plugins.toolkit as toolkit
 
 log = logging.getLogger(__name__)
 
-REDIS_PREFIX = 'theme_ejemplo:approvals:'
+REDIS_PREFIX = 'theme_ejemplo:approvals:v2:'
 
 # Queue definitions. 'helper' is looked up in toolkit.h (so queues from
 # plugins that are not loaded silently disappear). 'scope' controls the
@@ -90,7 +90,7 @@ def _labels():
         'open_learning': _('Open Learning course proposals'),
         'users': _('User registrations'),
         'devices': _('Device approvals'),
-        'citizen_science': _('Citizen science'),
+        'citizen_science': _('Citizen Science content'),
         'membership': _('Membership requests'),
         'data_access': _('Data access requests'),
         'bugs': _('Bug tickets'),
@@ -165,6 +165,8 @@ def _compute_counts(scope):
         if queue['scope'] != scope:
             continue
         helper = queue['helper']
+        if queue['id'] == 'users' and 'colab_non_cs_pending_count' in h:
+            helper = 'colab_non_cs_pending_count'
         if helper not in h:
             continue
         try:
@@ -239,7 +241,17 @@ def get_review_queues():
             'url': url,
             'icon': queue['icon'],
         })
-    return queues
+    # Colab calcula una vez por petición según los permisos, sin compartir
+    # la caché de 120 s de las demás colas entre revisores.
+    reviews = []
+    if 'colab_cs_review_queues' in h and 'colab_non_cs_pending_count' in h:
+        try:
+            reviews = [item for item in h.colab_cs_review_queues()
+                       if is_sysadmin or item['count'] > 0]
+        except Exception as exc:
+            log.warning('Colab review counts unavailable: %s', type(exc).__name__)
+    return (sorted(reviews, key=lambda item: not item['count']) +
+            sorted(queues, key=lambda item: not item['count']))
 
 
 def get_review_queues_total():

@@ -901,3 +901,9 @@ msgstr ""
 #: ckanext/theme_ejemplo/templates/footer.html:16
 msgid "Rapid Response and Recovery"
 msgstr ""
+
+msgid "Other reviews"
+msgstr ""
+
+msgid "Citizen Science content"
+msgstr ""

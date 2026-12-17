@@ -13511,3 +13511,9 @@ msgstr "عارض البيانات الجغرافية المكانية"
 #: ckanext/theme_ejemplo/templates/footer.html:16
 msgid "Rapid Response and Recovery"
 msgstr "الاستجابة السريعة والتعافي"
+
+msgid "Other reviews"
+msgstr "مراجعات أخرى"
+
+msgid "Citizen Science content"
+msgstr "محتوى العلوم التشاركية"

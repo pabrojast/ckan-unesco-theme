@@ -13854,3 +13854,9 @@ msgstr "Sistema de la Red de Información sobre el Agua del PHI (IHP-WINS)"
 #: ckanext/theme_ejemplo/templates/header.html:189
 msgid "UNESCO Portal"
 msgstr "Portal de la UNESCO"
+
+msgid "Other reviews"
+msgstr "Otras revisiones"
+
+msgid "Citizen Science content"
+msgstr "Contenido de Ciencia Ciudadana"

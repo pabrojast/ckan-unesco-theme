@@ -856,3 +856,7 @@ mayúsculas y variantes de apóstrofes, tanto en el total como en el ranking,
 respetando filtros y estado publicado. No cambia los nombres guardados.
 La portada incluye las cifras reales en el HTML; JavaScript sólo adapta el formato
 al idioma y ya no anima desde cero.
+
+### Campana de aprobaciones y Colab
+
+El menú de cuenta usa `get_review_queues`. Si Colab ofrece `colab_cs_review_queues` y `colab_non_cs_pending_count`, las cuatro colas de Ciencia Ciudadana se calculan por petición con los permisos del revisor. La caché compartida de registros excluye esas solicitudes. Los contenidos, datos y páginas siguen en la administración de Citizen Science. Con versiones anteriores de Colab se mantiene el contador agregado.

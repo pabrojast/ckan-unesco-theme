@@ -74,3 +74,30 @@ def test_every_queue_has_a_label(monkeypatch):
     labels = approvals._labels()
     for queue in approvals.QUEUE_DEFS:
         assert queue['id'] in labels
+
+
+def test_colab_queues_are_live_and_counted_only_once(monkeypatch):
+    from types import SimpleNamespace
+    tk = approvals.toolkit
+    class Helpers(dict):
+        __getattr__ = dict.__getitem__
+
+    actor = SimpleNamespace(id='qa', sysadmin=True)
+    live = [{'id': 'colab_joins', 'tab': 'joins', 'count': 0},
+            {'id': 'colab_projects', 'tab': 'projects', 'count': 2}]
+    helpers = Helpers(colab_pending_count=lambda: 99, colab_non_cs_pending_count=lambda: 1,
+                      colab_cs_review_queues=lambda: live,
+                      url_for=lambda route: '/' + route)
+    monkeypatch.setattr(tk, 'h', helpers)
+    monkeypatch.setattr(tk, 'g', SimpleNamespace(userobj=actor))
+    monkeypatch.setattr(tk, '_', lambda v: v)
+    monkeypatch.setattr(approvals, '_get_redis', lambda: None)
+    monkeypatch.setattr(approvals, '_local_cache', {})
+    assert approvals.get_review_queues()[0]['id'] == 'colab_projects'
+    assert approvals.get_review_queues_total() == 3
+    live[1]['count'] = 1
+    assert approvals.get_review_queues_total() == 2
+    actor.sysadmin = False
+    assert approvals.get_review_queues() == [live[1]]
+    live[1]['count'] = 0
+    assert approvals.get_review_queues() == []
