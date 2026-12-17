@@ -44,8 +44,8 @@ jobs:
         run: python -m pytest -q ckanext/theme_ejemplo/tests/test_ihpix_*.py
       - name: Homepage counters and Citizen Science portal translations
         run: python -m pytest -q ckanext/theme_ejemplo/tests/test_home_stats_render.py ckanext/theme_ejemplo/tests/test_citizen_portal_translations.py
-      - name: Resource styles and tracking regressions
-        run: python -m pytest -q ckanext/theme_ejemplo/tests/test_resource_styles.py ckanext/theme_ejemplo/tests/test_pageview_tracking.py ckanext/theme_ejemplo/tests/test_sld_tracking_db.py
+      - name: Resource styles, SWOT viewer and tracking regressions
+        run: python -m pytest -q ckanext/theme_ejemplo/tests/test_resource_styles.py ckanext/theme_ejemplo/tests/test_swot_world.py ckanext/theme_ejemplo/tests/test_pageview_tracking.py ckanext/theme_ejemplo/tests/test_sld_tracking_db.py
       - name: Crawler rules for listings (robots.txt and meta robots)
         run: python -m pytest -q ckanext/theme_ejemplo/tests/test_crawl_policy.py
       - name: Initiative hub rules, GTNH load file and page rendering without JavaScript

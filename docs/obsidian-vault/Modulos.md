@@ -37,6 +37,12 @@
 
 ---
 
+## Visor de SWOT World en DEV
+
+El listado de recursos incluye `package/snippets/swot_world.html` en la ficha pública
+de SWOT World del Programa Hidrológico Intergubernamental. El iframe apunta a la ruta
+local fija `/swot/`. Ver [[Flujos Importantes#SWOT World en el catálogo DEV]].
+
 ## Plantillas de Dataset extent
 
 - `templates/spatial/snippets/dataset_map_base.html`: override del mapa de

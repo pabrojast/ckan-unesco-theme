@@ -1,5 +1,16 @@
 # Flujos Importantes
 
+## SWOT World en el catálogo DEV
+
+En `data.dev-wins.com`, el dataset `swot-world` de IHP muestra el mapa entre la
+descripción y los recursos. El portal en español abre el visor en español. Las
+demás interfaces lo abren en inglés. Se puede cambiar el idioma dentro del visor.
+Al abrirlo a pantalla completa se mantienen el idioma y el lago o tramo seleccionado.
+La ficha en edición y el historial omiten el iframe. La versión publicada y las
+series se consultan en el servicio de SWOT, sin duplicar observaciones en CKAN.
+Los manifiestos y las pruebas se mantienen en `ckan-unesco-docker`, rama DEV,
+bajo `deploy/swot-world` y `scripts/swot-world`.
+
 ## Login contextual de Citizen Science
 
 El header usa el helper opcional `csunesco_login_return_url` de `csunesco`
