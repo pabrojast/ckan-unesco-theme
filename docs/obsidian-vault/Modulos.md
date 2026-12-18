@@ -860,3 +860,7 @@ al idioma y ya no anima desde cero.
 ## Visor de SWOT World
 
 `package/snippets/resources_list.html` limita el visor al sitio de producción, el identificador del dataset y la organización IHP. `package/snippets/swot_world.html` apunta a la ruta fija `/swot/` del mismo dominio. Los metadatos editables nunca controlan el origen del iframe.
+
+## Panel de GEMStat
+
+En producción, `package/snippets/resources_list.html` reconoce la ficha pública de GEMStat por UUID, nombre y organización. `package/snippets/gemstat.html` usa el componente `c4w/snippets/dashboard_shell.html`, los recursos versionados y los datos procesados de `gemstat` del plugin Citizens4Water. No crea recursos ni modifica los datos del catálogo.

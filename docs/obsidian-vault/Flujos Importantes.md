@@ -1022,3 +1022,7 @@ Ver [[Administración limitada de iniciativas]].
 ## SWOT World en producción
 
 La ficha pública de `swot-world` de IHP en `ihp-wins.unesco.org` muestra el mapa antes de los recursos. La selección y el idioma se conservan al abrir la vista completa. La interfaz del mapa usa español en ES e inglés en EN y FR. Las vistas de edición e historial mantienen la lista convencional.
+
+## GEMStat en IHP-WINS
+
+En la ficha `unep-gems-water-global-freshwater-quality-archive`, el panel aparece antes de los archivos. Los filtros, el mapa, los gráficos y el CSV pertenecen a Citizens4Water. La pantalla completa amplía el mismo panel y conserva la selección. Si el navegador carece de esa función, el enlace abre la vista independiente del plugin. El enlace de metodología lleva a la ficha de Citizens4Water y el de archivos lleva a los recursos de CKAN.

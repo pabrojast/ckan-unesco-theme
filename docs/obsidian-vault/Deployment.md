@@ -459,3 +459,7 @@ La imagen mantiene la base y el parche de [[Administración limitada de iniciati
 ## SWOT World en Azure
 
 Activar el servicio y la ruta HTTPS `/swot/` antes de publicar el dataset `swot-world`. El directorio `deploy/swot-world` del repositorio de despliegue contiene la configuración. Ejecutar Theme checks con las pruebas de aislamiento del visor antes de promover la imagen del portal.
+
+## GEMStat en Azure
+
+La imagen de producción debe incluir el plugin C4W con el componente `dashboard_shell.html` y sus recursos versionados. Antes de publicar el tema, verificar que la fuente de `/citizens4water/data/gemstat/bundle/meta.json` coincide con la ficha pública de ICWRGC. La integración utiliza las rutas actuales del plugin y no requiere migraciones de base de datos.

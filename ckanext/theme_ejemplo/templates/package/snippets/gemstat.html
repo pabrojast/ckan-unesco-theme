@@ -1,0 +1,78 @@
+{# El mismo panel y los mismos datos que usa el plugin de Citizens4Water. #}
+{% set lang = h.lang() %}
+{% set title, description, method, files, expand, close = {
+  'es': ('Calidad del agua en GEMStat', 'Explora las medianas anuales por estación y parámetro.', 'Metodología', 'Ir a los archivos', 'Pantalla completa', 'Salir de pantalla completa'),
+  'fr': ('Qualité de l’eau dans GEMStat', 'Explorez les médianes annuelles par station et par paramètre.', 'Méthodologie', 'Accéder aux fichiers', 'Plein écran', 'Quitter le plein écran'),
+  'ar': ('جودة المياه في GEMStat', 'استكشف القيم الوسيطة السنوية حسب المحطة والمؤشر.', 'المنهجية', 'الانتقال إلى الملفات', 'ملء الشاشة', 'الخروج من ملء الشاشة')
+}.get(lang, ('GEMStat water quality', 'Explore annual medians by monitoring station and parameter.', 'Methodology', 'Jump to files', 'Full screen', 'Exit full screen')) %}
+{% set detail = h.c4w_url('dataset_detail', slug='gemstat') %}
+{% set bundle = h.c4w_url('dataset_bundle', slug='gemstat', name='meta.json')[:-('meta.json'|length)] %}
+{% set dataset = {'slug': 'gemstat', 'title': title, 'source_url': detail} %}
+<link rel="stylesheet" href="{{ h.c4w_dashboard_asset('c4w-dashboard.css') }}">
+<style>
+  #gemstat-panel { container-type: inline-size; margin: 1.5rem 0 2rem; color: #173653; background: #fff; }
+  #gemstat-panel .gemstat-heading, #gemstat-panel .gemstat-links {
+    display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem;
+  }
+  #gemstat-panel .gemstat-heading { justify-content: space-between; margin-bottom: .5rem; }
+  #gemstat-panel .gemstat-heading h2 { margin: 0; }
+  #gemstat-panel .gemstat-links { font-size: .94rem; }
+  #gemstat-panel .gemstat-summary { margin: 0 0 1rem; }
+  #gemstat-panel .c4w-dash__field label::after { content: none; }
+  #gemstat-panel .c4w-dash__field--wide .c4w-search-select { width: 100%; }
+  #gemstat-panel .c4w-dash__field--wide { flex: 1 1 18rem; }
+  #gemstat-panel .c4w-dash__map-pane { height: clamp(440px, 72vh, 820px); }
+  @container (min-width: 850px) {
+    #gemstat-panel .c4w-dash__workspace { grid-template-columns: minmax(0, 1fr) clamp(320px, 37cqw, 400px); }
+  }
+  @container (max-width: 849px) {
+    #gemstat-panel .c4w-dash__workspace { grid-template-columns: minmax(0, 1fr); }
+    #gemstat-panel .c4w-dash__map-pane { position: relative; top: auto; height: clamp(360px, 57svh, 540px); }
+    #gemstat-panel .c4w-dash__notebook { border-left: 0; border-top: 1px solid var(--dash-rule); }
+  }
+  #gemstat-panel:fullscreen { margin: 0; padding: 0 1rem 1rem; overflow: auto; }
+  #gemstat-panel:fullscreen .gemstat-heading {
+    position: sticky; top: 0; z-index: 20; background: #fff; padding: .7rem 0;
+  }
+  #gemstat-panel:fullscreen .gemstat-files { display: none; }
+  #gemstat-panel:fullscreen .c4w-dash__map-pane { top: 5rem; }
+  @media (max-width: 900px) {
+    #gemstat-panel:fullscreen .c4w-dash__map-pane { top: auto; }
+  }
+</style>
+<section id="gemstat-panel" aria-labelledby="gemstat-title">
+  <div class="gemstat-heading">
+    <h2 id="gemstat-title">{{ title }}</h2>
+    <div class="gemstat-links">
+      <a href="{{ detail }}" target="_blank" rel="noopener">{{ method }}</a>
+      <a class="gemstat-files" href="#dataset-resources">{{ files }}</a>
+      <a id="gemstat-full" class="btn btn-primary" href="{{ h.c4w_url('dataset_dashboard', slug='gemstat') }}"
+         target="_blank" rel="noopener" data-open="{{ expand }}" data-close="{{ close }}">
+        <i class="fa fa-expand" aria-hidden="true"></i> <span>{{ expand }}</span>
+      </a>
+    </div>
+  </div>
+  <p class="gemstat-summary">{{ description }}</p>
+  {% snippet 'c4w/snippets/dashboard_shell.html', dataset=dataset, bundle_base=bundle,
+     basemap_style=config.get('ckanext.c4w.basemap_style', ''), lang=lang, full=False %}
+</section>
+<script type="module" src="{{ h.c4w_dashboard_asset('c4w-dashboard.js') }}"></script>
+<script>
+  // Ampliar el panel en su sitio conserva los filtros, la estación y el mapa.
+  (function () {
+    const panel = document.getElementById('gemstat-panel');
+    const link = document.getElementById('gemstat-full');
+    if (!document.fullscreenEnabled || !panel.requestFullscreen) return;
+    link.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (document.fullscreenElement === panel) document.exitFullscreen();
+      else panel.requestFullscreen().catch(function () { location.assign(link.href); });
+    });
+    document.addEventListener('fullscreenchange', function () {
+      const expanded = document.fullscreenElement === panel;
+      link.querySelector('span').textContent = expanded ? link.dataset.close : link.dataset.open;
+      link.querySelector('i').className = expanded ? 'fa fa-compress' : 'fa fa-expand';
+    });
+  })();
+</script>

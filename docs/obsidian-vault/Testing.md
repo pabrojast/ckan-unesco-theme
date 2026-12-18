@@ -483,3 +483,7 @@ El CI de `dev210` ejecuta `test_citizen_portal_translations.py` para verificar e
 ## SWOT World
 
 Theme checks ejecuta `test_swot_world.py` para comprobar los tres idiomas del portal y la ausencia del mapa en otras fichas, organizaciones, dominios, edición e historial.
+
+## GEMStat
+
+`test_gemstat.py` comprueba el alcance, los enlaces localizados y el acceso a los 39 recursos. En el navegador, comprobar un parámetro, país y período, entrar y salir de pantalla completa, comparar las filas del CSV con el contador del panel y buscar un archivo por nombre. Comprobar también la ficha de SWOT y una ficha sin panel.

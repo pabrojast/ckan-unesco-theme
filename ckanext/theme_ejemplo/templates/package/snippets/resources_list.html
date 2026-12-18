@@ -5,6 +5,12 @@
 {% set can_edit = can_edit or h.check_access('package_update', {'id':pkg.id}) %}
 {% if not flat_only and pkg.name == 'swot-world' and pkg.owner_org == 'dad0de3d-1482-4db5-a469-9a3b0bcdcf57' and config.get('ckan.site_url', '').rstrip('/') == 'https://ihp-wins.unesco.org' %}
   {% snippet 'package/snippets/swot_world.html' %}
+{% elif not flat_only and pkg.id == 'c241b776-fa89-4764-ac25-3fbc46094d8a'
+        and pkg.name == 'unep-gems-water-global-freshwater-quality-archive'
+        and pkg.owner_org == '8cbb2569-aa6c-4d92-b6c6-957398ad988a'
+        and pkg.state == 'active' and not pkg.private
+        and config.get('ckan.site_url', '').rstrip('/') == 'https://ihp-wins.unesco.org' %}
+  {% snippet 'package/snippets/gemstat.html' %}
 {% endif %}
 <link rel="stylesheet" href="{{ h.url_for_static('/resource-styles.css') }}?v=20261126-1">
 <section id="dataset-resources" class="resources"
