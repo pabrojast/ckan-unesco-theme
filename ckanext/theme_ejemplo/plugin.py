@@ -12,7 +12,7 @@ import json
 import ckanext.schemingdcat.utils as utils
 from flask import Blueprint
 from ckanext.theme_ejemplo.controller import MyLogica
-from . import helpers
+from . import approvals, helpers
 import logging
 from functools import lru_cache
 
@@ -244,6 +244,8 @@ class ThemeEjemploPlugin(plugins.SingletonPlugin, DefaultTranslation):
         def get_helpers(self):
             # Registrar el helper 'get_latest_courses'
             return {
+                 'get_review_queues': approvals.get_review_queues,
+                 'get_review_queues_total': approvals.get_review_queues_total,
                  'get_latest_courses': self.get_latest_courses,
                  'get_featured_datasets': self.get_featured_datasets,  # Nuevo helper añadido
                  'get_organization_image_by_name': self.get_organization_image_by_name,  # Cambio de nombre del helper

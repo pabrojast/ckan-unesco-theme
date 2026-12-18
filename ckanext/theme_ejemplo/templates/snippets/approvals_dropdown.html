@@ -1,0 +1,73 @@
+{% set queues = h.get_review_queues() %}
+{% if queues %}
+  {% set total = queues | sum(attribute='count') %}
+  {% set science = queues | selectattr('tab', 'defined') | list %}
+  {% set general = queues | rejectattr('tab', 'defined') | list %}
+  <li class="wins-reviews">
+    <details>
+      <summary title="{{ _('Pending approvals') }}" aria-label="{{ _('Pending approvals') }} ({{ total }})">
+        <i class="fa fa-bell" aria-hidden="true"></i>
+        {% if total %}<span class="wins-total">{{ total }}</span>{% endif %}
+        <i class="fa fa-caret-down" aria-hidden="true"></i>
+      </summary>
+      <nav aria-label="{{ _('Approvals') }}">
+        <div class="wins-reviews-title">{{ _('Pending approvals') }} <b>{{ total }}</b></div>
+        {% for label, group in [(_('Citizen Science'), science), (_('Other reviews'), general)] if group %}
+          {% if science %}<div class="wins-reviews-label">{{ label }}</div>{% endif %}
+          {% for queue in group %}
+          <a href="{{ queue.url }}" data-review="{{ queue.id }}" {% if queue.count %}class="has-pending"{% endif %}>
+            <i class="fa {{ queue.icon }}" aria-hidden="true"></i>
+            <span>{{ queue.label }}</span><b>{{ queue.count }}</b>
+          </a>
+          {% endfor %}
+        {% endfor %}
+      </nav>
+    </details>
+  </li>
+  <style>
+  .account-masthead .wins-reviews{position:relative;overflow:visible}
+  .wins-reviews summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;color:#fff;cursor:pointer;font-size:15px}
+  .wins-reviews summary::-webkit-details-marker{display:none}
+  .wins-reviews summary .fa-caret-down{font-size:11px}
+  .wins-reviews summary:focus-visible,.wins-reviews details[open] summary,.wins-reviews summary:hover{background:#004e89;outline:2px solid #fff;outline-offset:-2px}
+  .wins-reviews .wins-total,.wins-reviews nav b{font:700 12px/20px Arial,sans-serif;min-width:21px;padding:0 6px;text-align:center;border-radius:20px;font-variant-numeric:tabular-nums}
+  .wins-reviews .wins-total{background:#bf243e;color:white;box-shadow:0 0 0 1px white}
+  .wins-reviews nav{position:absolute;z-index:10050;inset-inline-start:0;top:100%;background:white;width:min(350px,calc(100vw - 20px));max-height:min(72vh,580px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 8px 32px #092b5340;border-radius:0 0 12px 12px;padding:0 6px 8px;text-align:start}
+  .wins-reviews .wins-reviews-title{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;padding:14px 12px;border-bottom:1px solid #e2ecf3;color:#123b5b}
+  .wins-reviews .wins-reviews-label{color:#34617c;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin:14px 12px 6px}
+  .account-masthead .account .wins-reviews nav a{display:flex!important;float:none;gap:10px;align-items:center;padding:9px 12px!important;line-height:1.35!important;font-size:14px;color:#37556d!important;white-space:normal;text-decoration:none;border-radius:6px;margin-bottom:2px}
+  .account-masthead .account .wins-reviews nav a.has-pending{background:#eff7ff;color:#074b82!important;font-weight:600}
+  .wins-reviews nav i{color:#0069b4;width:18px;text-align:center}
+  .wins-reviews nav b{margin-inline-start:auto;background:#edf2f5;color:#496177}
+  .wins-reviews nav .has-pending b,.wins-reviews-title b{background:#0069b4;color:white}
+  .account-masthead .account .wins-reviews nav a:is(:hover,:focus-visible){background:#dcefff!important;outline:2px solid #0069b4;outline-offset:-2px}
+  </style>
+  <script>
+  (function () {
+    const details = document.querySelector('.wins-reviews details');
+    if (!details) return;
+    const panel = details.querySelector('nav');
+    function alignPanel() {
+      if (!details.open) return;
+      panel.style.transform = '';
+      const box = panel.getBoundingClientRect();
+      const dx = Math.max(10 - box.left, Math.min(0, innerWidth - box.right - 10));
+      panel.style.transform = 'translateX(' + dx + 'px)';
+    }
+    details.addEventListener('toggle', alignPanel);
+    window.addEventListener('resize', alignPanel);
+    document.addEventListener('click', function (e) {
+      if (details.open && !details.contains(e.target)) details.open = false;
+    });
+    details.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !details.contains(e.relatedTarget)) details.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && details.open) {
+        details.open = false;
+        details.querySelector('summary').focus();
+      }
+    });
+  })();
+  </script>
+{% endif %}

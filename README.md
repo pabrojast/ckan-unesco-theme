@@ -121,3 +121,9 @@ If ckanext-theme-ejemplo should be available on PyPI you can follow these steps 
 ## License
 
 [AGPL](https://www.gnu.org/licenses/agpl-3.0.en.html)
+
+## Citizen Science reviews
+
+The account bell reads Colab's per-request queues for manager access, participation, project proposals and requests to join as a manager. Each link opens the matching Colab tab. The menu lists user registrations and Citizen Science content separately. Administrators can open empty queues too. The Colab and CSUNESCO plugins determine review permissions.
+
+The test workflow runs checkout on the GitHub runner and runs the plugin and preview tests in the CKAN 2.10 image. The local preview and deployment workflows are independent.

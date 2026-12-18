@@ -740,3 +740,26 @@ msgid ""
 "to create datasets, groups, or other items.\""
 msgstr ""
 
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:8
+msgid "Pending approvals"
+msgstr ""
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:13
+msgid "Approvals"
+msgstr ""
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:15
+msgid "Citizen Science"
+msgstr ""
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:15
+msgid "Other reviews"
+msgstr ""
+
+#: ckanext/theme_ejemplo/approvals.py:33
+msgid "User registrations"
+msgstr ""
+
+#: ckanext/theme_ejemplo/approvals.py:35
+msgid "Citizen Science content"
+msgstr ""

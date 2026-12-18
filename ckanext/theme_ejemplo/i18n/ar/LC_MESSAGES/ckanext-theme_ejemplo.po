@@ -761,3 +761,27 @@ msgid ""
 "organization. With this user account, you will <strong>not</strong> be "
 "able to create datasets, groups, or other items.\""
 msgstr "يجب عليك استخدام هذا النموذج فقط إذا كان <strong>لديك منظمة مسجلة بالفعل</strong> وترغب في أن تصبح عضوًا في تلك المنظمة. مع حساب المستخدم هذا، لن تكون <strong>قادرًا</strong> على إنشاء مجموعات بيانات أو مجموعات أو عناصر أخرى."
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:8
+msgid "Pending approvals"
+msgstr "موافقات معلّقة"
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:13
+msgid "Approvals"
+msgstr "الموافقات"
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:15
+msgid "Citizen Science"
+msgstr "العلم المواطن"
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:15
+msgid "Other reviews"
+msgstr "مراجعات أخرى"
+
+#: ckanext/theme_ejemplo/approvals.py:33
+msgid "User registrations"
+msgstr "تسجيلات المستخدمين"
+
+#: ckanext/theme_ejemplo/approvals.py:35
+msgid "Citizen Science content"
+msgstr "محتوى العلوم التشاركية"

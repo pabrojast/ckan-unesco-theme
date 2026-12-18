@@ -916,3 +916,27 @@ msgstr ""
 "un usuario registrado</strong> y deseas convertirte en miembro de esa "
 "organización. Con esta cuenta de usuario, <strong>no</strong> podrás "
 "crear conjuntos de datos, grupos u otros elementos.\""
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:8
+msgid "Pending approvals"
+msgstr "Aprobaciones pendientes"
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:13
+msgid "Approvals"
+msgstr "Aprobaciones"
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:15
+msgid "Citizen Science"
+msgstr "Ciencia ciudadana"
+
+#: ckanext/theme_ejemplo/templates/snippets/approvals_dropdown.html:15
+msgid "Other reviews"
+msgstr "Otras revisiones"
+
+#: ckanext/theme_ejemplo/approvals.py:33
+msgid "User registrations"
+msgstr "Registros de usuarios"
+
+#: ckanext/theme_ejemplo/approvals.py:35
+msgid "Citizen Science content"
+msgstr "Contenido de Ciencia Ciudadana"
